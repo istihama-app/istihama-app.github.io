@@ -864,7 +864,7 @@ const firstStart = () => (S.years && S.years.length) ? parse(S.years[0].start) :
 // День знает свой ключ (_k, не сохраняется), поэтому старые дни считаются по тем пунктам, что были тогда.
 const ITEM0 = Object.fromEntries(['faith','mind','spirit','body'].map(a => [a, ITEMS.filter(i=>i.ax===a).length]));   // сколько пунктов было в разделе изначально — по ним монеты
 const itemsAll = () => (S && Array.isArray(S.items) && S.items.length ? S.items : ITEMS);
-const itemsOn = k => { const a = itemsAll().filter(i => (!i.from || i.from <= k) && (!i.to || k < i.to)); let ram = false; try { ram = !!(S && S.qibla && isRamadan(k)); } catch(e){} return ram ? a.concat(RAM_ITEMS) : a; };
+const itemsOn = k => { const a = itemsAll().filter(i => (!i.from || i.from <= k) && (!i.to || k < i.to) && (!itemRules(i,k).days?.length || itemRules(i,k).days.includes(parse(k).getDay()))).map(i=>itemRules(i,k).title?{...i,t:itemRules(i,k).title}:i); let ram = false; try { ram = !!(S && S.qibla && isRamadan(k)); } catch(e){} return ram ? a.concat(RAM_ITEMS) : a; };
 const ITEMS_ON = k => itemsOn(k || key(today()));
 const cycleMask = k => S.cycleDays[k] & 31;
 const cycleExempt = (k, id) => id === 'saum' || id === 'suhur'
@@ -989,7 +989,7 @@ function goMainTab(to,swipe=false){
   let gesture=null;
   main.addEventListener('touchstart',e=>{
     gesture=null;
-    if(e.touches.length!==1||$('#reportDialog').open||townFull||evOpen||S.settings.onb)return;
+    if(e.touches.length!==1||document.querySelector('dialog[open]')||townFull||evOpen||S.settings.onb)return;
     const touch=e.touches[0];
     if(e.target.closest('input,textarea,select,canvas,.tabs,.gtabs,.wrap,.townwrap,#quickCard,#lifeDial,#diaryLeaf,#diaryPages,#beads'))return;
     gesture={id:touch.identifier,x:touch.clientX,y:touch.clientY,view};
@@ -1087,7 +1087,7 @@ const OWN_MAX_LIST = 12;
 function ownCard(k, day){
   const L = (day && day.own) || [], done = L.filter(o=>o.d).length, y = getDay(key(addD(parse(k),-1))), left = ((y && y.own) || []).filter(o=>!o.d && !L.some(x=>x.t === o.t));
   let h = `<div class="card" id="ownCard" style="--a:var(--gold);--as:color-mix(in srgb,var(--gold) 16%,var(--card))"><div class="rhead"><h2 style="margin:0"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg> Мои дела</h2><span class="rst">${done ? `+${Math.min(done, ECON.ownMax)*ECON.own}${CO}` : `до ${ECON.ownMax} × ${ECON.own}${CO}`}</span></div>`;
-  h += L.map((o,i)=>`<div class="row owni" style="flex-wrap:nowrap;gap:6px"><button class="item grow" data-act="own" data-i="${i}"><span class="mark ${o.d?'full':''}">${o.d?'✓':''}</span><span class="lbl">${esc(o.t)}</span></button><button class="navbtn owndel" data-act="owndel" data-i="${i}" aria-label="Убрать дело">×</button></div>`).join('');
+  h += L.map((o,i)=>`<div class="row owni" style="flex-wrap:nowrap;gap:6px"><button class="item grow" data-act="own" data-i="${i}"><span class="mark ${o.d?'full':''}">${o.d?'✓':''}</span><span class="lbl">${esc(o.t)}</span></button><button class="navbtn owndel" data-act="owndel" data-i="${i}" aria-label="Убрать дело">×</button></div><details class="small"><summary>Изменить дело</summary><div class="row"><input class="in grow" aria-label="Название дела" maxlength="80" value="${esc(o.t)}"><button class="btn" data-act="ownedit" data-i="${i}">Сохранить</button></div></details>`).join('');
   if (L.length < OWN_MAX_LIST) h += `<form data-form="ownadd" class="row" style="flex-wrap:nowrap;gap:8px;margin-top:${L.length?10:4}px"><input class="in grow" name="t" maxlength="80" placeholder="Своё дело на сегодня" autocomplete="off" enterkeyhint="done"><button class="btn pri">Добавить</button></form>`;
   if (left.length) h += `<div class="chips" style="margin-top:8px"><button class="chip btn" data-act="ownyest">Перенести со вчера: ${left.length}</button></div>`;
   h += `<div class="tiny muted" style="margin-top:8px">Любые дела: позвонить, разобрать стол, дописать отчёт. Сделал — отметь, ${ECON.own}${CO} за дело, в день до ${ECON.ownMax}. Дела Веры сюда не пиши — в игре они ничего не дают.</div></div>`;
@@ -1157,7 +1157,7 @@ function vToday(){
   const name = S.settings.name ? `, ${esc(S.settings.name)}` : '';
   const before = viewDate < startDate() ? `<div class="banner">План стартует ${fmtD(startDate())}. Отмечать можно уже сейчас.</div>` : '';
   let h = topbar(isT ? `Ассаляму алейкум${name}` : 'День');
-  h += `<div class="datebar"><button class="navbtn" data-act="dprev">‹</button><div class="d"><b>${fmtD(viewDate)}</b><span class="muted small">${DFULL[viewDate.getDay()]} · ${hijTxt(viewDate)}</span></div><button class="navbtn" data-act="dnext">›</button></div>`;
+  h += `<div class="datebar"><button class="navbtn" data-act="dprev">‹</button><div class="d"><b>${fmtD(viewDate)}</b><span class="muted small">${DFULL[viewDate.getDay()]} · ${hijTxt(viewDate)}</span></div>${viewDate<t?'<button class="navbtn" data-act="dnext" aria-label="День вперёд">›</button>':'<span aria-hidden="true"></span>'}</div>`;
   if (!isT) h += `<div style="text-align:center;margin:-4px 0 10px"><button class="chip btn" data-act="dtoday">Вернуться к сегодня</button></div>`;
   const ramadan = ramadanCard(isT);
   h += ramadan + (isT && !isOwner() && !S.settings.allOpen && unl() > (S.settings.unlSeen || 1) ? unlCard() : '') + yearBanner(isT) + warn + before;
@@ -1167,10 +1167,15 @@ function vToday(){
     ${AXO.map(a=>{ const v = day?axisScore(day,a):0; return `<div class="axis-${a}"><span class="dot" style="background:var(--a)"></span><span class="ln">${AX[a].n}</span><span class="bar"><i style="width:${pct(v)}%"></i></span><b>${pct(v)}%</b></div>`; }).join('')}</div></div>
     <div class="herofoot">${isT && !quickOpen ? '<button class="chip btn" data-act="quickopen">Быстрые отметки</button>' : ''}<span class="chip" title="Засчитанные дни подряд. Один пропуск прощается, два подряд обнуляют">${ic('flame')}Серия: <b>${streak()}</b> дн.</span>${isT?`<a class="chip" id="todayCoins" href="#town">+${nf(coins().today)}${CO} сегодня</a>`:''}${isT && unl() >= 3 && giftAvail() && giftOffer().length ? `<button class="chip btn gchip" data-act="gogift" title="Подарок дня: одна мелочь на выбор">${ic('plus')}Подарок</button>` : ''}${isT ? `<button class="chip btn ${day && day.ev ? 'on' : (curPhase() === 'evening' || curPhase() === 'night') ? 'gchip' : ''}" data-act="evopen">${day && day.ev ? '✓ Итог дня' : 'Итог дня'}</button>` : ''}${yUndo && yUndo.k === k ? `<button class="chip btn on" data-act="asyundo">Отменить «как вчера»</button>` : getDay(key(addD(viewDate,-1))) && viewDate <= t ? `<button class="chip btn" data-act="asyest" title="Отметить те же пункты, что вчера">Как вчера</button>` : ''}</div></div>`;
   h += `<details class="card dfold" ${day && day.focus ? 'open' : ''}><summary>${ic('target')}<b>Главный поступок дня</b><span class="muted tiny">необязательно</span></summary>${inp(`days|${k}|focus`,'Что сегодня самое важное? Одна строка')}</details>`;
+  h += planToday(k);
   AXO.forEach(a=>{
     const its = itemsOn(k).filter(i=>i.ax===a);
     const fold = !!(S.settings.fold || {})[a], nd = its.filter(i => itemVal(day,i.id) >= 1).length;
     h += `<div class="card axcard axis-${a} ${fold ? 'folded' : ''}"><h2 class="axh" data-act="axfold" data-a="${a}" role="button" aria-expanded="${!fold}"><span class="axb">${ic(AXI[a])}</span>${AX[a].n}${fold ? `<span class="tiny muted" style="margin-left:6px;font-weight:500">${nd} из ${its.length}</span>` : ''}<span class="pct">${pct(day?axisScore(day,a):0)}%</span><span class="chev">${fold ? '▸' : '▾'}</span></h2>`;
+    if(its.some(i=>itemWeight(i,k)>1)){
+      const applicable=its.filter(i=>!cycleExempt(k,i.id));
+      h += `<div class="tiny muted">Баллы задач · ${applicable.reduce((n,i)=>n+itemWeight(i,k)*itemVal(day,i.id),0)} из ${applicable.reduce((n,i)=>n+itemWeight(i,k),0)}</div>`;
+    }
     if (fold){ h += (a === 'faith' ? cycleDayCard(k) : '') + '</div>'; return; }
     its.forEach(i=>{
       if (cycleExempt(k,i.id)){ h += `<div class="item"><span class="mark">–</span><span class="lbl">${esc(i.t)}<div class="hint">Не требуется</div></span></div>`; }
@@ -1179,17 +1184,20 @@ function vToday(){
           <div class="pr">${PRAYERS.map((_,j)=>prayerButton(day,k,j,hm(PT[PR5[j]]))).join('')}</div>
           ${v>0?'<div class="pr-legend">Зелёный — вовремя · жёлтый — восполнен</div>':''}</div></div>`;
       } else { const v = itemVal(day,i.id);
-        h += `<button class="item" data-act="tog" data-id="${i.id}"><span class="mark ${v===1?'full':v>0?'half':''}">${v===1?'✓':v>0?'½':''}</span><span class="lbl">${i.t}${mtag(i.id)}${i.id==='muhasaba'?'<div class="hint">Отмечается сама, когда сохраняешь запись в дневнике</div>':''}</span></button>`; }
+        h += `<button class="item" data-act="tog" data-id="${i.id}"><span class="mark ${v===1?'full':v>0?'half':''}">${v===1?'✓':v>0?'½':''}</span><span class="lbl">${esc(i.t)}${mtag(i.id)}${i.id==='muhasaba'?'<div class="hint">Отмечается сама, когда сохраняешь запись в дневнике</div>':''}</span></button>`; }
     });
     if (a === 'faith' && viewDate.getDay() === 5){ const rz = day && day.rz;
       h += `<button class="item" data-act="rz" id="rzItem"><span class="mark ${rz===1?'full':rz==='x'?'half':''}">${rz===1?'✓':rz==='x'?'–':''}</span><span class="lbl">Рузба в мечети<div class="hint">${rz==='x' ? 'Не смог (болезнь, дорога) — серия не прерывается' : 'Пятничная молитва — отметка для себя. Второе нажатие — «не смог»'}</div></span></button>`; }
     if (a === 'body') h += `<div class="sep"></div><div class="muted small" style="margin-bottom:6px">Тренировка сегодня</div><div class="chips">${TRAIN.map(t=>`<button class="chip btn ${day?.tr===t?'on':''}" data-act="tr" data-t="${esc(t)}">${t}</button>`).join('')}</div>`;
     if (axEdit === a){ h += `<div class="axedit"><div class="tiny muted" style="margin:8px 0 6px">Нажми ✕, чтобы убрать пункт. Прошлые отметки сохранятся, старые дни считаются как раньше.</div>
-      ${its.map(i=>`<div class="row axe"><span class="grow small">${esc(i.t)}</span><button class="navbtn" data-act="itdel" data-id="${i.id}" aria-label="Убрать пункт">✕</button></div>`).join('')}
-      <form data-form="itadd" data-a="${a}" class="row" style="gap:8px;margin-top:8px;flex-wrap:nowrap"><input class="in grow" name="t" maxlength="60" placeholder="Новый пункт в «${AX[a].n}»" required style="margin:0"><button class="btn pri">Добавить</button></form>
+      ${(()=>{const peers=itemsAll().filter(i=>i.ax===a&&!i.to);return peers.map(i=>itemEditor(i,peers)).join('');})()}
+      <form data-form="itadd" data-a="${a}"><label class="f">Новый пункт<input class="in" name="t" maxlength="60" required></label>
+        <div class="chips">${PLAN_DAYS.map((day,i)=>`<label class="chip"><input type="checkbox" name="days" value="${i}"> ${day}</label>`).join('')}</div>
+        <p class="tiny muted">Пустой выбор — каждый день.</p><button class="btn pri">Добавить</button></form>
       <button class="btn" style="margin-top:8px;width:100%" data-act="axedit" data-a="">Готово</button></div>`; }
     else if (isT) h += `<button class="axeditbtn" data-act="axedit" data-a="${a}">Изменить пункты</button>`;
     if (a === 'faith') h += hifzBox(isT) + (isT ? qadaMini() : '') + cycleDayCard(k);
+    if (a === 'spirit') h += voluntaryFast(k);
     h += axTools(a, isT) + `</div>`;
   });
   if (isT && !ramadan) h += nextFaithDate(t);
@@ -1537,8 +1545,8 @@ function tCal(){ const t = today(), h0 = hijri(t);
   const days = []; for (let i = 0; i < 31; i++){ const x = addD(d, i), hx = hijri(x); if (hx.m !== m) break; days.push([x, hx]); }
   const lead = (days[0][0].getDay() + 6) % 7, ev = (mm, dd) => HEV.find(e => e[0] === mm && e[1] === dd);
   let h = `<div class="card"><div class="datebar" style="margin:0 0 10px"><button class="navbtn" data-act="calm" data-d="-1">‹</button><div class="d"><b>${HM[m - 1]} ${y}</b><span class="muted small">${fmtD(days[0][0])} — ${fmtD(days[days.length - 1][0])} ${days[days.length - 1][0].getFullYear()}</span></div><button class="navbtn" data-act="calm" data-d="1">›</button></div>
-    <div class="hcal">${DN.map(x => `<span class="hdn">${x}</span>`).join('')}${'<span></span>'.repeat(lead)}${days.map(([x, hx]) => { const e = ev(hx.m, hx.d), wd = x.getDay(), white = hx.d >= 13 && hx.d <= 15, sun = (wd === 1 || wd === 4);
-      return `<span class="hd ${key(x) === key(t) ? 'now' : ''} ${e ? 'ev' : ''} ${hx.m === 9 ? 'ram' : ''}" title="${e ? esc(e[2]) : ''}"><b>${hx.d}</b><i>${x.getDate()}.${pad(x.getMonth() + 1)}</i>${white || sun ? '<em></em>' : ''}</span>`; }).join('')}</div>
+    <div class="hcal">${DN.map(x => `<span class="hdn">${x}</span>`).join('')}${'<span></span>'.repeat(lead)}${days.map(([x, hx]) => { const e = ev(hx.m, hx.d), wd = x.getDay(), white = hx.d >= 13 && hx.d <= 15, sun = eligibleSunnaFast(key(x));
+      return `<span class="hd ${key(x) === key(t) ? 'now' : ''} ${e ? 'ev' : ''} ${hx.m === 9 ? 'ram' : ''}" title="${e ? esc(e[2]) : ''}"><b>${hx.d}</b><i>${x.getDate()}.${pad(x.getMonth() + 1)}</i>${getDay(key(x))?.sunnaFast ? '<b aria-label="Сунна-пост отмечен">✓</b>' : (white || sun) ? '<em></em>' : ''}</span>`; }).join('')}</div>
     <div class="tiny muted" style="margin-top:8px"><span class="hleg ev"></span> праздник или памятный день · <span class="hleg ram"></span> Рамадан · точка — сунна поста (пн, чт, «белые дни» 13–15)</div></div>`;
   const E = hijEvents(8);
   h += `<div class="card"><h2>${ic('cal')} Ближайшие даты</h2>${E.map(e => `<div class="row hev" style="flex-wrap:nowrap"><span class="grow small"><b>${e.txt}</b><br><span class="muted tiny">${fmtD(e.d)} ${e.d.getFullYear()} · ${hijTxt(e.d)}</span></span><span class="chip">${e.i ? `через ${e.i} ${plural(e.i,'день','дня','дней')}` : 'сегодня'}</span></div>`).join('')}</div>`;
@@ -1601,16 +1609,18 @@ function spark(pts){ if (pts.length < 2) return ''; const v = pts.map(p => p.v),
 function pGym(){ const G = gymG(), tk = key(today()), todayL = G.log[tk] || [];
   if (!gymSel || !G.ex.includes(gymSel)) gymSel = G.ex[0] || ''; if (!gymDraft || gymDraft.e !== gymSel){ const sg = gymSuggest(gymSel); gymDraft = {e:gymSel, w:sg.w, r:sg.r, s:sg.s}; }
   const sg = gymSuggest(gymSel), D = gymDraft, num = (f, step, unit) => `<div class="gnum"><span class="tiny muted">${unit}</span><div class="row" style="flex-wrap:nowrap;gap:6px;align-items:center"><button class="navbtn" data-act="gstep" data-f="${f}" data-d="${-step}">−</button><b>${String(D[f]).replace('.', ',')}</b><button class="navbtn" data-act="gstep" data-f="${f}" data-d="${step}">+</button></div></div>`;
-  let h = `<div class="card axis-body"><h2>${ic('dumb')} Тренировка сегодня</h2><div class="chips">${G.ex.map(e => `<button class="chip btn ${e === gymSel ? 'on' : ''}" data-act="gsel" data-e="${esc(e)}">${esc(e)}</button>`).join('')}</div>
+  let h = plannedTraining(tk)+`<div class="card axis-body"><h2>${ic('dumb')} Тренировка сегодня</h2><div class="chips">${G.ex.map(e => `<button class="chip btn ${e === gymSel ? 'on' : ''}" data-act="gsel" data-e="${esc(e)}">${esc(e)}</button>`).join('')}</div>
     <div class="gsug small">${sg.why}</div><div class="gnums">${num('w', 2.5, 'вес, кг (0 — свой)')}${num('r', 1, 'повторов')}${num('s', 1, 'подходов')}</div>
-    <button class="btn pri" style="width:100%;margin-top:10px" data-act="gadd">Записать: ${esc(gymSel)}</button>
+    <button class="btn pri" style="width:100%;margin-top:10px" data-act="gadd" ${gymSel?'':'disabled'}>Записать: ${esc(gymSel)}</button>
+    <button class="btn" style="margin-top:8px" data-act="gplanadd" ${gymSel?'':'disabled'}>В план на сегодня</button>
     ${todayL.length ? `<div class="muted small" style="margin:12px 0 4px">Сегодня записано</div>${todayL.map((x, i) => `<div class="row small" style="flex-wrap:nowrap;padding:4px 0;border-top:1px solid var(--line)"><span class="grow">${esc(x.e)}</span><b>${x.w ? String(x.w).replace('.', ',') + ' кг × ' : ''}${x.r} × ${x.s}</b><button class="navbtn" style="width:30px;height:30px;min-height:0;margin-left:8px" data-act="gdel" data-i="${i}" aria-label="Удалить">✕</button></div>`).join('')}` : ''}</div>`;
-  const prog = G.ex.map(e => ({e, p:gymBest(e)})).filter(x => x.p.length);
+  const names = new Set([...G.ex,...Object.values(G.log).flatMap(rows=>rows.map(x=>x.e))]);
+  const prog = [...names].map(e => ({e, p:gymBest(e)})).filter(x => x.p.length);
   h += `<div class="card row"><h2 class="grow">${ic('chart')} Замеры тела</h2><button class="btn" data-act="ptab" data-t="measures">Открыть замеры</button></div>`;
-  h += foodCard();
+  h += workoutCard(tk)+foodCard()+mealLog(fdG().log[tk]||[])+bodyProgress();
   h += `<div class="card"><h2>${ic('chart')} Прогресс</h2>${prog.length ? prog.map(({e, p}) => `<div class="row" style="flex-wrap:nowrap;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)"><span class="grow small"><b>${esc(e)}</b><br><span class="tiny muted">${p[0].bw ? 'повторов' : 'кг'}: ${String(p[0].v).replace('.', ',')} → <b>${String(p[p.length - 1].v).replace('.', ',')}</b> · тренировок: ${p.length}</span></span>${spark(p.slice(-12))}</div>`).join('') : '<div class="small muted">Запиши первую тренировку — здесь появится рост силы по каждому упражнению.</div>'}</div>`;
   h += `<div class="card"><h2>${ic('plus')} Своё упражнение</h2><div class="row" style="flex-wrap:nowrap;gap:8px"><input class="in grow" id="g_t" maxlength="30" placeholder="Например: выпады" style="margin:0"><button class="btn" data-act="gex">Добавить</button></div></div>`;
-  return h; }
+  return h+exerciseEditor(G); }
 
 /* ================== ПОСТРОЕНО СЕГОДНЯ ================== */
 // По журналу покупок с полем w: здания, клетки квартала, свой и соседний участок. Снесённое и перенесённое не подсвечивается.
@@ -1686,6 +1696,7 @@ function onbHTML(){ const O = onbInit();
     <div class="onbblk"><b>Что отмечать каждый день</b><div class="tiny muted" style="margin:2px 0 8px">Выбери, что подходит. Потом можно убрать и добавить свои пункты — кнопка «Изменить пункты» в каждом разделе.</div>
       ${AXO.map(a => `<div class="onbax axis-${a}"><span class="onbaxn"><span class="dot" style="background:var(--${a})"></span>${AX[a].n}<span class="tiny muted" style="font-weight:400">· ${({faith:'Коран, намаз, крепкий иман', mind:'учёба и чтение', spirit:'преодоление страхов, мухасаба', body:'трансформация тела'})[a]}</span></span><div class="chips">${CATALOG[a].map(([id, t]) => `<button class="chip btn ${O.items.has(id) ? 'on' : ''}" data-act="onbitem" data-id="${id}">${O.items.has(id) ? '✓ ' : ''}${t}</button>`).join('')}</div></div>`).join('')}</div>
     <div class="onbblk"><b>Оформление</b><div class="chips" style="margin-top:6px">${[['off','Светлый фон'],['on','Тёмный фон']].map(([v,n]) => `<button class="chip btn ${(S.settings.dark||'off')===v?'on':''}" data-act="onbdark" data-v="${v}">${n}</button>`).join('')}</div><div class="themes" style="margin-top:8px">${Object.entries(THEMES).map(([k, [n, a, b, c]]) => `<button class="thbtn ${O.theme === k ? 'on' : ''}" data-act="onbtheme" data-t="${k}"><span class="thsw"><i style="background:${a}"></i><i style="background:${b}"></i><i style="background:${c}"></i></span>${n}</button>`).join('')}</div></div>
+    <div class="onbblk"><b>Годовой план</b><p class="small muted">Можно загрузить программу или подготовить её по шаблону.</p>${planSetupControls()}</div>
     <button class="btn pri" data-act="onbdone" style="width:100%;padding:14px;font-size:17px">Начать</button>
     <button class="btn" data-act="import" style="width:100%;margin-top:8px">${ic('up')}У меня есть копия — загрузить из файла</button></div>`;
   return h; }
@@ -1783,7 +1794,7 @@ function foodCard(){ const F = fdG(), tk = key(today()), L = F.log[tk] || [], T 
     <div class="chips" style="margin-top:10px">${['Завтрак','Обед','Ужин','Перекус'].map(n => `<button class="chip btn ${D.n === n ? 'on' : ''}" data-act="fdmeal" data-n="${n}">${n}</button>`).join('')}</div>
     <div class="gnums" style="margin-top:6px"><div class="gnum"><span class="tiny">ккал</span><div class="row" style="flex-wrap:nowrap;gap:6px;align-items:center">${st('k', 50)}</div></div><div class="gnum"><span class="tiny">белок, г</span><div class="row" style="flex-wrap:nowrap;gap:6px;align-items:center">${st('p', 5)}</div></div></div>
     <button class="btn pri" style="width:100%;margin-top:8px" data-act="fdadd">Записать: ${D.n} · ${D.k} ккал</button>
-    ${L.length ? L.map((x, i) => `<div class="row small" style="flex-wrap:nowrap;padding:4px 0;border-top:1px solid var(--line)"><span class="grow">${esc(x.n)}</span><b>${x.k} ккал · ${x.p} г</b><button class="navbtn" style="width:30px;height:30px;min-height:0;margin-left:8px" data-act="fddel" data-i="${i}" aria-label="Удалить">✕</button></div>`).join('') : ''}
+    ${L.length ? L.map((x, i) => `<div class="row small" style="flex-wrap:nowrap;padding:4px 0;border-top:1px solid var(--line)"><span class="grow">${esc(x.n)}${x.name?' · '+esc(x.name)+' · '+x.grams+' г':''}</span><b>${x.k} ккал · ${x.p} г</b><button class="navbtn" style="width:30px;height:30px;min-height:0;margin-left:8px" data-act="fddel" data-i="${i}" aria-label="Удалить">✕</button></div>`).join('') : ''}
     <details style="margin-top:10px" ${T ? '' : 'open'}><summary class="small" style="cursor:pointer;color:var(--spirit)">Мои данные для расчёта нормы</summary>
       <div class="nums" style="margin-top:8px"><label class="f">Рост, см${inp('food|prof|h', '190', 'num')}</label><label class="f">Возраст${inp('food|prof|a', '30', 'num')}</label><label class="f">Вес, кг (пусто — из замеров)${inp('food|prof|w', T ? String(T.w) : '', 'num')}</label></div>
       <div class="chips" style="margin-top:8px">${[['m','Мужчина'],['f','Женщина']].map(([v, n]) => `<button class="chip btn ${(P.sex || 'm') === v ? 'on' : ''}" data-act="fdprof" data-f="sex" data-v="${v}">${n}</button>`).join('')}</div>
@@ -1826,7 +1837,7 @@ function waySub(id){ try { const t = today(), tk = key(t);
   if (id === 'timer') return `${S.timers.list.length} таймеров`;
   } catch(e){} return ''; }
 function vWay(){ const a = AX[wayTab] ? wayTab : 'faith';
-  let h = topbar('Путь');
+  let h = topbar('Путь')+'<div class="row" style="margin-bottom:8px">'+planSetupControls()+'</div>';
   h += wayWheelOpen ? wayWheel() : `<div class="chips" style="margin-bottom:10px"><button class="chip btn" data-act="wheelToggle">${ic('compass')} Колесо жизни</button><a class="chip btn" href="#tools" data-act="gotool" data-t="timer">${ic('timer')} Таймеры</a></div>`;
   h += `<div class="waytabs">${AXO.map(x => `<button class="wt axis-${x} ${x === a ? 'on' : ''}" data-act="wayax" data-a="${x}"><span class="axb">${ic(AXI[x])}</span>${AX[x].n}</button>`).join('')}</div>`;
   const tk = key(today()), day = getDay(tk), its = itemsOn(tk).filter(i=>i.ax===a), nd = its.filter(i=>itemVal(day,i.id)>=1).length;
@@ -1836,6 +1847,17 @@ function vWay(){ const a = AX[wayTab] ? wayTab : 'faith';
     ${a === 'spirit' ? '<div class="small muted" style="margin-top:4px">Самочувствие, размышления, работа со страхами и отношения с близкими.</div>' : ''}
     ${goal ? `<div class="small" style="margin-top:6px"><span class="muted">Цель года:</span> ${esc(goal)}</div>` : `<div class="tiny muted" style="margin-top:6px">${planOn() ? 'Цель года можно записать в «Плане».' : 'Цель года можно записать, если включить «План года» в настройках.'}</div>`}
     <a class="waytoday" href="#today" data-act="dtoday"><span>Сегодня в разделе: <b>${nd} из ${its.length}</b></span><span class="bar" style="flex:1"><i style="width:${pct(its.length ? nd/its.length : 0)}%;background:var(--a)"></i></span><span class="dgo">отметить →</span></a></div>`;
+  const progress=day?axisScore(day,a):0;
+  const colors=['--line','--a'];
+  const ring=`<svg width="62" height="62" viewBox="0 0 62 62" role="img" aria-label="Выполнено ${pct(progress)} процентов"><circle cx="31" cy="31" r="25" fill="none" stroke="var(${colors[0]})" stroke-width="6"/><circle cx="31" cy="31" r="25" fill="none" stroke="var(${colors[1]})" stroke-width="6" pathLength="100" stroke-dasharray="${pct(progress)} 100" transform="rotate(-90 31 31)"/><text x="31" y="35" text-anchor="middle" fill="currentColor" font-size="12">${pct(progress)}%</text></svg>`;
+  const activity=a==='body'?activitySummary(tk):null;
+  const details={
+    faith:'Намазы · '+prayerDone(day,tk)+' из '+prayerSlots(tk).length+' · Коран '+(day?.n?.quran||0)+' мин',
+    mind:'Чтение · '+(day?.n?.pages||0)+' стр.',
+    spirit:'Мухасаба · '+(day?.c?.muhasaba?'отмечена':'—')+' · Шаг навстречу страху · '+(day?.c?.fear?'отмечен':'—'),
+    body:activity?'Шаги · '+nf(activity.steps)+' · Активность · '+(activity.active===null?'—':'≈'+Math.round(activity.active)+' ккал'):''
+  };
+  h += `<div class="card row axis-${a}">${ring}<div class="grow"><b>Сегодня</b><div class="small muted">${details[a]}</div></div></div>`;
   h += `<div class="waygrid">${WAY[a].map(([id, v, t, icn, n]) => { const lock = !viewOpen(v); return `<button class="wtile ${lock ? 'locked' : ''}" data-act="wgo" data-v="${v}" data-t="${t}" data-a="${a}" ${lock ? 'disabled' : ''}><span class="wti axis-${a}">${ic(icn)}</span><b>${n}</b><span class="tiny muted">${lock ? 'откроется позже' : esc(waySub(id))}</span></button>`; }).join('')}</div>`;
   if (a === 'spirit' && S.bigCh && S.bigCh.length) h += `<div class="card"><h2>${ic('target')} Большие вызовы года</h2>${S.bigCh.map((b, i) => `<button class="item" data-act="bigch" data-i="${i}"><span class="mark ${b.done ? 'full' : ''}">${b.done ? '✓' : ''}</span><span class="lbl">${esc(b.t)}${b.date ? `<div class="hint">пройден ${fmtD(parse(b.date))}</div>` : ''}</span></button>`).join('')}</div>`;
   const tm = S.timers.list.filter(p => tItem(p) && tItem(p).ax === a);
@@ -1965,6 +1987,20 @@ function vWeek(){
 /* ================== ИТОГИ / СТАТИСТИКА ================== */
 function periodRange(){
   const t = today();
+  if(statT==='four'){
+    const b=addD(t,28*statO), a=addD(b,-27);
+    return {a,b,title:'4 недели · '+fmtD(a)+' — '+fmtD(b),key:key(a),kind:'four'};
+  }
+  if(statT==='quarter'){
+    const phases=activeProgram()?.phases;
+    if(phases){
+      const current=Math.max(0,phases.findLastIndex(p=>p.start<=key(t)));
+      const phase=phases[Math.max(0,Math.min(phases.length-1,current+statO))];
+      return {a:parse(phase.start),b:parse(phase.end),title:phase.title,key:phase.start,kind:'quarter'};
+    }
+    const a=new Date(t.getFullYear(),Math.floor(t.getMonth()/3)*3+3*statO,1),b=new Date(a.getFullYear(),a.getMonth()+3,0);
+    return {a,b,title:'Квартал · '+fmtD(a)+' — '+fmtD(b),key:key(a),kind:'quarter'};
+  }
   if (statT === 'week'){ const a = addD(monday(t), 7*statO); return {a, b:addD(a,6), title:`${fmtD(a)} — ${fmtD(addD(a,6))}`, key:key(a), kind:'week', weekly:true}; }
   if (statT === 'month'){ const a = new Date(t.getFullYear(), t.getMonth()+statO, 1); const b = new Date(a.getFullYear(), a.getMonth()+1, 0); return {a, b, title:`${MN[a.getMonth()]} ${a.getFullYear()}`, key:`${a.getFullYear()}-${pad(a.getMonth()+1)}`, kind:'month'}; }
   if (statT === 'stage'){ const i = Math.min(4, Math.max(0, stageIdx(t)+statO)); const s = STAGES[i]; return {a:mk(s.from), b:mk(s.to), title:`${s.n} — «${s.t}»`, key:String(i), idx:i, kind:'stage'}; }
@@ -2040,8 +2076,8 @@ function weeklyComparison(c, title=true){
 }
 function vStats(){
   const R = periodRange(), c = collect(R.a, R.b);
-  let h = topbar('Итоги');
-  h += `<div class="tabs">${[['week','Неделя'],['month','Месяц'],['stage','Этап (квартал)'],['year','Год']].filter(([k])=>k !== 'stage' || isOwner()).map(([k,n])=>`<button class="${statT===k?'on':''}" data-act="stt" data-t="${k}">${n}</button>`).join('')}</div>`;
+  let h = topbar('Итоги')+'<div class="row" style="margin-bottom:8px">'+planSetupControls()+'</div>';
+  h += `<div class="tabs">${[['week','Неделя'],['four','4 недели'],['month','Месяц'],['quarter','Квартал'],['stage','Этап плана'],['year','Год']].filter(([k])=>k !== 'stage' || isOwner()).map(([k,n])=>`<button class="${statT===k?'on':''}" data-act="stt" data-t="${k}">${n}</button>`).join('')}</div>`;
   h += `<div class="datebar">${statT!=='year'?`<button class="navbtn" data-act="sprev">‹</button>`:''}<div class="d"><b style="font-size:17px">${R.title}</b><span class="muted small">${c.n} дн. учтено</span></div>${statT!=='year'?`<button class="navbtn" data-act="snext">›</button>`:''}</div>`;
   if (!c.n){ h += `<div class="card muted">За этот период ещё нет прошедших дней плана.</div>`; return h + reviewBlock(R); }
   h += `<div class="card row"><span class="grow small">${R.b > today() ? 'Предварительный отчёт' : 'Отчёт за период'}</span><button class="btn" data-act="report">Открыть отчёт для PDF</button></div>`;
@@ -2071,7 +2107,9 @@ function vStats(){
   h += `<div class="card"><h2>Вес</h2>${lineChart(weightPoints(statT==='year'?null:R.a, statT==='year'?null:R.b))}</div>`;
   const it = ITEMS_ON().map(i=>({i, v:c.days.reduce((x,d)=>x+itemVal(d,i.id),0)/(c.n||1)})).sort((a,b)=>a.v-b.v);
   h += `<div class="card"><h2>Что отмечалось реже</h2>${it.slice(0,3).map(x=>`<div class="axrow axis-${x.i.ax}" style="grid-template-columns:1fr 90px 44px"><span>${x.i.t}</span><div class="bar"><i style="width:${pct(x.v)}%"></i></div><b>${pct(x.v)}%</b></div>`).join('')}</div>`;
-  h += '</details><details class="card stat-detail"><summary>Мои заметки за период</summary>'+reviewBlock(R)+'</details>';
+  h += '</details>';
+  const notes=reviewBlock(R);
+  if(notes)h += '<details class="card stat-detail"><summary>Мои заметки за период</summary>'+notes+'</details>';
   return h;
 }
 function reportBuckets(c, R){
@@ -2157,6 +2195,17 @@ function reportHTML(R){
     ['Шаги навстречу страхам',x=>x.fear],
     ['Средний сон, ч',x=>x.sleep?moodNumber(x.sleep):'—'],
     ['Дни с оценкой настроения',x=>moodScores(x).filter(v=>v!==null).length],
+    ['Баллы годового плана',x=>{
+      let done=0,total=0;
+      for(const date of x.list){
+        const id=key(date), plan=activeProgram(id);
+        for(const task of programTasks(plan,id)){total+=task.weight;if(plan.marks?.[id]?.[task.id])done+=task.weight;}
+      }
+      return total?done+' из '+total:'—';
+    }],
+    ['Дни силовых по журналу',x=>x.list.filter(d=>(S.gym?.log?.[key(d)]||[]).length).length],
+    ['Кардиосессии',x=>x.list.reduce((sum,d)=>sum+(S.gym?.activity?.[key(d)]||[]).filter(row=>!row.type.startsWith('strength')).length,0)],
+    ['Записано шагов',x=>Math.round(x.days.reduce((sum,d)=>sum+(Number(d?.n?.steps)||0)*1000,0))],
     ['Прочитано книг',x=>{const a=key(x.list[0]),b=key(x.list.at(-1));return S.books.filter(book=>book?.s===2&&book.done>=a&&book.done<=b).length;}]
   ];
   const weights=weightPoints(R.a,c.list.at(-1));
@@ -2175,7 +2224,7 @@ function reportHTML(R){
   const firstReading=reading[0], lastReading=reading.at(-1);
   const readingNote=R.kind==='year'&&reading.length>=2&&firstReading.read!==lastReading.read
     ? '<p>Дни с чтением в начале и конце периода. '+firstReading.label+' — '+firstReading.read+' из '+firstReading.total+', '+lastReading.label+' — '+lastReading.read+' из '+lastReading.total+'.</p>' : '';
-  const span=c.list.at(-1), name=R.weekly?'Отчёт за неделю':R.kind==='year'?'Отчёт за год':R.kind==='month'?'Отчёт за месяц':'Отчёт за этап';
+  const span=c.list.at(-1), name=R.weekly?'Отчёт за неделю':R.kind==='year'?'Отчёт за год':R.kind==='month'?'Отчёт за месяц':R.kind==='four'?'Отчёт за 4 недели':R.kind==='quarter'?'Отчёт за квартал':'Отчёт за этап';
   return '<article class="report-sheet">'+
     '<p class="report-brand small">ИХСАН · ЛИЧНЫЕ ИТОГИ</p><h1 id="reportTitle">'+name+'</h1><p class="muted">'+dated(c.list[0],span)+' · '+c.n+' дн.'+(R.b>=today()?' · период ещё идёт':'')+'</p>'+
     '<div class="report-metrics"><div><strong>'+pct(c.avg)+'%</strong>Средний балл дня</div><div><strong>'+kept+'</strong>Засчитано дней</div><div><strong>'+c.best+'</strong>Лучшая серия, дн.</div></div>'+
@@ -2445,6 +2494,7 @@ function openReport(){
 }
 
 function reviewBlock(R){
+  if (statT === 'four' || statT === 'quarter') return '';
   const base = `rev|${statT}|${R.key}`;
   if (statT === 'week') return `<div class="card"><h2><svg class="ic" aria-hidden="true"><use href="#i-mirror"/></svg> Разбор недели</h2><label class="f">Что сорвало плохие дни?${txt(base+'|q1','',2)}</label><label class="f">Что получилось лучше всего?${txt(base+'|q2','',2)}</label><label class="f">Одно, что меняю${txt(base+'|q3','',2)}</label></div>`;
   if (statT === 'month') return `<div class="card"><h2><svg class="ic" aria-hidden="true"><use href="#i-mirror"/></svg> Итоги месяца</h2>${AXO.map(a=>`<label class="f"><span class="dot" style="background:var(--${a})"></span> ${AX[a].n}: что получилось, что нет, что меняю${txt(base+'|'+a,'',2)}</label>`).join('')}
@@ -2609,7 +2659,7 @@ const BODY_MEASURES = [
   ['calf','Икры','Проведи ленту вокруг самой широкой части икры. Каждый раз измеряй ту же ногу в одном положении.']
 ];
 const PERFORMANCE_MEASURES = [['sq','Присед'],['bp','Жим'],['dl','Становая'],['pu','Подтягивания'],['run','5 км, мин']];
-const MEASURE_FIELDS = [['w','Вес, кг'], ...BODY_MEASURES.map(([id,label])=>[id,label+', см']), ...PERFORMANCE_MEASURES];
+const MEASURE_FIELDS = [['w','Вес, кг'],['fatPercent','Жир тела, %'], ...BODY_MEASURES.map(([id,label])=>[id,label+', см']), ...PERFORMANCE_MEASURES];
 function measureInput(id,label){
   const last = latest(id);
   return `<div class="nfield"><label class="f" for="m_${id}">${label}${last!=null?` <span class="tiny">· было ${last}</span>`:''}</label>
@@ -2628,7 +2678,7 @@ function pMeasures(){
   }).reverse().join('');
   return `<div class="card"><h2>${ic('plus')} Новый замер</h2>
     <div class="nums"><label class="f">Дата<input class="in" id="m_d" type="date" value="${key(today())}"></label>
-    ${measureInput('w','Вес, кг')}</div>
+    ${measureInput('w','Вес, кг')}${measureInput('fatPercent','Жир тела, %')}</div>
     <h3>Обхваты</h3><p class="small muted">Используй мягкую ленту. Пусть она прилегает к коже без натяжения. Для сравнения повторяй замеры в тех же местах и условиях.</p>
     <div class="nums">${BODY_MEASURES.map(bodyInput).join('')}</div>
     <h3>Результаты в упражнениях</h3><div class="nums">${PERFORMANCE_MEASURES.map(([id,label])=>measureInput(id,label)).join('')}</div>
@@ -2949,7 +2999,7 @@ async function saveEntry(silent){
     if(S!==state||KEY!==secret)return false;
     if(encrypted){
       state.diary[cache.k]=encrypted;
-      if((entry.q1||entry.q2||entry.q3||'').trim())ensureDay(cache.k).c.muhasaba=1;
+      if(['free','q1','q2','q3'].some(field=>String(entry[field]||'').trim()))ensureDay(cache.k).c.muhasaba=1;
     }else delete state.diary[cache.k];
     if(!save(true))return false;
     if(cache.revision===revision)cache.dirty=false;
@@ -3061,6 +3111,7 @@ function vSetup(){
     <div class="muted tiny" style="margin-top:6px">Сейчас: ${Wx.N[Wx.now().k]}. Погода меняется сама по дням и времени года: летом чаще ясно, осенью дожди, зимой снег. Без интернета. «Всегда ясно» — если телефон греется.</div>
     <div class="row" style="margin-top:12px;flex-wrap:nowrap"><span class="small" style="flex:1">Жизнь в городе<br><span class="tiny muted">Человечки, машины и автобус на карте. Выключи, если телефон греется или карта идёт рывками.</span></span><button class="chip btn ${S.settings.life!==false?'on':''}" data-act="life">${S.settings.life!==false?'вкл':'выкл'}</button></div><div></div></div>`;
   h += `<div class="card"><h2>Пол</h2>${sexChoices()}</div>` + cycleSettings();
+  h += `<div class="card"><h2>Сунна-пост</h2><label class="row"><input type="checkbox" data-bindc="settings|sunnaFast" ${S.settings.sunnaFast?'checked':''}> Показывать добровольный пост в «Нафсе» по понедельникам и четвергам</label></div>`;
   h += `<div class="card"><h2>Быстрые отметки</h2><button class="chip btn ${S.settings.quickStart ? 'on' : ''}" data-act="ctog" data-p="settings|quickStart">${S.settings.quickStart ? 'Показывать карточки при первом открытии «Сегодня»' : 'Открывать карточки по кнопке'}</button></div>`;
   h += `<div class="card"><h2>${ic('flame')} Минимальный день</h2><div class="small">До трёх пунктов, которые держат день в плохие дни. Сделал все — день засчитан и серия не рвётся, даже если остальное не успел. Монет минимум сам по себе не даёт.</div>
     <div class="chips" style="margin-top:10px">${ITEMS_ON().map(i=>`<button class="chip btn ${minSet().includes(i.id)?'on':''}" data-act="minpick" data-id="${i.id}">${MIN_T[i.id] || esc(i.t)}</button>`).join('')}</div>
@@ -5159,7 +5210,37 @@ document.addEventListener('click', async e => {
     case 'evdone': { const d = ensureDay(key(today())), kept = dayKept(d); d.ev = 1; save(); evOpen = false; toast(kept ? 'Итог подведён. Доброй ночи' : 'Итог подведён. Завтра — новый день'); break; }
     case 'evsave': await evSave(); return;
     case 'dprev': viewDate = addD(viewDate,-1); break;
-    case 'dnext': viewDate = addD(viewDate,1); break;
+    case 'programopen': showProgram(); return;
+    case 'programclose': $('#programDialog').close(); return;
+    case 'programcopy': {
+      const field=$('#programPrompt');
+      try { await navigator.clipboard.writeText(field.value); $('#programStatus').textContent='Промпт скопирован.'; }
+      catch { field.focus();field.select(); $('#programStatus').textContent=document.execCommand('copy')?'Промпт скопирован.':'Нажми «Копировать» в меню выделения.'; }
+      return;
+    }
+    case 'programstart':
+      if(activeProgram() && !el.dataset.confirm){
+        el.dataset.confirm='1';el.textContent='Подтвердить замену с сегодняшнего дня';return;
+      }
+      activateProgram();return;
+    case 'programmark': {
+      const date=el.dataset.k, plan=activeProgram(date);
+      if(!plan || date>key(today()) || !programTasks(plan,date).some(t=>t.id===el.dataset.id))return;
+      const marks=(plan.marks[date] ||= {});
+      if(marks[el.dataset.id])delete marks[el.dataset.id];else marks[el.dataset.id]=1;
+      save(true);break;
+    }
+    case 'programskip': {
+      const date=key(today()), plan=activeProgram(date);
+      if(!plan)return;
+      (plan.edits[date] ||= {})[el.dataset.id]={skip:true};save(true);break;
+    }
+    case 'sunnafast': {
+      const date=el.dataset.k;
+      if(date>key(today())||!eligibleSunnaFast(date))return;
+      const day=ensureDay(date);day.sunnaFast=!day.sunnaFast;save(true);break;
+    }
+    case 'dnext': if (viewDate < today()) viewDate = addD(viewDate,1); break;
     case 'dtoday': viewDate = today(); break;
     case 'quickopen':
       quickIndex = 0; quickOpen = true;
@@ -5252,7 +5333,41 @@ document.addEventListener('click', async e => {
     case 'hrev': { const s = S.suras[+el.dataset.i]; if (!s) return; const ok = el.dataset.q === 'ok'; s.lr = key(today()); s.iv = ok ? Math.min(90, Math.round(Math.max(2, (s.iv || 1)*2.2))) : 1; s.rc = (s.rc || 0) + 1; save(); toast(ok ? `${s.n}: следующее повторение через ${s.iv} ${plural(s.iv,'день','дня','дней')}` : `${s.n}: повторим завтра`); break; }
     case 'gsel': gymSel = el.dataset.e; gymDraft = null; break;
     case 'gstep': { const f = el.dataset.f, d = +el.dataset.d; gymDraft[f] = Math.max(f === 'w' ? 0 : 1, Math.round((+gymDraft[f] + d)*10)/10); break; }
-    case 'gadd': { const G = gymG(), tk = key(today()); (G.log[tk] ||= []).push({e:gymDraft.e, w:+gymDraft.w, r:+gymDraft.r, s:+gymDraft.s}); const d = ensureDay(tk); if (itemsOn(tk).some(i => i.id === 'train') && !d.c.train){ d.c.train = 1; toast('Записано · «Тренировка» отмечена ✓'); } else toast('Записано ✓'); save(); break; }
+    case 'gplanadd': {
+      if(!gymDraft?.e)return;
+      const gym=gymG(), date=key(today());gym.plans ||= {};
+      (gym.plans[date] ||= []).push({...gymDraft});save(true);break;
+    }
+    case 'gplanremove': {
+      trainingPlan(key(today())).splice(Number(el.dataset.i),1);
+      if(gymDraft)delete gymDraft.planIndex;
+      save(true);break;
+    }
+    case 'gplanned': {
+      const row=trainingPlan(key(today()))[Number(el.dataset.i)];
+      if(!row||row.done||!gymG().ex.includes(row.e))return;
+      gymSel=row.e;gymDraft={e:row.e,w:row.w,r:row.r,s:row.s,planIndex:Number(el.dataset.i)};break;
+    }
+    case 'garchive': {
+      const name=el.dataset.name, gym=gymG();
+      if(!await ask('Убрать упражнение из списка? Записи о тренировках сохранятся.','Убрать'))return;
+      gym.ex=gym.ex.filter(e=>e!==name);
+      for(const [date,rows] of Object.entries(gym.plans||{}))
+        if(date>=key(today()))gym.plans[date]=rows.filter(row=>row.e!==name||row.done);
+      gymDraft=null;save(true);break;
+    }
+    case 'activitydelete': {
+      (gymG().activity?.[key(today())]||[]).splice(Number(el.dataset.i),1);save(true);break;
+    }
+    case 'fdforget': (fdG().favorites||[]).splice(Number(el.dataset.i),1);save(true);break;
+    case 'fdrepeat': {
+      const food=fdG(), date=key(today()), item=food.favorites?.[Number(el.dataset.i)];
+      if(item?.name){(food.log[date] ||= []).push({...item});save(true);}break;
+    }
+    case 'gadd': { const G = gymG(), tk = key(today()); if(!gymDraft?.e||!G.ex.includes(gymDraft.e))return;
+      (G.log[tk] ||= []).push({e:gymDraft.e, w:+gymDraft.w, r:+gymDraft.r, s:+gymDraft.s, groups:[...exerciseMuscles(gymDraft.e)]});
+      const planned=trainingPlan(tk)[gymDraft.planIndex];
+      if(planned?.e===gymDraft.e){planned.done=true;delete gymDraft.planIndex;} const d = ensureDay(tk); if (itemsOn(tk).some(i => i.id === 'train') && !d.c.train){ d.c.train = 1; toast('Записано · «Тренировка» отмечена ✓'); } else toast('Записано ✓'); save(); break; }
     case 'gdel': { const G = gymG(), tk = key(today()); (G.log[tk] || []).splice(+el.dataset.i, 1); save(); break; }
     case 'gex': { const t = ($('#g_t').value || '').trim().slice(0, 30); if (!t) return toast('Впиши название'); const G = gymG(); if (!G.ex.includes(t)) G.ex.push(t); gymSel = t; gymDraft = null; save(); break; }
     case 'fadd': { const t = $('#f_t').value.trim(); if (!t) return toast('Впиши страх'); S.fears.push({t, s:+$('#f_s').value, step:'', done:false, date:''}); save(); toast('Добавлено на ступень '+$('#f_s').value); break; }
@@ -5265,7 +5380,7 @@ document.addEventListener('click', async e => {
         if (field.validity.badInput) return toast('Проверь значение: '+label);
         if (field.value === '') continue;
         const value = Number(field.value);
-        if (!Number.isFinite(value) || value < 0 || (value === 0 && label.endsWith(', см'))) return toast('Проверь значение: '+label);
+        if (!Number.isFinite(value) || value < 0 || (value === 0 && label.endsWith(', см')) || (id==='fatPercent' && value>100)) return toast('Проверь значение: '+label);
         measurement[id] = value;
       }
       if (Object.keys(measurement).length === 1) return toast('Заполни хотя бы одно поле');
@@ -5322,6 +5437,14 @@ document.addEventListener('click', async e => {
       if (t === 'fear'){ const d = ensureDay(key(today())); if (d.c.fear === 1) return toast('Шаг сегодня уже отмечен'); d.c.fear = 1; save(); toast('Шаг вопреки страху отмечен'); break; }
       return; }
     case 'own': { const d = ensureDay(k), o = (d.own||[])[+el.dataset.i]; if (!o) return; o.d = o.d ? 0 : 1; save(); if (o.d){ const n = d.own.filter(x=>x.d).length; if (n <= ECON.ownMax){ const r0 = el.getBoundingClientRect(); flyFrom = [r0.left + 22, r0.top + 20]; afterFns.push(flyCoin); } else toast(`Засчитано уже ${ECON.ownMax} дел — сверх них монеты не идут`); } break; }
+    case 'ownedit': {
+      const row=getDay(k)?.own?.[Number(el.dataset.i)];
+      if(!row)return;
+      const field=el.closest('details')?.querySelector('input');
+      const title=String(field?.value||'').trim().slice(0,80);
+      if(!title)return toast('Впиши название дела');
+      row.t=title;save(true);break;
+    }
     case 'owndel': { const d = ensureDay(k); if (!d.own) return; d.own.splice(+el.dataset.i, 1); save(); break; }
     case 'ownyest': { const d = ensureDay(k), y = getDay(key(addD(parse(k),-1))); d.own ||= []; ((y && y.own) || []).filter(o=>!o.d && !d.own.some(x=>x.t === o.t)).forEach(o=>{ if (d.own.length < OWN_MAX_LIST) d.own.push({t:o.t, d:0}); }); save(); break; }
     case 'rz': case 'wrz': { const dk = a === 'rz' ? k : el.dataset.k; if (parse(dk).getDay() !== 5 || parse(dk) > today()) return toast(parse(dk) > today() ? 'Эта пятница ещё впереди' : 'Рузба — только по пятницам'); const d = ensureDay(dk);
@@ -5412,6 +5535,19 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', async e => {
   const t = e.target;
+  if(t.id==='programDate' && planDate(t.value)){programDate=t.value;showProgram();return;}
+  if(t.id==='programFile' && t.files?.[0]){
+    const file=t.files[0], state=S;
+    try {
+      if(file.size>2e6)throw Error('Файл программы слишком большой.');
+      const draft=decodeProgram(JSON.parse(await file.text()));
+      if(S!==state||!$('#programDialog').open)return;
+      programDraft=draft;programDate=[key(today()),draft.phases[0].start].sort().at(-1);showProgram();
+    } catch(error){
+      if($('#programDialog').open)$('#programStatus').textContent=error instanceof SyntaxError?'В файле должен быть JSON программы.':error.message;
+    }
+    return;
+  }
   if (t.dataset.bindc){ setPath(t.dataset.bindc, t.checked); save(); }
   if (t.dataset.bind && t.tagName==='SELECT'){ render(); }
   if (t.id === 'ddate' && t.value)await setDiaryDate(t.value);
@@ -5424,6 +5560,83 @@ document.addEventListener('change', async e => {
 document.addEventListener('submit', async e => {
   const f = e.target; if (!f.dataset.form) return; e.preventDefault(); const fd = new FormData(f);
   try {
+    if(f.dataset.form==='gymexercise'){
+      const gym=gymG(), old=f.dataset.name, title=String(fd.get('title')||'').trim().slice(0,30);
+      if(!title||!gym.ex.includes(old))return;
+      if(title!==old&&gym.ex.includes(title))return toast('Такое упражнение уже есть');
+      gym.groups ||= {};
+      const groups=fd.getAll('groups').filter(group=>BODY_MUSCLES.includes(group));
+      if(old!==title){
+        gym.ex[gym.ex.indexOf(old)]=title;
+        for(const row of [...Object.values(gym.log),...Object.values(gym.plans||{})].flat())
+          if(row.e===old)row.e=title;
+        delete gym.groups[old];
+      }
+      Object.defineProperty(gym.groups,title,{value:groups,writable:true,configurable:true,enumerable:true});
+      if(gymSel===old)gymSel=title;
+      gymDraft=null;save(true);render();return;
+    }
+    if(f.dataset.form==='activityadd'){
+      const gym=gymG(), keyToday=key(today()), type=String(fd.get('type')), meta=ACTIVITY_TYPES[type];
+      const minutes=Number(fd.get('minutes')), distance=Number(fd.get('distance'));
+      if(!Object.hasOwn(ACTIVITY_TYPES,type)||!(minutes>=1&&minutes<=600)||!(distance>=0&&distance<=300))return toast('Проверь данные активности');
+      const steps=meta[2]?(fd.get('steps')===''?minutes*(type==='run'?160:100):Number(fd.get('steps'))):0;
+      if(!(steps>=0&&steps<=100000))return toast('Проверь число шагов');
+      gym.activity ||= {}; (gym.activity[keyToday] ||= []).push({type,minutes,distance,steps});
+      const day=ensureDay(keyToday);
+      if(itemsOn(keyToday).some(item=>item.id==='train')&&!day.c.train)day.c.train=1;
+      save(true);render();return;
+    }
+    if(f.dataset.form==='foodproduct'){
+      const name=String(fd.get('name')||'').trim().slice(0,80), meal=fd.get('meal'), grams=Number(fd.get('grams'));
+      if(!name||!FOOD_MEALS.includes(meal)||!(grams>0&&grams<=5000))return toast('Проверь название и порцию');
+      const row={n:meal,name,grams};
+      for(const id of ['k','p','fat','carbs']){
+        const value=Number(fd.get(id));
+        if(!Number.isFinite(value)||value<0||value>(id==='k'?1000:100))return toast('Проверь пищевую ценность');
+        row[id]=Math.round(value*grams/10)/10;
+      }
+      const date=key(today()), food=fdG();
+      (food.log[date] ||= []).push(row);
+      if(fd.has('favorite')){
+        food.favorites ||= [];
+        food.favorites=[row,...food.favorites.filter(item=>item.name!==name)].slice(0,30);
+      }
+      save(true);render();return;
+    }
+    if(f.dataset.form==='programextra'){
+      const plan=activeProgram(), date=programDate, axis=fd.get('axis');
+      const title=String(fd.get('title')||'').trim().slice(0,140), weight=Number(fd.get('weight'));
+      if(!plan||date<key(today())||!plan.phases.some(p=>p.start<=date&&p.end>=date)||!title||!AXO.includes(axis)||![1,2,3].includes(weight))return;
+      plan.extra ||= {};
+      (plan.extra[date] ||= []).push({id:'extra-'+Date.now().toString(36),axis,title,weight});
+      save(true);render();showProgram();return;
+    }
+    if(f.dataset.form==='programedit'){
+      const date=key(today()), plan=activeProgram(date), id=f.dataset.id;
+      const title=String(fd.get('title')||'').trim().slice(0,140), weight=Number(fd.get('weight')), move=fd.get('move');
+      const item=programTasks(plan,date).find(t=>t.id===id);
+      if(!item||!title||![1,2,3].includes(weight))return;
+      const edits=(plan.edits[date] ||= {});
+      if(move){
+        if(!planDate(move)||move<=date||!plan.phases.some(p=>p.start<=move&&p.end>=move)||plan.marks?.[date]?.[id])return toast('Выбери будущую дату внутри программы');
+        plan.extra ||= {};
+        (plan.extra[move] ||= []).push({id:'moved-'+date+'-'+id,axis:item.axis,title,detail:item.detail,weight});
+        edits[id]={skip:true};
+      }else edits[id]={title,weight};
+      save(true);render();return;
+    }
+    if(f.dataset.form==='itemrule'){
+      const item=itemsAll().find(i=>i.id===f.dataset.id&&!i.to);
+      if(!item)return;
+      const weight=Number(fd.get('weight')), title=String(fd.get('title')||'').trim().slice(0,60);
+      const days=fd.getAll('days').map(Number).filter(n=>Number.isInteger(n)&&n>=0&&n<=6);
+      changeItemRule(item,{weight:[1,2,3].includes(weight)?weight:1,...(item.id!=='namaz'?{days,title}: {})});
+      const peers=S.items.filter(i=>i.ax===item.ax&&!i.to), index=peers.indexOf(item);
+      const order=Math.min(peers.length-1,Math.max(0,Number(fd.get('order')||index+1)-1));
+      if(index!==order){S.items.splice(S.items.indexOf(item),1);S.items.splice(S.items.indexOf(peers[order])+(order>index?1:0),0,item);}
+      save(true);render();return;
+    }
     if (f.dataset.form === 'zakat'){ calculateZakat(f,fd); return; }
     if (f.dataset.form === 'sadaqaGoals'){
       const monthText = String(fd.get('month') || '').trim(), yearText = String(fd.get('year') || '').trim();
@@ -5507,7 +5720,7 @@ document.addEventListener('submit', async e => {
       }
       save(true); render(); return;
     }
-    if (f.dataset.form === 'itadd'){ const t = String(fd.get('t')||'').trim().slice(0,60), a = f.dataset.a; if (!t || !AX[a]) return; if (itemsOn(key(today())).filter(i=>i.ax===a).length >= 10) return toast('В разделе уже 10 пунктов'); S.items.push({id:'u' + Date.now().toString(36), ax:a, t, from:key(today()), to:''}); save(); render(); toast('Пункт добавлен'); return; }
+    if (f.dataset.form === 'itadd'){ const t = String(fd.get('t')||'').trim().slice(0,60), a = f.dataset.a; if (!t || !AX[a]) return; if (itemsOn(key(today())).filter(i=>i.ax===a).length >= 10) return toast('В разделе уже 10 пунктов'); const item={id:'u'+Date.now().toString(36),ax:a,t,from:key(today()),to:''}; changeItemRule(item,{days:fd.getAll('days').map(Number)}); S.items.push(item); save(); render(); toast('Пункт добавлен'); return; }
     if (f.dataset.form === 'ownadd'){ const t = String(fd.get('t')||'').trim().slice(0,80); if (!t) return; const d = ensureDay(key(viewDate)); d.own ||= []; if (d.own.length >= OWN_MAX_LIST) return toast('Дел на день уже много'); d.own.push({t, d:0}); save(); render(); setTimeout(()=>{ const i = $('#ownCard input'); if (i) i.focus(); }, 30); return; }
     if (f.dataset.form === 'dset'){ if (fd.get('p1') !== fd.get('p2')) return toast('Пароли не совпадают');
       const salt = b64(crypto.getRandomValues(new Uint8Array(16))), iter = 250000, k = await derive(fd.get('p1'), salt, iter);
@@ -5535,6 +5748,265 @@ async function doExport(){
 }
 setInterval(()=>{ if (KEY && Date.now()-lastAct > 10*60*1000){ flushDiary().then(saved=>{ if(!saved)return; KEY = null; diaryCache = null; if (view==='diary') render(); }); } }, 30000);
 
+
+/* ================== ГОДОВАЯ ПРОГРАММА ================== */
+const PLAN_DAYS = ['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+const PLAN_PROMPT = 'Составь мой годовой план для приложения «Ихсан». Сначала спроси дату старта, образ будущего себя, цели и исходный уровень по четырём столпам (Вера, Разум, Нафс, Тело), время на день и дни отдыха. После согласования дай обзор и JSON для файла ihsan-plan.json. Схема: {"format":"ihsan-plan-v1","title":"Мой год","vision":"Кем я хочу стать","phases":[{"title":"Этап","start":"2027-01-01","end":"2027-03-31","tasks":[{"axis":"faith","title":"Конкретное задание","detail":"Что сделать","weight":2,"weekdays":[1,3,5]}]}]}. Ровно четыре последовательных квартала без разрывов, даты включительно. У задач либо weekdays (0 — воскресенье, 6 — суббота), либо date (одна дата внутри этапа). Столпы: faith, mind, spirit, body. Вес 1, 2 или 3. Сочетай разовые шаги и повторения. Пять намазов и пятничная молитва уже есть на «Сегодня».';
+let programDraft = null, programDate = '';
+function planDate(value){
+  return typeof value==='string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && key(parse(value))===value;
+}
+function decodeProgram(raw){
+  const read=(value,max)=>typeof value==='string'?value.trim().slice(0,max):'';
+  if(raw?.format!=='ihsan-plan-v1'||!Array.isArray(raw.phases)||raw.phases.length!==4) throw Error('Нужны четыре этапа и формат ihsan-plan-v1.');
+  const phases=raw.phases.map((phase,i)=>{
+    const {start,end}=phase || {}, title=read(phase?.title,100);
+    if(!title||!planDate(start)||!planDate(end)||start>end||addD(parse(start),112)<parse(end)||
+       (i&&key(addD(parse(raw.phases[i-1].end),1))!==start))throw Error('Проверь даты и название этапа '+(i+1)+'.');
+    if(!Array.isArray(phase.tasks)||!phase.tasks.length||phase.tasks.length>700)throw Error('Проверь задания этапа '+(i+1)+'.');
+    const tasks=phase.tasks.map((task,j)=>{
+      const title=read(task?.title,140), axis=task?.axis, weight=task?.weight??1;
+      const repeat=Array.isArray(task?.weekdays)&&task.weekdays.length&&task.weekdays.every(day=>Number.isInteger(day)&&day>=0&&day<=6);
+      if(!title||!AXO.includes(axis)||![1,2,3].includes(weight)||
+         (task.date?!planDate(task.date)||task.date<start||task.date>end||task.weekdays!=null:!repeat))
+        throw Error('Проверь задание '+(j+1)+' этапа '+(i+1)+'.');
+      return {id:i+'-'+j,axis,title,detail:read(task.detail,600),weight,
+        ...(task.date?{date:task.date}:{weekdays:[...new Set(task.weekdays)]})};
+    });
+    return {start,end,title,tasks};
+  });
+  const first=phases[0].start,last=phases[3].end;
+  if(parse(last)<addD(parse(first),349)||parse(last)>addD(parse(first),379))throw Error('Этапы вместе должны покрывать примерно один год.');
+  const title=read(raw.title,100),vision=read(raw.vision,4000);
+  if(!title||!vision)throw Error('Заполни название и образ будущего себя.');
+  return {title,vision,phases,marks:{},edits:{}};
+}
+function activeProgram(k=key(today())){
+  const plans=Array.isArray(S.programs)?S.programs:[];
+  return plans.findLast(p=>p.activeFrom<=k&&(!p.activeTo||p.activeTo>k));
+}
+function programTasks(plan,k){
+  const phase=plan?.phases.find(p=>p.start<=k&&p.end>=k);
+  if(!phase)return [];
+  const weekday=parse(k).getDay();
+  const scheduled=phase.tasks.filter(t=>t.date?t.date===k:t.weekdays.includes(weekday));
+  return [...scheduled,...(plan.extra?.[k]||[])]
+    .map(t=>({...t,...plan.edits?.[k]?.[t.id]})).filter(t=>!t.skip);
+}
+function planSetupControls(){
+  return '<button class="btn" data-act="programopen">Годовой план</button>';
+}
+function planToday(k){
+  const plan=activeProgram(k), tasks=programTasks(plan,k), marks=plan?.marks?.[k]||{};
+  if(!tasks.length)return '';
+  const total=tasks.reduce((sum,t)=>sum+t.weight,0);
+  const completed=tasks.reduce((sum,t)=>sum+(marks[t.id]?t.weight:0),0);
+  return `<details class="card" open><summary><b>По годовому плану</b> · ${completed} из ${total} баллов</summary>
+    ${AXO.map(axis=>{
+      const list=tasks.filter(t=>t.axis===axis);
+      if(!list.length)return '';
+      return `<section class="axis-${axis}"><h3>${AX[axis].n}</h3>${list.map(t=>`<div class="row"><button class="item grow" data-act="programmark" data-id="${t.id}" data-k="${k}" aria-pressed="${!!marks[t.id]}"><span class="mark ${marks[t.id]?'full':''}">${marks[t.id]?'✓':''}</span><span class="lbl">${esc(t.title)}<span class="hint">${esc(t.detail||'')} · ${t.weight} балл.</span></span></button>
+      ${k===key(today())?`<details><summary>Изменить</summary><form data-form="programedit" data-id="${t.id}"><label class="f">Название<input class="in" name="title" maxlength="140" required value="${esc(t.title)}"></label><label class="f">Баллы<select class="in" name="weight">${[1,2,3].map(n=>`<option value="${n}" ${n===t.weight?'selected':''}>${n}</option>`).join('')}</select></label>${marks[t.id]?'':`<label class="f">Перенести на дату<input class="in" name="move" type="date" min="${key(addD(today(),1))}" max="${plan.phases.at(-1).end}"></label>`}<div class="row"><button class="btn">Сохранить</button><button type="button" class="btn" data-act="programskip" data-id="${t.id}">Убрать на сегодня</button></div></form></details>`:''}</div>`).join('')}</section>`;
+    }).join('')}
+  </details>`;
+}
+function showProgram(){
+  const dialog=$('#programDialog');
+  if(!dialog.open)dialog.showModal();
+  const plan=programDraft||activeProgram();
+  programDate ||= key(today());
+  const tasks=plan?programTasks(plan,programDate):[];
+  dialog.innerHTML=`<header class="report-tools"><b>Моя программа</b><button type="button" class="btn" data-act="programclose">Закрыть</button></header>
+   <div class="report-sheet"><label class="f">${plan?'Выбрать другой файл программы':'Файл программы JSON'}<input class="in" id="programFile" type="file" accept=".json,application/json"></label><p class="small" id="programStatus" role="status">${programDraft?'Файл проверен. Посмотри задания перед запуском.':''}</p>
+   <details><summary>Промпт для ChatGPT</summary><textarea class="in" readonly id="programPrompt" rows="8">${esc(PLAN_PROMPT)}</textarea><button class="btn" data-act="programcopy">Скопировать промпт</button></details>
+   ${plan?`<h2>${esc(plan.title)}</h2><details open><summary>Кем я хочу стать</summary><p style="white-space:pre-wrap">${esc(plan.vision)}</p></details>
+   <h2>Карта года</h2>${plan.phases.map(p=>`<div class="row"><span class="grow">${esc(p.title)}</span><b>${p.start} — ${p.end}</b></div>`).join('')}
+   <h2>Задания по датам</h2><label class="f">Дата<input class="in" type="date" id="programDate" value="${programDate}"></label>
+   ${tasks.map(t=>`<p><b>${AX[t.axis].n}</b> · ${esc(t.title)} <span class="muted">· ${t.weight} балл.</span></p>`).join('')||'<p class="muted">На этот день заданий нет.</p>'}
+   ${!programDraft&&programDate>=key(today())&&plan.phases.some(p=>p.start<=programDate&&p.end>=programDate)?`
+   <details><summary>Добавить задание в план</summary><form data-form="programextra">
+   <label class="f">Столп<select class="in" name="axis">${AXO.map(a=>`<option value="${a}">${AX[a].n}</option>`).join('')}</select></label>
+   <label class="f">Задание<input class="in" name="title" maxlength="140" required></label>
+   <label class="f">Баллы<select class="in" name="weight"><option>1</option><option>2</option><option>3</option></select></label>
+   <button class="btn">Добавить на выбранный день</button></form></details>`:''}
+   ${programDraft?`<details><summary>Предпросмотр ближайших 14 дней</summary>${Array.from({length:14},(_,i)=>{
+      const date=addD(parse(programDate),i), list=programTasks(plan,key(date));
+      return `<p><b>${fmtD(date)}</b> · ${list.length?list.map(t=>esc(t.title)).join(' · '):'Свободный день'}</p>`;
+    }).join('')}</details><button class="btn pri" data-act="programstart">Запустить с сегодняшнего дня</button>`:''}`:'<p class="muted">Загрузи файл, чтобы увидеть четыре этапа и задания перед запуском.</p>'}</div>`;
+}
+function activateProgram(){
+  if(!programDraft)return;
+  const now=key(today()), plan=programDraft;
+  if(plan.phases[3].end<now){
+    $('#programStatus').textContent='Дата окончания плана уже прошла.';
+    return;
+  }
+  const plans=Array.isArray(S.programs)?S.programs:[];
+  const old=activeProgram(now);
+  if(old)old.activeTo=now;
+  S.programs=[...plans,{...plan,activeFrom:now}];
+  programDraft=null;
+  save(true);render();showProgram();$('#programStatus').textContent='Годовой план подключён.';
+}
+function itemRules(item,k){
+  return (Array.isArray(item.rules)?item.rules.findLast(rule=>rule?.from<=k):null)||{};
+}
+const itemWeight = (item,k) => {
+  const weight=itemRules(item,k).weight;
+  return [1,2,3].includes(weight)?weight:1;
+};
+function changeItemRule(item,changes){
+  const from=key(today()), rule={...itemRules(item,from),...changes,from};
+  item.rules ||= [];
+  if(item.rules.at(-1)?.from===from)item.rules.pop();
+  item.rules.push(rule);
+}
+function itemEditor(item,peers){
+  const k=key(today()), rule=itemRules(item,k), index=peers.indexOf(item);
+  return `<div class="row axe" style="align-items:flex-start"><details class="small grow"><summary>${esc(rule.title||item.t)}</summary><form data-form="itemrule" data-id="${esc(item.id)}">
+    <label class="f">Вес задания <output>${itemWeight(item,k)}</output><input type="range" name="weight" min="1" max="3" value="${itemWeight(item,k)}" oninput="this.previousElementSibling.value=this.value"></label>
+    ${item.id!=='namaz'?`<label class="f">Название<input class="in" name="title" required maxlength="60" value="${esc(rule.title||item.t)}"></label><div class="chips">
+      ${PLAN_DAYS.map((day,i)=>`<label class="chip"><input type="checkbox" name="days" value="${i}" ${rule.days?.includes(i)?'checked':''}> ${day}</label>`).join('')}</div>
+      <p class="tiny muted">Пустой выбор — каждый день.</p>`:''}
+    ${index>=0&&peers.length>1?`<label class="f">Позиция в списке <output>${index+1}</output><input type="range" name="order" min="1" max="${peers.length}" value="${index+1}" oninput="this.previousElementSibling.value=this.value"></label>`:''}
+    <button class="btn">Сохранить</button></form></details><button type="button" class="navbtn" data-act="itdel" data-id="${esc(item.id)}" aria-label="Убрать пункт">✕</button></div>`;
+}
+function eligibleSunnaFast(k){
+  const date=parse(k), day=date.getDay(), h=hijri(date);
+  return [1,4].includes(day) && !cycleMask(k) && h.m!==9 && !(h.m===10&&h.d===1) && !(h.m===12&&h.d>=10&&h.d<=13);
+}
+function voluntaryFast(k){
+  if(!S.settings.sunnaFast||!eligibleSunnaFast(k))return '';
+  const marked=!!getDay(k)?.sunnaFast;
+  return `<button class="item" data-act="sunnafast" data-k="${k}" aria-pressed="${marked}"><span class="mark ${marked?'full':''}">${marked?'✓':''}</span><span class="lbl">Сунна-пост <span class="hint">Добровольный пост · ${parse(k).getDay()===1?'понедельник':'четверг'}</span></span></button>`;
+}
+
+
+
+/* ================== ЖУРНАЛ ТЕЛА ================== */
+const BODY_MUSCLES = ['Грудь','Спина','Плечи','Руки','Ноги','Ягодицы','Кор','Всё тело'];
+const ACTIVITY_TYPES = {
+  strength:['Силовая · умеренно',3.5,false], strengthHard:['Силовая · интенсивно',6,false],
+  walk:['Ходьба',3.8,true], run:['Бег трусцой',7.5,true],
+  bike:['Велосипед · спокойно',4,false], elliptical:['Эллипс · умеренно',5,false]
+};
+const FOOD_MEALS = ['Завтрак','Обед','Ужин','Перекус'];
+function trainingPlan(k){
+  const gym=gymG();
+  return gym.plans?.[k]||[];
+}
+function exerciseGroups(){
+  return gymG().groups||{};
+}
+function exerciseMuscles(name){
+  const groups=exerciseGroups();
+  return Object.hasOwn(groups,name)&&Array.isArray(groups[name])?groups[name]:[];
+}
+function plannedTraining(k){
+  const plan=trainingPlan(k), gym=gymG();
+  return `<div class="card axis-body"><h2>План тренировки на сегодня</h2>
+    ${plan.map((x,i)=>`<div class="row"><button class="btn grow" data-act="gplanned" data-i="${i}">${x.done?'✓ ':''}${esc(x.e)} · ${x.w} кг × ${x.r} × ${x.s}</button><button class="btn" aria-label="Убрать из плана" data-act="gplanremove" data-i="${i}">✕</button></div>`).join('')}
+    ${gym.ex.length?'<p class="small muted">Выбери упражнение и подходы ниже, затем нажми «В план на сегодня».</p>':'<p class="small muted">Добавь упражнение в свой список.</p>'}</div>`;
+}
+function exerciseEditor(gym){
+  return `<details class="card"><summary><b>Мои упражнения</b></summary>
+    ${gym.ex.map(name=>`<form class="card" data-form="gymexercise" data-name="${esc(name)}">
+    <label class="f">Название<input class="in" name="title" maxlength="30" required value="${esc(name)}"></label>
+    <div class="chips">${BODY_MUSCLES.map(group=>`<label class="chip"><input type="checkbox" name="groups" value="${group}" ${exerciseMuscles(name).includes(group)?'checked':''}> ${group}</label>`).join('')}</div>
+    <div class="row"><button class="btn">Сохранить</button><button class="btn danger" type="button" data-act="garchive" data-name="${esc(name)}">Убрать из списка</button></div></form>`).join('')}</details>`;
+}
+function weightOn(dateKey){
+  const known=weightPoints(null,parse(dateKey)).at(-1)?.v;
+  return known || Number(fdG().prof.w) || 0;
+}
+function activeKcal(met,minutes,weight){
+  return (met-1)*minutes*weight*3.5/200;
+}
+function activitySummary(k){
+  const gym=gymG(), rows=gym.activity?.[k]||[], day=getDay(k);
+  const steps=Math.max(0,Number(day?.n?.steps)||0)*1000, weight=rows.length||steps?weightOn(k):0;
+  let gymKcal=0, cardio=0, loggedSteps=0;
+  for(const entry of rows){
+    const type=ACTIVITY_TYPES[entry.type];
+    if(!type)continue;
+    if(type[2])loggedSteps+=Number(entry.steps)||0;
+    const kcal=weight?activeKcal(type[1],entry.minutes,weight):0;
+    if(entry.type.startsWith('strength'))gymKcal+=kcal;else cardio+=kcal;
+  }
+  const uncovered=Math.max(0,steps-loggedSteps);
+  const fromSteps=weight?activeKcal(3.8,uncovered/100,weight):0;
+  const active=rows.length||steps ? (weight?gymKcal+cardio+fromSteps:null) : null;
+  const P=fdG().prof, h=Number(P.h), age=Number(P.a);
+  const base=h>0&&age>=18&&weight>0 ? 10*weight+6.25*h-5*age+(P.sex==='f'?-161:5) : null;
+  return {steps,active,total:base&&active!==null?base+active:null,weight,gymKcal,cardio,fromSteps};
+}
+function workoutCard(k){
+  const gym=gymG(), rows=gym.activity?.[k]||[], stats=activitySummary(k);
+  return `<div class="card axis-body"><h2>Кардио и расход энергии</h2>
+    <form data-form="activityadd"><div class="nums">
+    <label class="f">Активность<select class="in" name="type">${Object.entries(ACTIVITY_TYPES).map(([id,[label]])=>`<option value="${id}">${label}</option>`).join('')}</select></label>
+    <label class="f">Минуты<input class="in" name="minutes" type="number" min="1" max="600" required></label>
+    <label class="f">Дистанция, км<input class="in" name="distance" type="number" min="0" max="300" step="0.01"></label>
+    <label class="f">Шаги этой ходьбы или бега<input class="in" name="steps" type="number" min="0" max="100000"></label></div>
+    <p class="small muted">Укажи, сколько шагов уже входит в дневное число. Введи 0, если они посчитаны отдельно. Пустое поле — оценка по длительности.</p>
+    <button class="btn pri">Записать активность</button></form>
+    ${rows.map((entry,i)=>`<div class="row small"><span class="grow">${ACTIVITY_TYPES[entry.type]?.[0]||'Активность'} · ${entry.minutes} мин${entry.distance?' · '+entry.distance+' км':''}${stats.weight?' · ≈'+Math.round(activeKcal(ACTIVITY_TYPES[entry.type]?.[1]||1,entry.minutes,stats.weight))+' ккал':''}</span><button class="btn" data-act="activitydelete" data-i="${i}" aria-label="Удалить активность">✕</button></div>`).join('')}
+    <h3>Оценка за день</h3><div class="nums"><span>Шаги · <b>${nf(stats.steps)}</b></span><span>Активность · <b>${stats.active===null?'—':'≈'+Math.round(stats.active)+' ккал'}</b></span>
+    <span>Силовые · <b>${Math.round(stats.gymKcal)} ккал</b></span><span>Кардио · <b>${Math.round(stats.cardio)} ккал</b></span>
+    <span>Шаги вне кардио · <b>${Math.round(stats.fromSteps)} ккал</b></span><span>Покой + активность · <b>${stats.total===null?'—':'≈'+Math.round(stats.total)+' ккал'}</b></span></div>
+    <p class="small muted">Оценка по длительности, типу нагрузки, шагам и весу. Для оценки за день добавь рост и возраст в «Калориях». <a href="https://pacompendium.com/adult-compendium/">Справочник активности</a></p></div>`;
+}
+function nutritionTotals(entries){
+  return ['k','p','fat','carbs'].map(id=>entries.reduce((sum,e)=>sum+(Number(e[id])||0),0));
+}
+function mealLog(entries){
+  const [k,p,f,c]=nutritionTotals(entries), incomplete=entries.some(e=>e.fat==null||e.carbs==null);
+  const saved=fdG().favorites||[];
+  return `<div class="card axis-body"><h2>Продукты и порции</h2><p class="small">Всего · ${nf(k)} ккал · Б ${nf(p)} г · Ж ${nf(f)} г · У ${nf(c)} г</p>
+  ${incomplete?'<p class="tiny muted">По части записей жиры и углеводы не указаны.</p>':''}
+  <form data-form="foodproduct"><div class="nums">
+    <label class="f">Приём пищи<select class="in" name="meal">${FOOD_MEALS.map(n=>`<option>${n}</option>`).join('')}</select></label>
+    <label class="f">Продукт или блюдо<input class="in" name="name" maxlength="80" required></label>
+    ${[['grams','Порция, г',1,5000],['k','Ккал на 100 г',0,1000],['p','Белки на 100 г',0,100],['fat','Жиры на 100 г',0,100],['carbs','Углеводы на 100 г',0,100]].map(([id,label,min,max])=>`<label class="f">${label}<input class="in" name="${id}" required type="number" step="0.1" min="${min}" max="${max}"></label>`).join('')}
+  </div><label class="f"><input type="checkbox" name="favorite"> Сохранить для быстрого добавления</label><button class="btn pri">Добавить продукт</button></form>
+  ${saved.length?`<details><summary>Частые блюда</summary>${saved.map((e,i)=>`<div class="row"><button class="btn grow" data-act="fdrepeat" data-i="${i}">Добавить · ${esc(e.name)} · ${e.grams} г</button><button class="btn" data-act="fdforget" data-i="${i}" aria-label="Убрать из частых блюд">✕</button></div>`).join('')}</details>`:''}
+  </div>`;
+}
+function bodyProgress(){
+  const dates=Array.from({length:28},(_,i)=>key(addD(today(),i-27)));
+  const gym=gymG();
+  const stats={sessions:0,cardio:0,steps:0,kcal:0,estimated:0};
+  const volumes=new Map();
+  for(const date of dates){
+    const strength=gym.log[date]||[], activity=gym.activity?.[date]||[];
+    if(strength.length||activity.some(x=>x.type.startsWith('strength')))stats.sessions++;
+    stats.cardio+=activity.filter(x=>!x.type.startsWith('strength')).length;
+    const daily=activitySummary(date);
+    stats.steps+=daily.steps;
+    if(daily.active!==null){stats.kcal+=daily.active;stats.estimated++;}
+    for(const entry of strength){
+      const muscles=entry.groups||exerciseMuscles(entry.e);
+      for(const muscle of (muscles.length?muscles:['Без указания мышц'])){
+        const group=volumes.get(muscle)||{days:new Set(),sets:0};
+        group.days.add(date);group.sets+=Number(entry.s)||0;volumes.set(muscle,group);
+      }
+    }
+  }
+  const weights=weightPoints(parse(dates[0]),today()), first=weights[0]?.v,last=weights.at(-1)?.v;
+  const fat=S.measures.filter(x=>x.d>=dates[0]&&x.d<=dates.at(-1)&&x.w>0&&x.fatPercent>0);
+  const fatChange=fat.length>=2?fat.at(-1).w*fat.at(-1).fatPercent/100-fat[0].w*fat[0].fatPercent/100:null;
+  const height=Number(fdG().prof.h), weight=last||weightOn(dates.at(-1));
+  const bmi=height>0&&weight>0&&Number(fdG().prof.a)>=20?(weight/(height/100)**2).toFixed(1):'—';
+  return `<div class="card"><h2>Прогресс за 4 недели</h2>
+    <div class="nums"><span>Силовых дней · <b>${stats.sessions}</b></span><span>Кардиосессий · <b>${stats.cardio}</b></span>
+    <span>Шагов · <b>${nf(stats.steps)}</b></span><span>Расход на активность · <b>${stats.estimated?'≈'+nf(Math.round(stats.kcal))+' ккал за '+stats.estimated+' дн.':'—'}</b></span>
+    <span>Масса тела · <b>${weights.length>1?first+' → '+last+' кг':'—'}</b></span><span>ИМТ взрослого · <b>${bmi}</b></span>
+    <span>Изменение жировой массы по замерам · <b>${fatChange===null?'—':fatChange.toFixed(1)+' кг'}</b></span></div>
+    <p class="tiny muted">Для изменения жировой массы нужны два замера веса и процента жира в один день каждый. ИМТ рассчитывается по росту и весу.</p>
+    ${volumes.size?`<div class="wrap"><table><thead><tr><th>Мышцы</th><th>Дней</th><th>Подходов</th></tr></thead><tbody>${[...volumes].map(([name,value])=>`<tr><th>${esc(name)}</th><td>${value.days.size}</td><td>${value.sets}</td></tr>`).join('')}</tbody></table></div>`:''}</div>`;
+}
+
+
 /* ================== СТАРТ ================== */
 (async function init(){
   applyTheme(); try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { applyTheme(); render(); }); } catch(e){}
@@ -5549,5 +6021,6 @@ setInterval(()=>{ if (KEY && Date.now()-lastAct > 10*60*1000){ flushDiary().then
   if (view === 'path') render();
 })();
 </script>
+<dialog id="programDialog" style="width:min(94vw,680px);max-height:calc(100dvh - max(24px,env(safe-area-inset-top)) - max(24px,env(safe-area-inset-bottom)));border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:0"></dialog>
 </body>
 </html>
