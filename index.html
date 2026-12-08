@@ -1034,6 +1034,7 @@ function renderNav(){
 }
 function topbar(title){ return `<div class="top"><h1>${title}</h1>${planOn() ? '' : '<!--'}<a class="icon-btn mob" href="#plan"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg> План</a>${planOn() ? '' : '-->'}<a class="icon-btn mob" href="#setup"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg></a></div>`; }
 function render(){
+  syncTodayDate();
   if (view === 'town' && S.town && newsUnread()){ popSync(); S.town.news = key(today()); save(); }
   if (view !== 'town'){ if (townFull) townFullSet(false); townMove = ''; townBuild = false; townPick = ''; }
   renderNav();
@@ -1474,10 +1475,16 @@ function prClock(){ const now = new Date(), t = today(), P = prayTimes(t), R = 1
   return g; }
 
 // ---- вкладка «Намаз» ----
-function tPray(){ const t = today(), P = prayTimes(t), Pt = prayTimes(addD(t, 1)), c = prCfg(), now = new Date(), nx = prNext(now), ram = hijri(t).m === 9;
-  let h = `<div class="card prcard"><div class="rhead"><b style="font-size:17px">${esc(S.qibla.place)}</b><span class="rst">${hijTxt(t)}</span></div><div class="prwrap" id="prclock">${prClock()}</div>
-    <div class="prlist">${PR_IDS.map(id => `<div class="prl ${id === nx.id && !nx.tom ? 'on' : ''} ${P[id] < now && id !== nx.id ? 'past' : ''}"><span>${PR_N[id]}</span><b>${hm(P[id])}</b></div>`).join('')}${ram ? `<div class="prl ram"><span>Имсак (конец сухура)</span><b>${hm(P.imsak)}</b></div>` : ''}<div class="prl past"><span>Завтра Фаджр</span><b>${hm(Pt.fajr)}</b></div></div>
-    <div class="tiny muted" style="margin-top:8px">Время считается в телефоне по положению солнца для этого места, без интернета. Сверь с расписанием своей мечети или ДУМ ЧР и, если нужно, подгони поправками ниже.</div></div>`;
+function prayerSchedule(now, date){
+  const times = prayTimes(date), next = prNext(now);
+  return PR_IDS.map(id => `<div class="prl ${id === next.id && !next.tom ? 'on' : ''} ${times[id] < now && id !== next.id ? 'past' : ''}"><span>${PR_N[id]}</span><b>${hm(times[id])}</b></div>`).join('') +
+    (hijri(date).m === 9 ? `<div class="prl ram"><span>Имсак (конец сухура)</span><b>${hm(times.imsak)}</b></div>` : '') +
+    `<div class="prl past"><span>Завтра Фаджр</span><b>${hm(prayTimes(addD(date, 1)).fajr)}</b></div>`;
+}
+function tPray(){ const t = today(), c = prCfg(), now = new Date(), ram = hijri(t).m === 9;
+  let h = `<div class="card prcard"><div class="rhead"><b style="font-size:17px">${esc(S.qibla.place)}</b><span class="rst" id="pr-date">${hijTxt(t)}</span></div><div class="prwrap" id="prclock">${prClock()}</div>
+    <div class="prlist" id="pr-schedule">${prayerSchedule(now,t)}</div>
+    <div class="tiny muted" style="margin-top:8px">Расписание обновляется автоматически для выбранного места и работает без интернета. Сверь с расписанием своей мечети или ДУМ ЧР и, если нужно, подгони поправками ниже.</div></div>`;
   h += `<div class="card">${qadaMini()}</div>`;
   { const q = qiblaCalc(+S.qibla.lat, +S.qibla.lon); h += `<div class="card qmini"><div class="row" style="flex-wrap:nowrap;gap:12px;align-items:center"><span class="qdeg">${Math.round(q.brg)}°</span><span class="grow small"><b>Кибла</b><br><span class="tiny muted">от севера по часовой · ${esc(S.qibla.place)}</span></span><button class="btn pri" data-act="ttab" data-t="qibla">${ic('compass')}Компас</button></div></div>`; }
   h += `<div class="card"><h2>${ic('alert')} Напоминания</h2>
@@ -1487,12 +1494,40 @@ function tPray(){ const t = today(), P = prayTimes(t), Pt = prayTimes(addD(t, 1)
     <div class="tiny muted" style="margin-top:6px">На iPhone после скачивания нажми «Добавить все». Через месяц добавь заново — время меняется по сезону.</div></div>`;
   h += `<div class="card"><h2>${ic('gear')} Расчёт</h2><label class="f">Метод<select class="in" data-act-change="prmethod" id="prmethod">${Object.entries(PR_METHODS).map(([k, o]) => `<option value="${k}" ${c.method === k ? 'selected' : ''}>${o.n}</option>`).join('')}</select></label>
     <div class="muted small" style="margin:10px 0 6px">Аср</div><div class="chips"><button class="chip btn ${c.asr === 1 ? 'on' : ''}" data-act="prasr" data-v="1">Шафиитский (тень = предмет)</button><button class="chip btn ${c.asr === 2 ? 'on' : ''}" data-act="prasr" data-v="2">Ханафитский (тень ×2)</button></div>
-    <div class="muted small" style="margin:12px 0 2px">Поправки, минут</div><div class="tiny muted" style="margin-bottom:6px">Если время расходится с расписанием мечети — сдвинь: «−10/+10» крупно, «−1/+1» точно, или впиши число (до ±120 мин).</div><div class="pradj2">${PR_IDS.map(id => `<div class="pra2"><span>${PR_N[id]} <b class="tiny muted">${hm(prayTimes(today())[id])}</b></span><button class="navbtn" data-act="pradj" data-id="${id}" data-d="-10">−10</button><button class="navbtn" data-act="pradj" data-id="${id}" data-d="-1">−1</button><input class="in" type="number" inputmode="numeric" data-pradj="${id}" value="${+c.adj[id] || 0}"><button class="navbtn" data-act="pradj" data-id="${id}" data-d="1">+1</button><button class="navbtn" data-act="pradj" data-id="${id}" data-d="10">+10</button></div>`).join('')}</div>
+    <div class="muted small" style="margin:12px 0 2px">Поправки, минут</div><div class="tiny muted" style="margin-bottom:6px">Если время расходится с расписанием мечети — сдвинь: «−10/+10» крупно, «−1/+1» точно, или впиши число (до ±120 мин).</div><div class="pradj2">${PR_IDS.map(id => `<div class="pra2"><span>${PR_N[id]} <b class="tiny muted" data-pr-calculated="${id}">${hm(prayTimes(today())[id])}</b></span><button class="navbtn" data-act="pradj" data-id="${id}" data-d="-10">−10</button><button class="navbtn" data-act="pradj" data-id="${id}" data-d="-1">−1</button><input class="in" type="number" inputmode="numeric" data-pradj="${id}" value="${+c.adj[id] || 0}"><button class="navbtn" data-act="pradj" data-id="${id}" data-d="1">+1</button><button class="navbtn" data-act="pradj" data-id="${id}" data-d="10">+10</button></div>`).join('')}</div>
     <div class="row" style="gap:8px;margin-top:10px;align-items:center;flex-wrap:nowrap"><span class="small grow">Имсак — за сколько минут до Фаджра заканчивать сухур</span><button class="navbtn" data-act="primsak" data-d="-5">−</button><b>${c.imsak}</b><button class="navbtn" data-act="primsak" data-d="5">+</button></div>
     <div class="tiny muted" style="margin-top:8px">Место берётся из вкладки «Кибла»: <b>${esc(S.qibla.place)}</b> (${(+S.qibla.lat).toFixed(2)}, ${(+S.qibla.lon).toFixed(2)}). <a href="#tools" data-act="ttab" data-t="qibla" style="color:var(--spirit);font-weight:600;text-decoration:none">Изменить место</a></div></div>`;
-  afterFns.push(prLive);
   return h; }
-let prT = 0; function prLive(){ clearInterval(prT); prT = setInterval(() => { const b = $('#prclock'); if (!b || view !== 'tools' || toolTab !== 'namaz'){ clearInterval(prT); return; } b.innerHTML = prClock(); }, 30000); }
+let renderedTodayKey = key(today());
+function syncTodayDate(){
+  const localDay = today(), nextKey = key(localDay);
+  if (renderedTodayKey === nextKey) return false;
+  const wasCurrentDay = key(viewDate) === renderedTodayKey;
+  if (wasCurrentDay) viewDate = localDay;
+  renderedTodayKey = nextKey;
+  return wasCurrentDay;
+}
+let prayerOffset = new Date().getTimezoneOffset();
+function refreshPrayerSchedule(){
+  if (document.hidden) return;
+  const now = new Date(), date = today(), offset = now.getTimezoneOffset();
+  const editing = document.activeElement?.matches('input, textarea, select, [contenteditable="true"]') ||
+    document.querySelector('dialog[open]');
+  if (view === 'today' && !editing &&
+      (syncTodayDate() || offset !== prayerOffset)) render();
+  if (view !== 'today' || !editing) prayerOffset = offset;
+  const clock = $('#prclock');
+  if (!clock) return;
+  clock.innerHTML = prClock();
+  $('#pr-date').textContent = hijTxt(date);
+  $('#pr-schedule').innerHTML = prayerSchedule(now,date);
+  const times = prayTimes(date);
+  document.querySelectorAll('[data-pr-calculated]').forEach(label => {
+    label.textContent = hm(times[label.dataset.prCalculated]);
+  });
+}
+document.addEventListener('visibilitychange', refreshPrayerSchedule);
+window.addEventListener('focus', refreshPrayerSchedule);
 
 // ---- вкладка «Календарь» ----
 let calOff = 0;
@@ -1517,7 +1552,7 @@ function prTick(){ if (!S || !prCfg().remind) return; const now = new Date(), t 
   if (ram){ list.push(['iftar', P.maghrib, 'Время ифтара — разговляйся']); list.push(['iftar10', new Date(P.maghrib - 600000), 'Через 10 минут ифтар']); list.push(['imsak', P.imsak, 'Имсак — сухур заканчивается']); list.push(['imsak15', new Date(P.imsak - 900000), 'Через 15 минут конец сухура']); }
   list.forEach(([id, at, txt]) => { const k = dk + id; if (prDone[k] || now < at || now - at > 120000) return; prDone[k] = 1; toast(txt); try { beep(); } catch(e){} vib([200, 100, 200]);
     try { if (window.Notification && Notification.permission === 'granted' && navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.ready.then(r => r.showNotification('Ихсан', {body:txt, icon:'icon-192.png', tag:k})); } catch(e){} }); }
-setInterval(prTick, 20000);
+setInterval(() => { refreshPrayerSchedule(); prTick(); }, 20000);
 function prIcs(){ const z = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''), L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Ihsan//RU', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:Намаз — Ихсан'];
   const ev = (at, title, dk, id, pre) => { L.push('BEGIN:VEVENT', `UID:${dk}-${id}@ihsan`, `DTSTAMP:${z(new Date())}`, `DTSTART:${z(at)}`, 'DURATION:PT15M', `SUMMARY:${title}`, 'BEGIN:VALARM', `TRIGGER:-PT${pre || 0}M`, 'ACTION:DISPLAY', `DESCRIPTION:${title}`, 'END:VALARM', 'END:VEVENT'); };
   for (let i = 0; i < 30; i++){ const d = addD(today(), i), P = prayTimes(d), dk = key(d), ram = hijri(d).m === 9; PR5.forEach(id => ev(P[id], PR_N[id], dk, id, 0)); if (ram){ ev(P.imsak, 'Конец сухура (имсак)', dk, 'imsak', 20); ev(P.maghrib, 'Ифтар', dk, 'iftar', 10); } }
@@ -1571,6 +1606,7 @@ function pGym(){ const G = gymG(), tk = key(today()), todayL = G.log[tk] || [];
     <button class="btn pri" style="width:100%;margin-top:10px" data-act="gadd">Записать: ${esc(gymSel)}</button>
     ${todayL.length ? `<div class="muted small" style="margin:12px 0 4px">Сегодня записано</div>${todayL.map((x, i) => `<div class="row small" style="flex-wrap:nowrap;padding:4px 0;border-top:1px solid var(--line)"><span class="grow">${esc(x.e)}</span><b>${x.w ? String(x.w).replace('.', ',') + ' кг × ' : ''}${x.r} × ${x.s}</b><button class="navbtn" style="width:30px;height:30px;min-height:0;margin-left:8px" data-act="gdel" data-i="${i}" aria-label="Удалить">✕</button></div>`).join('')}` : ''}</div>`;
   const prog = G.ex.map(e => ({e, p:gymBest(e)})).filter(x => x.p.length);
+  h += `<div class="card row"><h2 class="grow">${ic('chart')} Замеры тела</h2><button class="btn" data-act="ptab" data-t="measures">Открыть замеры</button></div>`;
   h += foodCard();
   h += `<div class="card"><h2>${ic('chart')} Прогресс</h2>${prog.length ? prog.map(({e, p}) => `<div class="row" style="flex-wrap:nowrap;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)"><span class="grow small"><b>${esc(e)}</b><br><span class="tiny muted">${p[0].bw ? 'повторов' : 'кг'}: ${String(p[0].v).replace('.', ',')} → <b>${String(p[p.length - 1].v).replace('.', ',')}</b> · тренировок: ${p.length}</span></span>${spark(p.slice(-12))}</div>`).join('') : '<div class="small muted">Запиши первую тренировку — здесь появится рост силы по каждому упражнению.</div>'}</div>`;
   h += `<div class="card"><h2>${ic('plus')} Своё упражнение</h2><div class="row" style="flex-wrap:nowrap;gap:8px"><input class="in grow" id="g_t" maxlength="30" placeholder="Например: выпады" style="margin:0"><button class="btn" data-act="gex">Добавить</button></div></div>`;
@@ -2562,14 +2598,44 @@ function pBA(){
     <div class="muted tiny" style="margin-top:8px">«Сейчас» считается само из замеров, сур, книг и страхов. Изменение показано от «До» к «После», а пока «После» нет — к «Сейчас». Зелёное — движение в нужную сторону.</div></div>`;
   return h;
 }
+const BODY_MEASURES = [
+  ['neck','Шея','Смотри прямо. Оберни ленту вокруг шеи чуть ниже кадыка.'],
+  ['shoulders','Плечи','Опусти руки. Проведи ленту вокруг корпуса по самым выступающим точкам обеих дельт. Удобнее с помощником.'],
+  ['biceps','Бицепс','На расслабленной руке измерь обхват посередине между плечевым и локтевым суставами. Используй одну и ту же руку.'],
+  ['chest','Грудь','Руки свободно опущены. Проведи ленту горизонтально по самой выступающей части груди. Сними показание на обычном выдохе.'],
+  ['waist','Талия','Проведи ленту горизонтально прямо над верхним краем тазовых костей. Измерь после обычного выдоха, живот не втягивай.'],
+  ['hips','Ягодицы','Поставь стопы вместе. Проведи ленту горизонтально по самым выступающим точкам ягодиц.'],
+  ['thigh','Бедро','Измерь обхват посередине между паховой складкой и верхним краем коленной чашечки. Расслабь ногу и каждый раз измеряй ту же сторону.'],
+  ['calf','Икры','Проведи ленту вокруг самой широкой части икры. Каждый раз измеряй ту же ногу в одном положении.']
+];
+const PERFORMANCE_MEASURES = [['sq','Присед'],['bp','Жим'],['dl','Становая'],['pu','Подтягивания'],['run','5 км, мин']];
+const MEASURE_FIELDS = [['w','Вес, кг'], ...BODY_MEASURES.map(([id,label])=>[id,label+', см']), ...PERFORMANCE_MEASURES];
+function measureInput(id,label){
+  const last = latest(id);
+  return `<div class="nfield"><label class="f" for="m_${id}">${label}${last!=null?` <span class="tiny">· было ${last}</span>`:''}</label>
+    <div class="nstep"><button data-act="mst" data-k="${id}" data-d="-1" aria-label="${label}: меньше">−</button>
+    <input class="in" id="m_${id}" type="number" inputmode="decimal" step="any" placeholder="${last??'—'}">
+    <button data-act="mst" data-k="${id}" data-d="1" aria-label="${label}: больше">+</button></div></div>`;
+}
 function pMeasures(){
-  const F = [['d','Дата','date'],['w','Вес, кг'],['waist','Талия, см'],['sq','Присед'],['bp','Жим'],['dl','Становая'],['pu','Подтяг.'],['run','5 км, мин']];
-  let h = `<div class="card"><h2><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> Новый замер</h2><div class="nums">${F.map(([k,n,t])=>t ? `<label class="f">${n}<input class="in" id="m_${k}" type="${t}" value="${key(today())}"></label>` : `<div class="nfield"><span class="f">${n}${latest(k) != null ? ` <span class="tiny">· было ${latest(k)}</span>` : ''}</span><div class="nstep"><button data-act="mst" data-k="${k}" data-d="-1" aria-label="${n}: меньше">−</button><input class="in" id="m_${k}" type="number" inputmode="decimal" step="any" placeholder="${latest(k) != null ? latest(k) : '—'}"><button data-act="mst" data-k="${k}" data-d="1" aria-label="${n}: больше">+</button></div></div>`).join('')}</div>
+  const bodyInput = ([id,label,hint]) => `<div>${measureInput(id,label+', см')}<p class="tiny muted" style="margin:3px 0 8px">${hint}</p></div>`;
+  const history = S.measures.map((m,i)=>{
+    const entries = MEASURE_FIELDS.filter(([id])=>num(m[id])!==null);
+    return `<div style="border-top:1px solid var(--line);padding:10px 0">
+      <div class="row"><b class="grow">${m.d?esc(fmtD(parse(m.d)))+' '+esc(m.d.slice(0,4)):''}</b>
+      <button class="btn danger" data-act="mdel" data-i="${i}">Удалить замер</button></div>
+      <p class="small">${entries.map(([id,label])=>`${label} · <b>${esc(m[id])}</b>`).join(' · ')}</p></div>`;
+  }).reverse().join('');
+  return `<div class="card"><h2>${ic('plus')} Новый замер</h2>
+    <div class="nums"><label class="f">Дата<input class="in" id="m_d" type="date" value="${key(today())}"></label>
+    ${measureInput('w','Вес, кг')}</div>
+    <h3>Обхваты</h3><p class="small muted">Используй мягкую ленту. Пусть она прилегает к коже без натяжения. Для сравнения повторяй замеры в тех же местах и условиях.</p>
+    <div class="nums">${BODY_MEASURES.map(bodyInput).join('')}</div>
+    <h3>Результаты в упражнениях</h3><div class="nums">${PERFORMANCE_MEASURES.map(([id,label])=>measureInput(id,label)).join('')}</div>
     <button class="btn pri" style="margin-top:12px" data-act="madd">Сохранить замер</button>
-    <div class="muted tiny" style="margin-top:8px">Раз в месяц: вес (среднее за неделю), талия, рабочие веса в основных упражнениях. Заполняй только то, что измерил. Первое нажатие «+» или «−» подставляет прошлое значение.</div></div>`;
-  h += `<div class="card"><h2>Вес</h2>${lineChart(weightPoints())}</div>`;
-  h += `<div class="card"><h2>История</h2>${S.measures.length?`<div class="wrap"><table><tr>${F.map(f=>`<th>${f[1]}</th>`).join('')}<th></th></tr>${S.measures.map((m,i)=>({m,i})).reverse().map(({m,i})=>`<tr>${F.map(([k])=>`<td>${k==='d'?esc(m.d?fmtD(parse(m.d)):''):esc(m[k]??'')}</td>`).join('')}<td><button class="btn danger" style="padding:3px 8px" data-act="mdel" data-i="${i}">✕</button></td></tr>`).join('')}</table></div>`:'<div class="muted">Пока нет замеров. Первый — до старта.</div>'}</div>`;
-  return h;
+    <p class="muted small">Заполняй только измеренные поля. Первое нажатие «+» или «−» подставляет прошлое значение.</p></div>
+    <div class="card"><h2>Вес</h2>${lineChart(weightPoints())}</div>
+    <div class="card"><h2>История</h2>${history||'<div class="muted">Пока нет замеров.</div>'}</div>`;
 }
 function pFears(){
   let h = `<div class="card"><h2><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> Добавить страх</h2><label class="f">Страх${`<input class="in" id="f_t" placeholder="Например: выступать перед залом">`}</label>
@@ -5129,7 +5195,7 @@ document.addEventListener('click', async e => {
       if (coins().today > c0){ flyFrom = [r0.left + 22, r0.top + 20]; afterFns.push(flyCoin); } break; }
     case 'nst': { const f = el.dataset.f, st = NUMF[f]; if (!st) return; const d = ensureDay(k), cur = num(d.n[f]), prev = lastNum(f, k); let v = cur == null ? (prev != null ? prev : (+el.dataset.d > 0 ? st[0] : 0)) : cur + (+el.dataset.d)*st[0];
       d.n[f] = Math.max(0, Math.round(v*Math.pow(10, st[1]))/Math.pow(10, st[1])); save(); break; }
-    case 'mst': { const f = el.dataset.k, i = $('#m_' + f), st = MSTEP[f] || 1; if (!i) return; const prev = latest(f); i.value = i.value === '' ? (prev != null ? prev : st) : Math.max(0, Math.round((+i.value + (+el.dataset.d)*st)*10)/10); return; }
+    case 'mst': { const f = el.dataset.k, i = $('#m_' + f), st = MSTEP[f] || (BODY_MEASURES.some(([id])=>id===f) ? .5 : 1); if (!i) return; const prev = latest(f); i.value = i.value === '' ? (prev != null ? prev : st) : Math.max(0, Math.round((+i.value + (+el.dataset.d)*st)*10)/10); return; }
     case 'ctx': { const p = el.dataset.p, v = el.dataset.v, cur = chipSet(getPath(p)), j = cur.indexOf(v); j >= 0 ? cur.splice(j, 1) : cur.push(v); setPath(p, cur.join('; ')); save(); break; }
     case 'cset': { const p = el.dataset.p; setPath(p, getPath(p) === el.dataset.v ? '' : el.dataset.v); save(); break; }
     case 'ctog': { const p = el.dataset.p; setPath(p, !getPath(p)); if (p === 'settings|quickStart'){ quickDay = ''; quickOpen = false; } save(); break; }
@@ -5192,7 +5258,22 @@ document.addEventListener('click', async e => {
     case 'fadd': { const t = $('#f_t').value.trim(); if (!t) return toast('Впиши страх'); S.fears.push({t, s:+$('#f_s').value, step:'', done:false, date:''}); save(); toast('Добавлено на ступень '+$('#f_s').value); break; }
     case 'fdone': { const f = S.fears[+el.dataset.i]; f.done = !f.done; f.date = f.done ? key(today()) : ''; if (f.done){ ensureDay(key(today())).c.fear = 1; toast('Ступень пройдена'); } save(); break; }
     case 'fdel': if (await ask('Удалить этот страх из лестницы?','Удалить')) { S.fears.splice(+el.dataset.i,1); save(); } break;
-    case 'madd': { const m = {d:$('#m_d').value || key(today())}; let any = false; ['w','waist','sq','bp','dl','pu','run'].forEach(f=>{ const v = $('#m_'+f).value; if (v!==''){ m[f] = +v; any = true; } }); if (!any) return toast('Заполни хотя бы одно поле'); S.measures.push(m); S.measures.sort((x,y)=>x.d<y.d?-1:1); save(); toast('Замер сохранён'); break; }
+    case 'madd': {
+      const measurement = {d:$('#m_d').value || key(today())};
+      for (const [id,label] of MEASURE_FIELDS){
+        const field = $('#m_'+id);
+        if (field.validity.badInput) return toast('Проверь значение: '+label);
+        if (field.value === '') continue;
+        const value = Number(field.value);
+        if (!Number.isFinite(value) || value < 0 || (value === 0 && label.endsWith(', см'))) return toast('Проверь значение: '+label);
+        measurement[id] = value;
+      }
+      if (Object.keys(measurement).length === 1) return toast('Заполни хотя бы одно поле');
+      S.measures.push(measurement);
+      S.measures.sort((a,b)=>a.d.localeCompare(b.d));
+      if (save(true)) toast('Замер сохранён');
+      break;
+    }
     case 'mdel': if (await ask('Удалить этот замер?','Удалить')) { S.measures.splice(+el.dataset.i,1); save(); } break;
     case 'balock': { const s = el.dataset.s, o = S[s], N = nowVals(); ['suras','books','fears'].forEach(f=>o[f]=N[f]); o.locked = true; o.date = fmtD(today())+' '+today().getFullYear(); save(); toast(s==='before'?'«До» зафиксировано':'«После» зафиксировано'); break; }
     case 'baunlock': if (await ask('Снова открыть для правки?','Открыть')) { S[el.dataset.s].locked = false; save(); } break;
