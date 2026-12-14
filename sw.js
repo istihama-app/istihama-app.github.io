@@ -1,27 +1,44 @@
 // Офлайн-режим «Ихсана». Кэширует только файлы приложения; данные (localStorage, IndexedDB) не трогает.
-// Стратегия: сначала из кэша (открывается без сети), в фоне тихо скачивает свежую версию —
-// после правок на сайте новая версия появится со второго открытия. VERSION меняй при каждой правке.
-const VERSION = 'v73';
+// Устанавливаем только проверенную страницу этой версии. Прежняя версия работает до готовности новой.
+const VERSION = 'v74';
 const CACHE = 'chetyre-sily-' + VERSION;
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './icons/ic1.png', './icons/ic2.png', './icons/ic3.png', './icons/ic4.png', './icons/ic5.png', './themes/warm.webp', './themes/journal.webp', './themes/twilight.webp'];
 
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+async function installBuild(){
+  const url=new URL('./index.html',self.registration.scope);
+  url.searchParams.set('build',VERSION);
+  const response=await fetch(url,{cache:'no-store'});
+  if(!response.ok||!response.headers.get('content-type')?.includes('text/html'))throw Error('Страница недоступна');
+  const html=await response.clone().text();
+  if(!html.includes(`<meta name="ihsan-version" content="${VERSION}">`)||!html.includes('</html>'))throw Error('Версия ещё не готова');
+  const cache=await caches.open(CACHE);
+  await cache.addAll(FILES.slice(2).map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})));
+  await cache.put('./index.html',response.clone());
+  await cache.put('./',response);
+  await self.skipWaiting();
+}
+self.addEventListener('install',event=>event.waitUntil(installBuild()));
+self.addEventListener('message',event=>{
+  if(event.data==='ihsan-version')event.ports[0]?.postMessage(VERSION);
 });
-
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
     .then(keys => Promise.all(keys.filter(k => k.startsWith('chetyre-sily-') && k !== CACHE).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
-self.addEventListener('fetch', e => {
-  const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  e.respondWith(caches.open(CACHE).then(async c => {
-    const hit = await c.match(req, {ignoreSearch: true}) || (req.mode === 'navigate' ? await c.match('./index.html') : null);
-    const fresh = fetch(req).then(r => { if (r && r.ok && r.type === 'basic') c.put(req, r.clone()); return r; }).catch(() => null);
-    if (hit) { e.waitUntil(fresh); return hit; }
-    return (await fresh) || new Response('РќРµС‚ СЃРµС‚Рё', {status: 503, headers: {'Content-Type': 'text/plain; charset=utf-8'}});
-  }));
+self.addEventListener('fetch',event=>{
+  const req=event.request,url=new URL(req.url);
+  if(req.method!=='GET'||url.origin!==location.origin||url.pathname.endsWith('/sw.js'))return;
+  event.respondWith((async()=>{
+    // Обе точки входа получают одну проверенную страницу. Обычный HTTP-кэш её не перезаписывает.
+    try{
+      const cache=await caches.open(CACHE);
+      const hit=await cache.match(req,{ignoreSearch:true})||
+        (req.mode==='navigate'?await cache.match('./index.html'):null);
+      if(hit)return hit;
+    }catch{}
+    try{return await fetch(req,{cache:'no-store'})}
+    catch{return new Response('Нет сети',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}})}
+  })());
 });
