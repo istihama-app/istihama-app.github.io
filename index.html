@@ -495,7 +495,13 @@ body{background:var(--pat,none) fixed, radial-gradient(1100px 480px at 50% -180p
 .diary-pages button{min-height:44px}
 .diary-pages button:disabled{opacity:.45}
 .cycle-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center;margin-top:8px}
-.cycle-grid a{min-height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:7px;color:var(--ink);text-decoration:none}
+.cycle-grid button,.cycle-grid a{min-height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:7px;color:var(--ink);text-decoration:none}
+.cycle-grid button{font:inherit;background:var(--card);padding:0;min-height:39px}
+.cycle-grid .part{box-shadow:inset 0 -4px 0 var(--gold)}
+.cycle-grid button.pick{outline:2px solid var(--pri);outline-offset:-2px;background:var(--tint);font-weight:bold;color:var(--ink)}
+.cycle-grid button.edge{background:var(--pri);color:var(--onpri)}
+.cycle-grid button.saved:after{content:'';position:absolute;bottom:4px;width:5px;height:5px;background:currentColor;border-radius:50%}
+.cycle-grid button{position:relative}
 .cycle-grid a.on{background:var(--pri);color:var(--onpri)}
 .people-map{display:grid;justify-items:center;gap:0}
 .people-map .people-self{border:1px solid var(--pri);border-radius:999px;background:var(--tint);padding:9px 18px;font-weight:700}
@@ -1004,6 +1010,7 @@ async function route(){
   }
   if((nv==='setup'||nv==='plan')&&view!=='setup'&&view!=='plan')settingsFrom=view;
   if(nv!=='tools')stopCompass();
+  if(view==='setup'&&nv!=='setup'){cycleMonth=0;resetCyclePicker()}
   if(view!==nv&&NAV_B.includes(view))gxScroll[view]=window.scrollY;
   view=nv;render();window.scrollTo(0,gxScroll[nv]||0);if(gxAnchor&&nv==='path')jumpGym(gxAnchor);
   const main=$('#main');main.classList.remove('enter');void main.offsetWidth;main.classList.add('enter');
@@ -1204,8 +1211,9 @@ function vToday(){
   h += planToday(k);
   AXO.forEach(a=>{
     const its = itemsOn(k).filter(i=>i.ax===a);
+    const applicableCount=its.filter(i=>!cycleExempt(k,i.id)).length;
     const fold = !!(S.settings.fold || {})[a], nd = its.filter(i => itemVal(day,i.id) >= 1).length;
-    h += `<div class="card axcard axis-${a} ${fold ? 'folded' : ''}"><h2 class="axh" data-act="axfold" data-a="${a}" role="button" aria-expanded="${!fold}"><span class="axb">${ic(AXI[a])}</span>${AX[a].n}${fold ? `<span class="tiny muted" style="margin-left:6px;font-weight:500">${nd} из ${its.length}</span>` : ''}<span class="pct">${pct(day?axisScore(day,a):0)}%</span><span class="chev">${fold ? '▸' : '▾'}</span></h2>`;
+    h += `<div class="card axcard axis-${a} ${fold ? 'folded' : ''}"><h2 class="axh" data-act="axfold" data-a="${a}" role="button" aria-expanded="${!fold}"><span class="axb">${ic(AXI[a])}</span>${AX[a].n}${fold ? `<span class="tiny muted" style="margin-left:6px;font-weight:500">${nd} из ${applicableCount}</span>` : ''}<span class="pct">${pct(day?axisScore(day,a):0)}%</span><span class="chev">${fold ? '▸' : '▾'}</span></h2>`;
     if(its.some(i=>itemWeight(i,k)>1)){
       const applicable=its.filter(i=>!cycleExempt(k,i.id));
       h += `<div class="tiny muted">Баллы задач · ${applicable.reduce((n,i)=>n+itemWeight(i,k)*itemVal(day,i.id),0)} из ${applicable.reduce((n,i)=>n+itemWeight(i,k),0)}</div>`;
@@ -1878,7 +1886,7 @@ function vWay(){ const a = AX[wayTab] ? wayTab : 'faith';
   let h = topbar('Путь')+'<div class="row" style="margin-bottom:8px">'+planSetupControls()+'</div>';
   h += wayWheelOpen ? wayWheel() : `<div class="chips" style="margin-bottom:10px"><button class="chip btn" data-act="wheelToggle">${ic('compass')} Колесо жизни</button><a class="chip btn" href="#tools" data-act="gotool" data-t="timer">${ic('timer')} Таймеры</a></div>`;
   h += `<div class="waytabs">${AXO.map(x => `<button class="wt axis-${x} ${x === a ? 'on' : ''}" data-act="wayax" data-a="${x}"><span class="axb">${ic(AXI[x])}</span>${AX[x].n}</button>`).join('')}</div>`;
-  const tk = key(today()), day = getDay(tk), its = itemsOn(tk).filter(i=>i.ax===a), nd = its.filter(i=>itemVal(day,i.id)>=1).length;
+  const tk = key(today()), day = getDay(tk), its = countedItems(tk).filter(i=>i.ax===a), nd = its.filter(i=>itemVal(day,i.id)>=1).length;
   const goal = isOwner() ? OWNER_GOALS[a] : (S.myplan && S.myplan.goals && S.myplan.goals[a]) || '';
   h+=goalCards(a,true)+wayExtras(a);
   h += `<div class="card wayhead axis-${a}"><div class="rhead"><b style="font-size:18px">${AX[a].n}${a === 'spirit' ? ' · <bdi lang="ar">نفس</bdi>' : ''}</b>
@@ -1891,7 +1899,7 @@ function vWay(){ const a = AX[wayTab] ? wayTab : 'faith';
   const ring=`<svg width="62" height="62" viewBox="0 0 62 62" role="img" aria-label="Выполнено ${pct(progress)} процентов"><circle cx="31" cy="31" r="25" fill="none" stroke="var(${colors[0]})" stroke-width="6"/><circle cx="31" cy="31" r="25" fill="none" stroke="var(${colors[1]})" stroke-width="6" pathLength="100" stroke-dasharray="${pct(progress)} 100" transform="rotate(-90 31 31)"/><text x="31" y="35" text-anchor="middle" fill="currentColor" font-size="12">${pct(progress)}%</text></svg>`;
   const activity=a==='body'?activitySummary(tk):null;
   const details={
-    faith:'Намазы · '+prayerDone(day,tk)+' из '+prayerSlots(tk).length+' · Коран '+(day?.n?.quran||0)+' мин',
+    faith:(prayerSlots(tk).length?'Намазы · '+prayerDone(day,tk)+' из '+prayerSlots(tk).length:'Намазы не требуются')+' · Коран '+(day?.n?.quran||0)+' мин',
     mind:'Чтение · '+(day?.n?.pages||0)+' стр.',
     spirit:'Мухасаба · '+(day?.c?.muhasaba?'отмечена':'—')+' · Шаг навстречу страху · '+(day?.c?.fear?'отмечен':'—'),
     body:activity?'Шаги · '+nf(activity.steps)+' · Активность · '+(activity.active===null?'—':'≈'+Math.round(activity.active)+' ккал'):''
@@ -3098,34 +3106,87 @@ function vPlan(){
 function sexChoices(){
   return `<div class="chips" style="margin-top:6px">${[['f','Женский'],['m','Мужской'],['','Пропустить']].map(([v,n])=>`<button class="chip btn ${(S.settings.sex || '') === v ? 'on' : ''}" data-act="sex" data-v="${v}">${n}</button>`).join('')}</div>`;
 }
-let cycleMonth = 0;
+let cycleMonth=0, cycleMode='range', cycleSelection=[],cycleAwaitEnd=false;
+function resetCyclePicker(mode='range'){
+ cycleMode=mode;cycleSelection=[];cycleAwaitEnd=false;
+}
+function cycleKeys(start,end){
+ if(!start||!end||start>end||end>key(today())||![start,end].every(d=>/^\d{4}-\d\d-\d\d$/.test(d)&&key(parse(d))===d))return [];
+ const days=[];
+ for(let d=parse(start);key(d)<=end;d=addD(d,1))days.push(key(d));
+ return days;
+}
+function paintCycle(){
+ const f=document.querySelector('[data-form=cycleRange]');if(!f)return;
+ const [a,b]=[cycleSelection[0],cycleSelection.at(-1)];
+ if(cycleMode==='range'&&a){f.elements.start.value=a;f.elements.end.value=b}
+ const selected=new Set(cycleSelection);
+ for(const btn of f.querySelectorAll('[data-act=cyclepick]')){
+   const k=btn.dataset.k,isOn=selected.has(k);
+   btn.classList.toggle('pick',isOn);
+   btn.classList.toggle('edge',isOn&&(cycleMode==='multi'||k===a||k===b));
+   btn.setAttribute('aria-pressed',String(isOn));
+ }
+ const short=k=>k.slice(8)+'.'+k.slice(5,7);
+ const label=cycleMode==='multi'?cycleSelection.map(short).join(', '):a?short(a)+(a!==b?' – '+short(b):''):'';
+ f.querySelector('[role=status]').textContent=cycleAwaitEnd?'Начало '+short(a)+'. Выбери последний день или сохрани один.':label?'Выбрано дней · '+selected.size+'  ·  '+label:cycleMode==='multi'?'Нажми на нужные даты. Повторное нажатие снимает выбор.':'Нажми на первый и последний день. По умолчанию выбран сегодняшний день.';
+ const partial=cycleSelection.filter(k=>cycleMask(k)&&cycleMask(k)!==31);
+ f.querySelector('[data-partial]').hidden=!partial.length;
+ for(const btn of f.querySelectorAll('[name=mode]'))btn.disabled=cycleMode==='multi'&&!selected.size;
+}
+function saveCycleDates(dates,clear,replacePartial){
+ const previous=new Map(dates.map(k=>[k,cycleMask(k)])),state=S;
+ const restore=()=>{for(const [k,v] of previous){if(v)state.cycleDays[k]=v;else delete state.cycleDays[k]}};
+ let changed=0;
+ for(const [k,v] of previous){
+  if(clear){if(v){delete S.cycleDays[k];changed++}}
+  else if(!v||replacePartial&&v!==31){S.cycleDays[k]=31;changed++}
+ }
+ if(!save(true)){restore();return}
+ resetCyclePicker();render();
+ if(changed)undoG((clear?'Снято':'Отмечено')+' · '+changed,()=>{if(S===state)restore()});
+ else toast('Отметки без изменений');
+}
+
 function cycleCalendar(){
   const t = today(), start = new Date(t.getFullYear(),t.getMonth()+cycleMonth,1);
   const n = new Date(start.getFullYear(),start.getMonth()+1,0).getDate(), lead = (start.getDay()+6)%7;
-  return `<div class="datebar"><button class="navbtn" data-act="cyclemonth" data-v="-1" aria-label="Предыдущий месяц">‹</button><b>${start.toLocaleDateString('ru-RU',{month:'long',year:'numeric'})}</b><button class="navbtn" data-act="cyclemonth" data-v="1" aria-label="Следующий месяц" ${cycleMonth === 0 ? 'disabled' : ''}>›</button></div>
+  return `<div class="datebar"><button class="navbtn" type="button" data-act="cyclemonth" data-v="-1" aria-label="Предыдущий месяц">‹</button><b>${start.toLocaleDateString('ru-RU',{month:'long',year:'numeric'})}</b><button class="navbtn" type="button" data-act="cyclemonth" data-v="1" aria-label="Следующий месяц" ${cycleMonth === 0 ? 'disabled' : ''}>›</button></div>
     <div class="cycle-grid">${DN.map(d=>`<span class="muted tiny">${d}</span>`).join('')}${'<span></span>'.repeat(lead)}${Array.from({length:n},(_,j)=>{
       const d = addD(start,j), k = key(d), mask = cycleMask(k);
-      return d > t ? `<span class="muted">${j+1}</span>` : `<a href="#today" class="${mask ? 'on' : ''}" data-act="cycleday" data-k="${k}" aria-label="${fmtD(d)}${mask ? ', день отмечен' : ''}">${j+1}</a>`;
+      if(d>t)return `<span class="muted">${j+1}</span>`;
+      if(cycleMode!=='day')return `<button type="button" class="${mask?'saved':''} ${mask&&mask!==31?'part':''}" data-act="cyclepick" data-k="${k}" aria-label="${fmtD(d)}${mask===31?', весь день':mask?', часть дня':''}">${j+1}</button>`;
+      return `<a href="#today" class="${mask ? 'on' : ''}" data-act="cycleday" data-k="${k}" aria-label="${fmtD(d)}${mask ? ', день отмечен' : ''}">${j+1}</a>`;
     }).join('')}</div>`;
 }
 function cycleSettings(){
   if (S.settings.sex !== 'f' && !S.settings.cycle && !Object.keys(S.cycleDays).length) return '';
   const t = key(today());
-  return `<div class="card"><h2>Календарь цикла</h2>
+  if(S.settings.cycle&&cycleMode!=='day')afterFns.push(paintCycle);
+  const recent=Object.keys(S.cycleDays).filter(k=>k<=t&&cycleMask(k)).sort().reverse().slice(0,7);
+  return `<div class="card" id="cycleSettings"><h2>Календарь цикла</h2>
     <button class="chip btn ${S.settings.cycle ? 'on' : ''}" data-act="ctog" data-p="settings|cycle">${S.settings.cycle ? 'Скрыть календарь' : 'Показать календарь'}</button>
     ${S.settings.cycle ? `<p class="small muted">Отметь фактические даты. Записи хранятся на устройстве и входят в резервную копию.</p>
-    <form data-form="cycleRange"><div class="nums">
+    <div class="chips" style="margin-bottom:12px">${[['range','Период'],['multi','Отдельные дни'],['day','По намазам']].map(([id,t])=>`<button type="button" class="chip btn ${cycleMode===id?'on':''}" data-act="cyclemode" data-v="${id}" aria-pressed="${cycleMode===id}">${t}</button>`).join('')}</div>
+    ${cycleMode==='day'?'<p class="small">Выбери день, чтобы уточнить отдельные намазы.</p>'+cycleCalendar():`
+    <form data-form="cycleRange">${cycleCalendar()}
+    <p class="tiny muted">Точка под датой — сохранённый день. Золотая черта — часть дня.</p>
+    <p role="status" aria-live="polite" class="small" style="overflow-wrap:anywhere"></p>
+    ${cycleMode==='range'?`<div class="nums">
       <label class="f">С<input class="in" type="date" name="start" value="${t}" max="${t}" required></label>
       <label class="f">По<input class="in" type="date" name="end" value="${t}" max="${t}" required></label>
-    </div><div class="chips" style="margin-top:8px"><button class="btn pri" name="mode" value="add">Отметить дни</button><button class="btn" name="mode" value="clear">Снять отметки в датах</button></div></form>
-    <p class="small muted">Поправить отдельные намазы в день начала или окончания можно на странице этого дня.</p>
-    ${cycleCalendar()}` : ''}</div>`;
+    </div>`:''}
+    <div data-partial hidden><label class="row small"><input type="checkbox" name="replacePartial">Заменить частичные отметки полными днями</label></div>
+    <div class="chips" style="margin-top:8px"><button class="btn pri" name="mode" value="add">Отметить дни</button><button class="btn" name="mode" value="clear">Снять отметки</button></div></form>`}
+    <p class="small muted">В отмеченные дни намазы не входят в обязательные. Ранее внесённые отметки намазов сохраняются. Для первого и последнего дня уточни намазы отдельно.</p>
+    ${recent.length&&cycleMode!=='day'?'<div class="tiny muted">Уточнить намазы</div><div class="chips">'+recent.map(k=>`<a class="btn chip" href="#today" data-act="cycleday" data-k="${k}">${fmtD(parse(k))}</a>`).join('')+'</div>':''}` : ''}</div>`;
 }
 function cycleDayCard(k){
   if (!S.settings.cycle || k > key(today())) return '';
   const mask = cycleMask(k), canAdd = mask && isRamadan(k) && !S.cycleQada[k];
   return `<div class="sep"></div><details class="dfold" id="cycleDay">
     <summary>Календарь цикла${mask ? ' · день отмечен' : ''}</summary>
+    <button type="button" class="btn" data-act="cycleopen">Отметить несколько дней</button>
     <p class="small muted">Отметь намазы, которые в этот день не требовались.</p>
     <div class="chips">${PRAYERS.map((n,j)=>`<button class="chip btn ${mask & (1 << j) ? 'on' : ''}" data-act="cyclepr" data-j="${j}">${n}</button>`).join('')}</div>
     <div class="chips" style="margin-top:8px"><button class="btn" data-act="cycleall" data-v="${mask === 31 ? 0 : 31}">${mask === 31 ? 'Снять отметки цикла' : 'Весь день'}</button>
@@ -5311,6 +5372,21 @@ document.addEventListener('click', async e => {
       if (++quickIndex < countedItems(k).length) break;
       quickOpen = false; S.settings.quickSeen = k; save(); break;
     case 'quickclose': quickOpen = false; S.settings.quickSeen = k; save(); break;
+    case 'cycleopen': {
+      resetCyclePicker(); cycleMonth=(viewDate.getFullYear()-today().getFullYear())*12+viewDate.getMonth()-today().getMonth();
+      afterFns.push(()=>requestAnimationFrame(()=>$('#cycleSettings')?.scrollIntoView({block:'start'})));
+      location.hash='#setup';return;
+    }
+    case 'cyclemode':resetCyclePicker(el.dataset.v);break;
+    case 'cyclepick':{
+      const date=el.dataset.k;if(!S.settings.cycle||date>key(today()))return;
+      if(cycleMode==='multi'){
+        cycleSelection=cycleSelection.includes(date)?cycleSelection.filter(x=>x!==date):[...cycleSelection,date].sort();
+      }else if(!cycleAwaitEnd){cycleSelection=[date];cycleAwaitEnd=true}
+      else{cycleSelection=cycleKeys(...[cycleSelection[0],date].sort());cycleAwaitEnd=false}
+      const check=el.form.elements.replacePartial;if(check)check.checked=false;
+      paintCycle();return;
+    }
     case 'cyclemonth': cycleMonth = Math.min(0,cycleMonth + +el.dataset.v); break;
     case 'cycleday': {
       viewDate = parse(el.dataset.k);
@@ -5335,7 +5411,7 @@ document.addEventListener('click', async e => {
     case 'mst': { const f = el.dataset.k, i = $('#m_' + f), st = MSTEP[f] || (BODY_MEASURES.some(([id])=>id===f) ? .5 : 1); if (!i) return; const prev = latest(f); i.value = i.value === '' ? (prev != null ? prev : st) : Math.max(0, Math.round((+i.value + (+el.dataset.d)*st)*10)/10); return; }
     case 'ctx': { const p = el.dataset.p, v = el.dataset.v, cur = chipSet(getPath(p)), j = cur.indexOf(v); j >= 0 ? cur.splice(j, 1) : cur.push(v); setPath(p, cur.join('; ')); save(); break; }
     case 'cset': { const p = el.dataset.p; setPath(p, getPath(p) === el.dataset.v ? '' : el.dataset.v); save(); break; }
-    case 'ctog': { const p = el.dataset.p; setPath(p, !getPath(p)); if (p === 'settings|quickStart'){ quickDay = ''; quickOpen = false; } save(); break; }
+    case 'ctog': { const p = el.dataset.p; setPath(p, !getPath(p)); if(p==='settings|cycle'){cycleMonth=0;resetCyclePicker()} if (p === 'settings|quickStart'){ quickDay = ''; quickOpen = false; } save(); break; }
     case 'dctx': { if (!diaryCache) return; const q = el.dataset.q, cur = chipSet(diaryCache.e[q]), j = cur.indexOf(el.dataset.v); j >= 0 ? cur.splice(j, 1) : cur.push(el.dataset.v); diaryCache.e[q] = cur.join('; '); const input = $(`[data-diary="${q}"]`); if(input)input.value=diaryCache.e[q]; el.classList.toggle('on',j<0); diaryDirty(); return; }
     case 'asyest': { const y = getDay(key(addD(viewDate,-1))); if (!y) return toast('За вчера отметок нет'); const d = ensureDay(k); yUndo = {k, snap:JSON.stringify(d)}; let n = 0;
       for (const id in (y.c || {})){ if (id === 'muhasaba' || id === 'fear') continue; if ((d.c[id]||0) < y.c[id]){ d.c[id] = y.c[id]; n++; } }
@@ -5591,6 +5667,12 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', async e => {
   const t = e.target;
+  if(t.form?.dataset.form==='cycleRange'&&['start','end'].includes(t.name)){
+    const {start,end}=t.form.elements;
+    if(start.value&&end.value&&start.value>end.value){if(t.name==='start')end.value=start.value;else start.value=end.value}
+    cycleSelection=cycleKeys(start.value,end.value);cycleAwaitEnd=false;
+    t.form.elements.replacePartial.checked=false;paintCycle();return;
+  }
   if(t.id==='programDate' && planDate(t.value)){programDate=t.value;showProgram();return;}
   if(t.id==='programFile' && t.files?.[0]){
     const file=t.files[0], state=S;
@@ -5769,14 +5851,12 @@ document.addEventListener('submit', async e => {
       save(true); render(); toast(f.dataset.id ? 'Карточка сохранена' : 'Человек добавлен'); return;
     }
     if (f.dataset.form === 'cycleRange'){
-      const start = String(fd.get('start')), end = String(fd.get('end'));
-      if (!S.settings.cycle || start > end || end > key(today()) || !/^\d{4}-\d\d-\d\d$/.test(start) || !/^\d{4}-\d\d-\d\d$/.test(end) || key(parse(start)) !== start || key(parse(end)) !== end) return toast('Проверь даты');
-      const clearing = e.submitter?.value === 'clear';
-      for (let d = parse(start); key(d) <= end; d = addD(d,1)){
-        const k = key(d);
-        if (clearing) delete S.cycleDays[k]; else if (!cycleMask(k)) S.cycleDays[k] = 31;
-      }
-      save(true); render(); return;
+      if(!S.settings.cycle)return;
+      const dates=cycleMode==='multi'?cycleSelection.slice():cycleKeys(fd.get('start'),fd.get('end'));
+      if(!dates.length)return toast('Проверь выбранные дни');
+      const clearing=e.submitter?.value==='clear';
+      if(clearing&&dates.length>1&&!await ask('Снять отметки цикла за выбранные дни ('+dates.length+')? Сами записи намазов сохранятся.','Снять'))return;
+      saveCycleDates(dates,clearing,fd.has('replacePartial'));return;
     }
     if (f.dataset.form === 'itadd'){ const t = String(fd.get('t')||'').trim().slice(0,60), a = f.dataset.a; if (!t || !AX[a]) return; if (itemsOn(key(today())).filter(i=>i.ax===a).length >= 10) return toast('В разделе уже 10 пунктов'); const item={id:'u'+Date.now().toString(36),ax:a,t,from:key(today()),to:''}; changeItemRule(item,{days:fd.getAll('days').map(Number)}); S.items.push(item); save(); render(); toast('Пункт добавлен'); return; }
     if (f.dataset.form === 'ownadd'){ const t = String(fd.get('t')||'').trim().slice(0,80); if (!t) return; const d = ensureDay(key(viewDate)); d.own ||= []; if (d.own.length >= OWN_MAX_LIST) return toast('Дел на день уже много'); d.own.push({t, d:0}); save(); render(); setTimeout(()=>{ const i = $('#ownCard input[name=t]'); if (i) i.focus(); }, 30); return; }
@@ -6346,7 +6426,7 @@ function growthStats(dates,personal=true){
  totals('posts','Рилсы');totals('views','Просмотры');
  for(const [id,t] of gxFields)if(!['posts','views'].includes(id))avg(t,r=>r.x[id]);
  ['Ккал','Белки, г','Жиры, г','Углеводы, г'].forEach((t,i)=>avg(t,r=>r.food.length&&r.food.every(x=>x[['k','p','fat','carbs'][i]]!=null)?nutritionTotals(r.food)[i]:null));
- const fast=data.filter(r=>r.d?.sunnaFast).length,ram=data.filter(r=>r.d?.c.saum===1&&!cycleExempt(r.k,'saum')).length;
+ const fast=data.filter(r=>r.d?.sunnaFast&&eligibleSunnaFast(r.k)).length,ram=data.filter(r=>r.d?.c.saum===1&&!cycleExempt(r.k,'saum')).length;
  if(fast||ram)rows.push('Посты · сунна '+fast+' · Рамадан '+ram);
  function compare(title,fn,score,what){
   const pair=[[],[]];
