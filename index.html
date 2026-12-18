@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="ihsan-version" content="v74">
+<meta name="ihsan-version" content="v75">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#15140f">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -661,8 +661,12 @@ body{background:var(--pat,none) fixed, radial-gradient(1100px 480px at 50% -180p
 #gxUndo{position:fixed;bottom:calc(85px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:120;background:var(--ink);color:var(--card);padding:12px 20px;border:0;border-radius:25px;white-space:nowrap}
 
 </style>
+<link rel="stylesheet" href="./valley.css"><link rel="stylesheet" href="./horizon.css">
 </head>
 <body>
+<script src="./horizon.js"></script>
+<script src="./valley.js"></script>
+<script src="./valley-city.js"></script>
 <div class="app">
   <aside id="side"></aside>
   <main id="main"></main>
@@ -815,10 +819,19 @@ function defaults(){
     gift:{p:'', got:[]}};
 }
 let S;
-try { S = JSON.parse(localStorage.getItem(LS) || 'null'); } catch(e) { S = null; }
+let storageBlocked=false;
+try {
+  const raw=localStorage.getItem(LS);
+  S=raw===null?null:JSON.parse(raw);
+  if(raw!==null&&(!S||typeof S!=='object'||Array.isArray(S)))storageBlocked=true;
+} catch(e){storageBlocked=true;S=null}
+if(storageBlocked){
+  document.getElementById('main').textContent='Не удалось прочитать записи. Исходные данные оставлены без изменений. Проверь доступ к хранилищу браузера и перезапусти приложение. Не очищай данные сайта.';
+  S=null;
+}
 // Версия для всех (v35): у кого уже есть данные — профиль «owner» (личный план года, книги, распорядок, свои вопросы мухасабы);
 // новый человек — «basic» и окно первого запуска. Автотесты (navigator.webdriver) получают «owner», если не попросили первый запуск ключом ihsan-test-onb.
-const FRESH = !S || typeof S !== 'object', AUTO = !!navigator.webdriver && !localStorage.getItem('ihsan-test-onb');
+const FRESH = !S || typeof S !== 'object', AUTO = !storageBlocked && !!navigator.webdriver && !localStorage.getItem('ihsan-test-onb');
 if (FRESH) S = defaults();
 function migrate(firstRun = false){ const d = defaults();
   // испорченное хранилище (краш-тест v40): не тот тип у раздела — берём чистый, а испорченное откладываем в S._bad, ничего не теряя
@@ -873,6 +886,7 @@ function migrate(firstRun = false){ const d = defaults();
 migrate(FRESH && !AUTO);
 let saveT = null, storageWarned = false;
 function save(now){
+  if(storageBlocked)return false;
   clearTimeout(saveT);
   const w = () => { try { localStorage.setItem(LS, JSON.stringify(S)); return true; } catch(e) { if (!storageWarned){ storageWarned = true; toast('Не удалось сохранить — сделай резервную копию'); } return false; } };
   if (now) return w(); else saveT = setTimeout(w, 250);
@@ -1001,7 +1015,7 @@ const VIEWS = [{id:'home', n:'Дом', i:'<svg class="ic" aria-hidden="true"><us
 let axEdit = '';
 let view = 'today', viewDate = today(), weekStart = monday(today()), statT = 'week', statO = 0, pathTab = 'ba', planTab = 'day', diaryDate = key(today()), diaryCache = null;
 let settingsFrom='today', routeGeneration=0;
-async function route(){
+async function route(){ if(storageBlocked)return;
   const generation=++routeGeneration, h=location.hash.slice(1), nv=VIEWS.some(v=>v.id===h)?h:'town';
   if(view==='diary'&&nv!=='diary'){
     const saved=await flushDiary();
@@ -1033,7 +1047,7 @@ function goMainTab(to,swipe=false){
     gesture=null;
     if(e.touches.length!==1||document.querySelector('dialog[open]')||townFull||evOpen||S.settings.onb)return;
     const touch=e.touches[0];
-    if(e.target.closest('input,textarea,select,canvas,.tabs,.gtabs,.wrap,.townwrap,[data-act=tog] .mark,#quickCard,#lifeDial,#diaryLeaf,#diaryPages,#beads'))return;
+    if(e.target.closest('input,textarea,select,canvas,.vista,.tabs,.gtabs,.wrap,.townwrap,[data-act=tog] .mark,#quickCard,#lifeDial,#diaryLeaf,#diaryPages,#beads'))return;
     gesture={id:touch.identifier,x:touch.clientX,y:touch.clientY,view};
   },{passive:true});
   main.addEventListener('touchmove',e=>{
@@ -1074,7 +1088,7 @@ function renderNav(){
   const cg = grpOf(view); if (cg) grpLast[cg.id] = view;
   $('#bnav').innerHTML = GROUPS.filter(g => g.v.some(viewOpen)).map(g=>{ const v = VIEWS.find(x=>x.id===g.v[0]), to = g.id!=='way' && grpLast[g.id] && g.id !== (cg && cg.id) ? grpLast[g.id] : g.v[0]; return `<a href="#${to}" data-g="${g.id}" ${g.id==='way'?'data-act="wayroot"':''} class="${cg && cg.id===g.id ?'on':''}"><span class="i">${v.i}${g.id === 'town' && newsUnread() ? '<i class="ndot" aria-label="свежие вести"></i>' : ''}</span>${g.n}</a>`; }).join('');
 }
-function topbar(title){ return `<div class="top"><h1>${title}</h1>${planOn() ? '' : '<!--'}<a class="icon-btn mob" href="#plan"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg> План</a>${planOn() ? '' : '-->'}<a class="icon-btn mob" href="#setup"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg></a></div>`; }
+function topbar(title){ return `<div class="top"><h1>${title}</h1>${planOn() ? '' : '<!--'}<a class="icon-btn mob" href="#plan" aria-label="План"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg> План</a>${planOn() ? '' : '-->'}<a class="icon-btn mob" href="#setup"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg></a></div>`; }
 function render(){
   syncTodayDate();
   if (view === 'town' && S.town && newsUnread()){ popSync(); S.town.news = key(today()); save(); }
@@ -1083,7 +1097,7 @@ function render(){
   const f = {today:vToday, week:vWeek, tools:vTools, beads:vBeads, tree:vTree, plot:vPlot, town:vTown, home:vHome, more:vMore, stats:vStats, path:vPath, diary:vDiary, plan:vPlan, setup:vSetup, year:vYear, way:vWay}[view];
   let html = viewOpen(view) ? f() : lockView(view); const tb = gtabs();
   if (tb){ const i = html.indexOf('<div class="top">'), j = i >= 0 ? html.indexOf('</div>', i) : -1; html = j >= 0 ? html.slice(0, j+6) + tb + html.slice(j+6) : tb + html; }
-  $('#main').innerHTML = html; after(); evSync(); onbSync();
+  $('#main').innerHTML = html; Valley.mount($('#main'),view); Horizon.mount($('#main'),view); if(view==='town')Panorama.mount($('#main')); after(); evSync(); onbSync();
 }
 let afterFns = []; function after(){ const a = afterFns; afterFns = []; a.forEach(f=>f()); }
 
@@ -1199,14 +1213,12 @@ function vToday(){
   const name = S.settings.name ? `, ${esc(S.settings.name)}` : '';
   const before = viewDate < startDate() ? `<div class="banner">План стартует ${fmtD(startDate())}. Отмечать можно уже сейчас.</div>` : '';
   let h = topbar(isT ? `Ассаляму алейкум${name}` : 'День');
-  h += `<div class="datebar"><button class="navbtn" data-act="dprev">‹</button><div class="d"><b>${fmtD(viewDate)}</b><span class="muted small">${DFULL[viewDate.getDay()]} · ${hijTxt(viewDate)}</span></div>${viewDate<t?'<button class="navbtn" data-act="dnext" aria-label="День вперёд">›</button>':isT&&visibleG('quick')?'<button class="navbtn" style="background:var(--pri);color:var(--onpri);font-size:24px" aria-label="Быстрая запись" title="Быстрая запись" data-gx="quick">＋</button>':'<span aria-hidden="true"></span>'}</div>`;
+  h += `<div class="datebar"><button class="navbtn" data-act="dprev" aria-label="Предыдущий день">‹</button><div class="d"><b>${fmtD(viewDate)}</b><span class="muted small">${DFULL[viewDate.getDay()]} · ${hijTxt(viewDate)}</span></div>${viewDate<t?'<button class="navbtn" data-act="dnext" aria-label="День вперёд">›</button>':isT&&visibleG('quick')?'<button class="navbtn" style="background:var(--pri);color:var(--onpri);font-size:24px" aria-label="Быстрая запись" title="Быстрая запись" data-gx="quick">＋</button>':'<span aria-hidden="true"></span>'}</div>`;
   if (!isT) h += `<div style="text-align:center;margin:-4px 0 10px"><button class="chip btn" data-act="dtoday">Вернуться к сегодня</button></div>`;
   const ramadan = ramadanCard(isT);
   h += ramadan + (isT && !isOwner() && !S.settings.allOpen && unl() > (S.settings.unlSeen || 1) ? unlCard() : '') + yearBanner(isT) + warn + before;
   if (isT) h += quickCard(k,day);
-  h += `<div class="card hero">${S.settings.wmark === false ? '' : '<span class="wmark" aria-hidden="true" lang="ar">إحسان</span>'}<div class="rings">${ringsSVG(day)}<div class="legend">
-    <div class="hl">${dayStatus(k,day,sc)}<small>${viewDate < t ? `выполнено ${active.filter(i=>itemVal(day,i.id) >= 1).length}` : `осталось ${active.filter(i=>itemVal(day,i.id) < 1).length}`} из ${active.length}${minsToday.length && sc < .5 ? ` · минимум ${minsToday.filter(id=>minOk(day,id)).length} из ${minsToday.length}` : ''}</small></div>
-    ${AXO.map(a=>{ const v = day?axisScore(day,a):0; return `<div class="axis-${a}"><span class="dot" style="background:var(--a)"></span><span class="ln">${AX[a].n}</span><span class="bar"><i style="width:${pct(v)}%"></i></span><b>${pct(v)}%</b></div>`; }).join('')}</div></div>
+  h += `<div class="card hero">${S.settings.wmark === false ? '' : '<span class="wmark" aria-hidden="true" lang="ar">إحسان</span>'}<div class="rings">${Horizon.dashboard(day,k,active)}</div><div class="hl">${dayStatus(k,day,sc)}<small>${viewDate < t ? `выполнено ${active.filter(i=>itemVal(day,i.id) >= 1).length}` : `осталось ${active.filter(i=>itemVal(day,i.id) < 1).length}`} из ${active.length}${minsToday.length && sc < .5 ? ` · минимум ${minsToday.filter(id=>minOk(day,id)).length} из ${minsToday.length}` : ''}</small></div>
     <div class="herofoot">${isT && !quickOpen ? '<button class="chip btn" data-act="quickopen">Быстрые отметки</button>' : ''}<span class="chip" title="Засчитанные дни подряд. Один пропуск прощается, два подряд обнуляют">${ic('flame')}Серия: <b>${streak()}</b> дн.</span>${isT?`<a class="chip" id="todayCoins" href="#town">+${nf(coins().today)}${CO} сегодня</a>`:''}${isT && unl() >= 3 && giftAvail() && giftOffer().length ? `<button class="chip btn gchip" data-act="gogift" title="Подарок дня: одна мелочь на выбор">${ic('plus')}Подарок</button>` : ''}${isT ? `<button class="chip btn ${day && day.ev ? 'on' : (curPhase() === 'evening' || curPhase() === 'night') ? 'gchip' : ''}" data-act="evopen">${day && day.ev ? '✓ Итог дня' : 'Итог дня'}</button>` : ''}${yUndo && yUndo.k === k ? `<button class="chip btn on" data-act="asyundo">Отменить «как вчера»</button>` : getDay(key(addD(viewDate,-1))) && viewDate <= t ? `<button class="chip btn" data-act="asyest" title="Отметить те же пункты, что вчера">Как вчера</button>` : ''}</div></div>`;
   h += `<details class="card dfold" ${day && day.focus ? 'open' : ''}><summary>${ic('target')}<b>Главный поступок дня</b><span class="muted tiny">необязательно</span></summary>${inp(`days|${k}|focus`,'Что сегодня самое важное? Одна строка')}</details>`;
   h += planToday(k);
@@ -1563,7 +1575,8 @@ function syncTodayDate(){
 }
 let prayerOffset = new Date().getTimezoneOffset();
 function refreshPrayerSchedule(){
-  if (document.hidden) return;
+  if (document.hidden||storageBlocked) return;
+  Horizon.tick();
   const now = new Date(), date = today(), offset = now.getTimezoneOffset();
   const editing = document.activeElement?.matches('input, textarea, select, [contenteditable="true"]') ||
     document.querySelector('dialog[open]');
@@ -1895,6 +1908,7 @@ function vWay(){ const a = AX[wayTab] ? wayTab : 'faith';
     ${a === 'spirit' ? '<div class="small muted" style="margin-top:4px">Самочувствие, размышления, работа со страхами и отношения с близкими.</div>' : ''}
     ${goal ? `<div class="small" style="margin-top:6px"><span class="muted">Цель года:</span> ${esc(goal)}</div>` : `<div class="tiny muted" style="margin-top:6px">${planOn() ? 'Цель года можно записать в «Плане».' : 'Цель года можно записать, если включить «План года» в настройках.'}</div>`}
     <a class="waytoday" href="#today" data-act="dtoday"><span>Сегодня в разделе: <b>${nd} из ${its.length}</b></span><span class="bar" style="flex:1"><i style="width:${pct(its.length ? nd/its.length : 0)}%;background:var(--a)"></i></span><span class="dgo">отметить →</span></a></div>`;
+  h+=Valley.rhythm(Array.from({length:7},(_,i)=>addD(today(),i-6)),a);
   const progress=day?axisScore(day,a):0;
   const colors=['--line','--a'];
   const ring=`<svg width="62" height="62" viewBox="0 0 62 62" role="img" aria-label="Выполнено ${pct(progress)} процентов"><circle cx="31" cy="31" r="25" fill="none" stroke="var(${colors[0]})" stroke-width="6"/><circle cx="31" cy="31" r="25" fill="none" stroke="var(${colors[1]})" stroke-width="6" pathLength="100" stroke-dasharray="${pct(progress)} 100" transform="rotate(-90 31 31)"/><text x="31" y="35" text-anchor="middle" fill="currentColor" font-size="12">${pct(progress)}%</text></svg>`;
@@ -2131,7 +2145,8 @@ function vStats(){
   if (!c.n){ h += `<div class="card muted">За этот период ещё нет прошедших дней плана.</div>`; return h + reviewBlock(R); }
   h += `<div class="card row"><span class="grow small">${R.b > today() ? 'Предварительный отчёт' : 'Отчёт за период'}</span><button class="btn" data-act="report">Открыть отчёт для PDF</button></div>`;
   const buckets=reportBuckets(c,R), by=R.weekly?'дням':R.kind==='year'?'месяцам':'неделям';
-  h+=insightCard(c);
+  h+=Horizon.chart(c)+insightCard(c);
+  h+=Valley.rhythm(c.list);
   h += moodCard(c,buckets);
   h += '<div class="card"><h2>Выполнение по '+by+'</h2><p class="small muted">Средний балл · '+pct(c.avg)+'%  •  Дней засчитано · '+c.days.filter(dayKept).length+'</p>'+
     barChart(buckets.map(({group})=>group.days.some(Boolean)?group.avg:null), buckets.map(b=>b.label))+'</div>';
@@ -3056,7 +3071,14 @@ async function saveEntry(silent){
     if(!save(true))return false;
     if(cache.revision===revision)cache.dirty=false;
     if(view==='diary'&&diaryCache===cache){
-      if(existed!==!!encrypted)diaryNavigation();
+      if(existed!==!!encrypted){
+        diaryNavigation();
+        const current=document.querySelector('.monthBook [aria-current=date]');
+        if(current){
+          current.classList.toggle('written',!!encrypted);
+          current.setAttribute('aria-label',fmtD(parse(cache.k))+(encrypted?', есть запись':''));
+        }
+      }
       const status=$('#dstatus');
       if(status&&!cache.dirty)status.textContent=encrypted?'Сохранено, зашифровано':'Новая запись';
     }
@@ -3713,7 +3735,7 @@ const ICN = ['Город', 'Город и надпись', 'Звезда', 'Ми
 const curPat = () => PATS[S.settings.pat] ? S.settings.pat : 'girih', curIcon = () => [1,2,3,4,5].includes(+S.settings.icon) ? +S.settings.icon : 4;
 const priCol = () => getComputedStyle(document.documentElement).getPropertyValue('--pri').trim() || '#9a6a34';
 function patURI(id, c, op){ const f = PATS[id] && PATS[id][1]; return f ? `url('data:image/svg+xml;utf8,${encodeURIComponent(f(c).replace('<g ', `<g stroke-opacity="${op}" `))}')` : 'none'; }
-function applyLook(){ const r = document.documentElement; r.style.setProperty('--pat', patURI(curPat(), priCol(), isDark() ? .13 : .17));
+function applyLook(){ const r = document.documentElement; r.style.setProperty('--pat', patURI(curPat(), priCol(), isDark() ? .038 : .044));
   const n = curIcon(), fv = document.getElementById('favi'), ap = document.getElementById('appleic'); if (fv) fv.href = `icons/ic${n}.png`; if (ap) ap.href = `icons/ic${n}.png`; }
 const THEMES = {sand:['Песок','#faf7f0','#f3e6c8','#9a6a34'], sky:['Небо','#f4f8fd','#d9e9fa','#2f72b8'], sage:['Шалфей','#f4f8f1','#ddebd0','#4b8044'], lavender:['Лаванда','#f8f6fc','#e8def7','#6b5bb0'], peach:['Персик','#fdf7f3','#fbe1d2','#c4643f'], sea:['Бирюза','#f2f9f8','#d3eeea','#23877d']};
 const DESIGN_THEMES = {
@@ -4716,7 +4738,7 @@ function vTown(){
   const G = gGrid(), gn = t => Object.values(G).filter(x=>x === t).length, TH = {road:'Дорога — 15 монет за клетку. Первая клетка — у нижней улицы, дальше — рядом с другой дорогой.', house:`Жилой дом — 80 монет, ставится рядом с дорогой. Нажми на свой дом ещё раз — надстроишь: два этажа 120, многоэтажка 250 (уровень города 5), высотка 450 (уровень 6), небоскрёб 800 (уровень 7, не больше 3).`, office:'Деловой центр — 300 монет, рядом с дорогой, не больше 4. Стеклянная башня с офисами: +7 к потолку налога.', shop:'Лавка — 120 монет, рядом с дорогой: магазин для 60 жителей и 8 мест работы.', work:'Мастерская — 100 монет, рядом с дорогой: 25 мест работы для жителей.', park:'Сквер — 50 монет, рядом с дорогой: деревья и пруд.', trees:'Деревья — 15 монет, можно где угодно в квартале.', move:townPick ? 'Теперь нажми на пустую клетку — туда и перенесём. Нажми на то же место — отмена.' : 'Нажми на дом, лавку, сквер или деревья, которые хочешь перенести.', del:'Снос возвращает половину цены. Дорогу, у которой что-то стоит, снести нельзя.'};
   if (townBuild) h += `<div class="banner tmove"><b>Стройка квартала.</b> ${TH[townTool]}</div>`;
   if (townMove) h += `<div class="banner tmove">Переставляем: <b>${ECON.town[townMove].n.toLowerCase()}</b>. Нажми на карте другое здание — они поменяются местами. Пустое место будущего здания тоже подходит.<div class="row" style="margin-top:8px"><button class="btn" data-act="tmcancel">Отмена</button></div></div>`;
-  h += `<div class="card" style="padding:8px"><div class="townwrap${townFull?' full':''}" id="townwrap"><canvas id="tmap" role="img" aria-label="Карта города. Двигается пальцем, приближается двумя пальцами."></canvas>
+  h += `<div class="card" style="padding:8px">${townBuild||townMove?'':ValleyCity.guide()}<div class="townwrap${townFull?' full':''}" id="townwrap"><canvas id="tmap" role="img" aria-label="Карта города. Двигается пальцем, приближается двумя пальцами."></canvas>
       <button class="navbtn tfbtn" data-act="tfull" aria-label="${townFull?'Свернуть карту':'Карта на весь экран'}" title="${townFull?'Свернуть карту':'Карта на весь экран'}">${townFull?'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>':'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'}</button>${townBuild ? `<div class="gtools">${DTOOLS.filter(([t])=>!DIST[t] || gOpen(t)).map(([t,n])=>`<button class="chip btn ${townTool===t?'on':''}" data-act="gtool" data-t="${t}">${n}${DIST[t] ? ` · ${DIST[t].p}` : ''}</button>`).join('')}<button class="chip btn on" data-act="gdone">Готово</button></div>` : ''}<div class="tmbtn"><button class="navbtn" data-act="tzoom" data-d="1" aria-label="Крупнее">+</button><button class="navbtn" data-act="tzoom" data-d="-1" aria-label="Мельче">−</button></div></div>
     <div class="brow2" style="margin-top:8px"><button class="chip btn" data-act="tfly" data-t="plot">${ic('plot')}К участку</button><button class="chip btn" data-act="tfly" data-t="mosque">${ic('mosque')}К мечети</button></div>
     ${!townBuild && todayBuilt().length ? `<button class="chip btn gchip" style="margin-top:8px" data-act="tshow">${ic('town')}Построено сегодня: ${todayBuilt().length} — показать</button>` : ''}
@@ -4849,6 +4871,7 @@ const TownMap = (()=>{
         const e = Math.sin(Math.PI*k), sc = 1 + e*.06, sb = M.base.width/TV.W, sx = Math.max(0, (bx/z + x0)*sb), sy = Math.max(0, (by/z + y0)*sb);
         ctx.drawImage(M.base, sx, sy, Math.min(M.base.width - sx, bw/z*sb), Math.min(M.base.height - sy, bh/z*sb), bx - bw*(sc-1)/2, by - e*8*d - bh*(sc-1), bw*sc, bh*sc); } }
     if (lifeOn()) Life.draw(ctx, (x,y,zz) => [(TV.OX + (x-y)*TV.A - x0)*z, (TV.OY + (x+y)*TV.Bv - (zz||0)*TV.Zs - y0)*z], z, M.ph);
+    ValleyCity.light(ctx,cv.width,cv.height,M.ph);
     Wx.draw(ctx, cv.width, cv.height, d, M.ph, still());
     if (townBuild){ const q = (x,y) => [(TV.OX + (x-y)*TV.A - x0)*z, (TV.OY + (x+y)*TV.Bv - y0)*z], G = gGrid();   // клетки квартала
       for (let j=0;j<GRID.ny;j++) for (let i=0;i<GRID.nx;i++){ if (gBlocked(i,j)) continue; const a = GRID.x0 + GRID.c*i, b = GRID.y0 + GRID.c*j, pts = [q(a+.25,b+.25), q(a+GRID.c-.25,b+.25), q(a+GRID.c-.25,b+GRID.c-.25), q(a+.25,b+GRID.c-.25)], k = gKey(i,j), c = gCan(i, j, townTool);
@@ -4914,7 +4937,12 @@ const TownMap = (()=>{
   setInterval(()=>{ if (M.cv && M.cv.isConnected && M.ready && !document.hidden && curPhase() !== M.ph) build(); }, 60000);   // сменилось время суток
   return { mount, build, hit, M, lifeOn, pop: id => { M.popId = id; }, frames: () => tick.d || 0,
     zoomBy: f => { const [w,h] = size(); zoomAt(w/2, h/2, f, 220); },
-    fly: id => { const c = center(id); to({x:c[0], y:c[1], z:Math.max(shown().z, id==='mosque' ? 2 : 2.4)}, 520); },
+    overview:()=>to({x:TV.cx,y:TV.cy,z:zmin()},520),
+    fly: id => {
+      const rect=M.cv?.getBoundingClientRect();
+      if(rect&&(rect.top<0||rect.bottom>innerHeight-65)&&!townFull)
+        M.cv.scrollIntoView({block:'center',behavior:'instant'});
+      const c = center(id); to({x:c[0], y:c[1], z:Math.max(shown().z, id==='mosque' ? 2 : 2.4)}, 520); },
     view: (x,y,z) => { M.cam = clamp({x, y, z}); anim = null; vel = [0,0]; draw(); sharpen(); },
     go: (x,y,z) => to({x, y, z}, 650), ground, redraw: () => draw(),
     // показать прямоугольники (единицы города): камера охватывает их все, рамки пульсируют ~8 с
@@ -5741,9 +5769,20 @@ document.addEventListener('change', async e => {
   if (t.dataset.bind && t.tagName==='SELECT'){ render(); }
   if (t.id === 'ddate' && t.value)await setDiaryDate(t.value);
   if (t.dataset.photo && t.files[0]){ try { const url = await shrink(t.files[0]); PH[t.dataset.photo] = url; await idbSet('photo_'+t.dataset.photo, url); render(); } catch(err){ toast('Не удалось открыть фото'); } }
-  if (t.id === 'importFile' && t.files[0]){ const fr = new FileReader(); fr.onload = async () => { try { const o = JSON.parse(fr.result); if (o.app !== 'chetyre-sily' || !o.state) throw 0;
+  if (t.id === 'importFile' && t.files[0]){ const fr = new FileReader(); fr.onload = async () => { try { const o = JSON.parse(fr.result); const record=x=>x&&typeof x==='object'&&!Array.isArray(x);
+      if (o.app !== 'chetyre-sily' || !record(o.state) || !record(o.state.settings) || !record(o.state.days)
+          || (o.state.diary!=null&&!record(o.state.diary))) throw 0;
+      if(['before','after'].some(k=>o.photos?.[k]!=null&&!/^data:image\/(png|jpe?g|webp|gif);base64,/i.test(o.photos[k])))throw 0;
       if (!await ask('Заменить все данные на этом устройстве данными из копии?','Заменить')) return;
-      S = o.state; migrate(); S.settings.onb = 0; ONB = null; KEY = null; diaryCache = null; PH.before = o.photos?.before || null; PH.after = o.photos?.after || null; await idbSet('photo_before', PH.before); await idbSet('photo_after', PH.after); save(true); applyTheme(); toast('Данные загружены'); render();
+      const old=S;
+      try{
+        S=o.state;migrate();S.settings.onb=0;
+        if(!save(true)){S=old;return}
+      }catch(err){S=old;throw err}
+      ONB=null;KEY=null;diaryCache=null;
+      PH.before=o.photos?.before||null;PH.after=o.photos?.after||null;
+      const photoOK=await idbSet('photo_before',PH.before);
+      const afterOK=await idbSet('photo_after',PH.after); applyTheme(); toast(photoOK&&afterOK?'Данные загружены':'Записи загружены, но не все фото сохранились. Сохрани файл копии.'); render();
     } catch(err){ toast('Это не файл копии приложения'); } finally { t.value = ''; } }; fr.readAsText(t.files[0]); }
 });
 document.addEventListener('submit', async e => {
@@ -6662,7 +6701,7 @@ document.addEventListener('submit',async e=>{
 });
 
 /* ================== СТАРТ ================== */
-(async function init(){
+(async function init(){ if(storageBlocked)return;
   applyTheme(); try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { applyTheme(); render(); }); } catch(e){}
   // приложение на экране «Домой» было установлено с адресом #today — теперь первым открывается город (один раз за запуск)
   if ((matchMedia('(display-mode: standalone)').matches || navigator.standalone) && location.hash === '#today' && !sessionStorage.getItem('opened')) history.replaceState(null, '', '#town');

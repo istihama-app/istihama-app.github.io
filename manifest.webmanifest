@@ -1,14 +1,14 @@
 {
   "name": "Ихсан",
   "short_name": "Ихсан",
-  "description": "Личный трекер года: Вера, Разум, Дух, Тело. Данные хранятся только на устройстве.",
+  "description": "Личный трекер года: Вера, Разум, Нафс, Тело. Данные хранятся только на устройстве.",
   "lang": "ru",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#15140f",
-  "theme_color": "#15140f",
+  "background_color": "#032826",
+  "theme_color": "#032826",
   "icons": [
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
     {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
