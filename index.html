@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="ihsan-version" content="v77">
+<meta name="ihsan-version" content="v78">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#15140f">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -187,6 +187,33 @@ main{zoom:var(--fz,1)} #townwrap{zoom:calc(1 / var(--fz,1))} #ev .evsheet{zoom:v
 @media (max-width:360px){.pradj{grid-template-columns:1fr} .rhead{flex-wrap:wrap;row-gap:6px} .rhead .rst{flex-wrap:wrap}}
 .khbig{display:flex;align-items:baseline;gap:10px} .khbig b{font-size:30px} .qrow{padding:10px 0;border-top:1px solid var(--line)} .fafter{display:flex;flex-wrap:wrap;gap:4px} .fafter .chip{min-width:34px;padding:3px 8px;justify-content:center}
 .moodrow{display:grid;grid-template-columns:repeat(5,1fr);gap:4px} .mood{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);font-size:11.5px;color:var(--muted);cursor:pointer} .mood i{width:18px;height:18px;border-radius:50%;background:color-mix(in srgb,var(--mc) 35%,var(--card));border:2px solid var(--mc)} .mood.on{border-color:var(--mc);color:var(--ink);font-weight:650;background:color-mix(in srgb,var(--mc) 12%,var(--card))} .mood.on i{background:var(--mc)}
+.fdBalance{display:block;width:100%;margin:7px 0 2px;padding:10px 12px;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:var(--r2);text-align:left}
+.fdBalance strong,.fdGraphTitle,.fdParts>div{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.fdBalance strong{font-size:13px;margin-bottom:6px}
+.fdBalance strong span{font-size:12px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.fdBalance small{display:block;margin-top:6px;color:var(--muted);font-size:12px}
+.fdEnergy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-size:12px;text-align:center;font-variant-numeric:tabular-nums}
+.fdEnergy span+span{border-left:1px solid var(--line)}
+.fdEnergy b{display:block;font-size:17px;margin-top:2px;overflow-wrap:anywhere}
+.fdDetail .fdEnergy{padding:10px 0;background:var(--soft);border-radius:12px;margin:6px 0 10px}
+.fdParts>div{font-size:14px;padding:7px 0;border-bottom:1px solid var(--line)}
+.fdGraphTitle{font-weight:650;margin-top:8px}
+.fdKeys{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;margin:14px 0 8px}
+.fdKeys span{width:11px;height:11px;border-radius:3px}
+.fdKeys span+span{margin-left:15px}
+.fdIn{background:#228977}.fdOut{background:#db9140}.fdPlus{background:#b079c8}.fdMinus{background:#498bc5}
+.fdPlot{display:grid;grid-template-columns:36px repeat(7,minmax(0,1fr));gap:0;align-items:start}
+.fdScale{height:124px;display:flex;flex-direction:column;justify-content:space-between;font-size:10px;text-align:right;padding-right:4px;color:var(--muted)}
+.fdDayBar{background:none;color:inherit;border:0;border-radius:7px;padding:6px 0;font-size:12px;line-height:20px;min-width:0}
+.fdDayBar[aria-pressed=true]{background:var(--soft);font-weight:bold;box-shadow:inset 0 0 0 1px var(--line)}
+.fdDayBar>span{display:flex;align-items:flex-end;justify-content:center;gap:3px;position:relative;height:112px;background:linear-gradient(to bottom,var(--line) 1px,transparent 1px,transparent calc(50% - .5px),var(--line) calc(50% - .5px),var(--line) calc(50% + .5px),transparent calc(50% + .5px),transparent calc(100% - 1px),var(--line) calc(100% - 1px))}
+.fdDayBar i{width:26%;max-width:22px;border-radius:4px 4px 0 0;min-height:2px}
+.fdDayBar .fdMissing{min-height:0;border-top:1px dashed var(--muted);margin-bottom:3px}
+.fdSigned i{position:absolute;width:52%;max-width:35px;bottom:50%}
+.fdSigned .fdMinus{top:50%;bottom:auto;border-radius:0 0 4px 4px}
+.fdSigned .fdMissing{margin:0}
+.fdSigned .fdEven{background:var(--muted);transform:translateY(50%)}
+@media(max-width:355px){.fdBalance{padding:8px 5px}.fdEnergy{font-size:11px}.fdBalance strong{font-size:12px}}
 .fdDate{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .fdDate label{position:relative;font-size:16px;font-weight:650;padding:10px 0}
 .fdDate input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
@@ -199,11 +226,12 @@ main{zoom:var(--fz,1)} #townwrap{zoom:calc(1 / var(--fz,1))} #ev .evsheet{zoom:v
 #gxFood h2{margin-bottom:5px}
 #gxFood .fdTotals{margin:8px 0 2px;gap:6px}
 #gxFood .fdTotals .bar{margin:4px 0}
-.fdTotals>div{border:1px solid var(--line);border-radius:var(--r2);padding:6px 10px;background:var(--soft)}
+.fdTotals>div{border:1px solid var(--line);border-radius:var(--r2);padding:5px 10px;background:var(--soft)}
 .fdTotals b{font-size:21px}
 .fdTotals .bar{background:var(--line)}
 .fdTotals .bar i{background:var(--a)}
-#fdQuick{display:grid;gap:7px;margin:6px 0 10px}
+#fdQuick{display:grid;gap:6px;margin:3px 0 10px}
+#fdQuick .gxGrid{row-gap:5px}
 #fdQuick .nstep{margin-top:4px}
 #fdQuick .nstep button{width:30px;font-size:18px;min-height:43px}
 #fdQuick .nstep .in{padding:4px 0;background:none;border:0;margin:0}
@@ -659,12 +687,12 @@ body{background:var(--pat,none) fixed, radial-gradient(1100px 480px at 50% -180p
 #gxUndo{position:fixed;bottom:calc(85px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:120;background:var(--ink);color:var(--card);padding:12px 20px;border:0;border-radius:25px;white-space:nowrap}
 
 </style>
-<link rel="stylesheet" href="./valley.css?v=77"><link rel="stylesheet" href="./horizon.css?v=77">
+<link rel="stylesheet" href="./valley.css?v=78"><link rel="stylesheet" href="./horizon.css?v=78">
 </head>
 <body>
-<script src="./horizon.js?v=77"></script>
-<script src="./valley.js?v=77"></script>
-<script src="./valley-city.js?v=77"></script>
+<script src="./horizon.js?v=78"></script>
+<script src="./valley.js?v=78"></script>
+<script src="./valley-city.js?v=78"></script>
 <div class="app">
   <aside id="side"></aside>
   <main id="main"></main>
@@ -1803,12 +1831,12 @@ function fdQuick(k,list){
     return `<div><label class="small" for="fd-${id}">${label}, ${unit}</label><div class="nstep">${step(-d)}<input class="in" id="fd-${id}" name="${id}" inputmode="decimal" autocomplete="off" maxlength="8" value="${esc(D[id])}">${step(d)}</div></div>`;
   }).join('');
   return `<form id="fdQuick" data-form="fdquick" data-date="${k}">
-    <b>${fdEditing?'Изменить запись':'Быстрая запись'}</b>
+    <b>${fdEditing?'Изменить запись':'Быстрая запись · за порцию'}</b>
     <div class="fdMeals">${FOOD_MEALS.map(n=>`<button type="button" class="chip btn ${D.n===n?'on':''}" aria-pressed="${D.n===n}" data-act="fdmeal" data-n="${n}">${n}</button>`).join('')}</div>
     ${D.name?`<div class="small">${esc(D.name)} · ${gxNum(D.grams)} г</div>`:''}
     <div class="gxGrid">${fields}</div>
-    <small class="muted">${D.grams?'Укажи все значения за эту порцию.':'Укажи за всю порцию. Неизвестные значения можно пропустить.'}</small>
     <button class="btn pri" data-act="fdadd" type="submit">${fdEditing?'Сохранить изменения':'Записать'}${k===gxToday()?'':' · '+fmtD(parse(k))}</button>
+    <small class="muted">${D.grams?'Укажи все значения за эту порцию.':'Неизвестные значения можно пропустить.'}</small>
     ${fdEditing?'<button class="btn" type="button" data-act="fdcancel">Отмена</button>':''}
   </form>
   ${list.map((x,i)=>`<div class="fdRow"><button type="button" data-act="fdedit" data-i="${i}"><strong>${esc(x.n)}${x.name?' · '+esc(x.name)+' · '+gxNum(x.grams)+' г':''}</strong>
@@ -1824,7 +1852,7 @@ function fdProfile(){
       <div class="chips" style="margin-top:8px">${[['m','Мужчина'],['f','Женщина']].map(([v, n]) => `<button class="chip btn ${(P.sex || 'm') === v ? 'on' : ''}" data-act="fdprof" data-f="sex" data-v="${v}">${n}</button>`).join('')}</div>
       <div class="muted tiny" style="margin:8px 0 4px">Активность</div><div class="chips">${[[1,'Сидячая'],[2,'Тренировки 1–3 в нед.'],[3,'3–5 в нед.'],[4,'Почти каждый день']].map(([v, n]) => `<button class="chip btn ${(+P.act || 2) === v ? 'on' : ''}" data-act="fdprof" data-f="act" data-v="${v}">${n}</button>`).join('')}</div>
       <div class="muted tiny" style="margin:8px 0 4px">Цель</div><div class="chips">${[['lose','Похудеть'],['keep','Держать вес'],['gain','Набрать']].map(([v, n]) => `<button class="chip btn ${(P.goal || 'lose') === v ? 'on' : ''}" data-act="fdprof" data-f="goal" data-v="${v}">${n}</button>`).join('')}</div>
-      <div class="tiny muted" style="margin-top:6px">Норма — по формуле Миффлина — Сан Жеора: для похудения −15%, белок 2 г на кг веса. Это ориентир, не врачебный совет.</div></details></div>`; }
+      <div class="tiny muted" style="margin-top:6px">Норма — по формуле Миффлина — Сан Жеора: для похудения −15%, белок 2 г на кг веса. Это ориентир, не врачебный совет.</div><button class="btn" data-act="fdapply">Обновить расчёт</button></details></div>`; }
 
 /* ================== ПУТЬ: ЧЕТЫРЕ РАЗДЕЛА (v38) ================== */
 // Вкладка «Путь» = четыре раздела (Вера, Разум, Нафс, Тело). В каждом: цель года, сегодня в разделе, плитки инструментов с живыми подписями.
@@ -5384,6 +5412,15 @@ document.addEventListener('click', async e => {
     case 'qadone': { const Q = qaG(), k = el.dataset.k; Q[k]++; save(); toast(k === 'ds' ? 'Намаз восполнен ✓' : 'День поста восполнен ✓'); break; }
     case 'fafter': { const f = S.fears[+el.dataset.i]; if (!f) return; f.after = +el.dataset.v; save(); break; }
     case 'mood': { const d = ensureDay(el.dataset.k), v = +el.dataset.v; d.mood = d.mood === v ? 0 : v; save(); break; }
+    case 'fdplot': {
+      const root=el.closest('#fdGraphs'),day=el.dataset.date;
+      for(const b of root.querySelectorAll('.fdDayBar'))b.setAttribute('aria-pressed',String(b.dataset.date===day));
+      const btn=root.querySelector('.fdBalance');
+      btn.dataset.gx='energy:'+day;
+      btn.querySelector('strong').firstChild.textContent=fmtD(parse(day))+' · ккал ';
+      btn.querySelector('.fdEnergy').outerHTML=fdEnergyStrip(fdEnergy(day));
+      return;
+    }
     case 'fdday': fdSelect(el.dataset.date);return;
     case 'fdmeal': {
       fdDraft.n=el.dataset.n;
@@ -5410,6 +5447,7 @@ document.addEventListener('click', async e => {
       if(row===fdEditing)fdReset();
       save(true);undoG('Запись удалена',()=>list.splice(i,0,row));break;
     }
+    case 'fdapply':save(true);render();jumpGym('food');return;
     case 'fdprof': fdG().prof[el.dataset.f] = el.dataset.f === 'act' ? +el.dataset.v : el.dataset.v; save(); break;
     case 'wayroot': e.preventDefault(); goMainTab('way'); return;
     case 'wayax': wayTab = el.dataset.a || 'faith'; if (el.tagName === 'A') return; break;
@@ -5449,7 +5487,11 @@ document.addEventListener('click', async e => {
       gymDraft=null;save(true);break;
     }
     case 'activitydelete': {
-      (gymG().activity?.[key(today())]||[]).splice(Number(el.dataset.i),1);save(true);break;
+      const date=el.dataset.date||gxToday(), list=gymG().activity?.[date]||[];
+      const i=Number(el.dataset.i),[removed]=list.splice(i,1);
+      if(!removed)return;
+      if(gx.contains(el))gx.close();
+      save(true);undoG('Активность удалена',()=>list.splice(i,0,removed));break;
     }
     case 'fdforget': (fdG().favorites||[]).splice(Number(el.dataset.i),1);save(true);break;
     case 'fdrepeat': {
@@ -5684,15 +5726,17 @@ document.addEventListener('submit', async e => {
       gymDraft=null;save(true);render();return;
     }
     if(f.dataset.form==='activityadd'){
-      const gym=gymG(), keyToday=key(today()), type=String(fd.get('type')), meta=ACTIVITY_TYPES[type];
+      const gym=gymG(), date=f.dataset.date, type=String(fd.get('type')), meta=ACTIVITY_TYPES[type];
+      if(!planDate(date)||date>gxToday())return toast('Проверь дату');
       const minutes=Number(fd.get('minutes')), distance=Number(fd.get('distance'));
       if(!Object.hasOwn(ACTIVITY_TYPES,type)||!(minutes>=1&&minutes<=600)||!(distance>=0&&distance<=300))return toast('Проверь данные активности');
       const steps=meta[2]?(fd.get('steps')===''?minutes*(type==='run'?160:100):Number(fd.get('steps'))):0;
       if(!(steps>=0&&steps<=100000))return toast('Проверь число шагов');
-      gym.activity ||= {}; (gym.activity[keyToday] ||= []).push({type,minutes,distance:distance||(+fd.get('speed')||0)*minutes/60,steps,grade:type==='run'?+fd.get('grade'):0});
-      const day=ensureDay(keyToday);
-      if(itemsOn(keyToday).some(item=>item.id==='train')&&!day.c.train)day.c.train=1;
-      save(true);render();return;
+      gym.activity ||= {}; (gym.activity[date] ||= []).push({type,minutes,distance:distance||(+fd.get('speed')||0)*minutes/60,steps,grade:type==='run'?+fd.get('grade'):0});
+      const day=ensureDay(date);
+      if(itemsOn(date).some(item=>item.id==='train')&&!day.c.train)day.c.train=1;
+      const fromBalance=gx.contains(f);
+      save(true);render();if(fromBalance)fdEnergyPanel(date);return;
     }
     if(f.dataset.form==='foodproduct'){
       const name=String(fd.get('name')||'').trim().slice(0,80), meal=fd.get('meal'), grams=Number(fd.get('grams'));
@@ -6027,9 +6071,10 @@ function weightOn(dateKey){
 function activeKcal(met,minutes,weight){
   return (met-1)*minutes*weight*3.5/200;
 }
-function activitySummary(k){
+function activitySummary(k,includeRest=false){
   const gym=gymG(), rows=gym.activity?.[k]||[], day=getDay(k);
-  const steps=Math.max(0,Number(day?.n?.steps)||0)*1000, weight=rows.length||steps?weightOn(k):0;
+  const hasSteps=num(day?.n?.steps)!==null;
+  const steps=Math.round(Math.max(0,Number(day?.n?.steps)||0)*1000),weight=includeRest||rows.length||hasSteps?weightOn(k):0;
   let gymKcal=0, cardio=0, loggedSteps=0;
   for(const entry of rows){
     const type=ACTIVITY_TYPES[entry.type];
@@ -6040,15 +6085,15 @@ function activitySummary(k){
   }
   const uncovered=Math.max(0,steps-loggedSteps);
   const fromSteps=weight?activeKcal(3.8,uncovered/100,weight):0;
-  const active=rows.length||steps ? (weight?gymKcal+cardio+fromSteps:null) : null;
+  const active=rows.length||hasSteps ? (weight?gymKcal+cardio+fromSteps:null) : null;
   const P=fdG().prof, h=Number(P.h), age=Number(P.a);
   const base=h>0&&age>=18&&weight>0 ? 10*weight+6.25*h-5*age+(P.sex==='f'?-161:5) : null;
-  return {steps,active,total:base&&active!==null?base+active:null,weight,gymKcal,cardio,fromSteps};
+  return {steps,hasSteps,uncovered,base:base>0?base:null,active,total:base>0&&active!==null?base+active:null,weight,gymKcal,cardio,fromSteps};
 }
-function workoutCard(k){
+function activityForm(k){
   const gym=gymG(), rows=gym.activity?.[k]||[], stats=activitySummary(k);
-  return `<div class="card axis-body"><h2>Кардио и расход энергии</h2>
-    <form data-form="activityadd"><div class="nums">
+  return `
+    <form data-form="activityadd" data-date="${k}"><div class="nums">
     <label class="f">Активность<select class="in" name="type">${Object.entries(ACTIVITY_TYPES).map(([id,[label]])=>`<option value="${id}">${label}</option>`).join('')}</select></label>
     <label class="f">Минуты<input class="in" name="minutes" type="number" min="1" max="600" required></label>
     <label class="f">Дистанция, км<input class="in" name="distance" type="number" min="0" max="300" step="0.01"></label>
@@ -6057,7 +6102,13 @@ function workoutCard(k){
     <p class="tiny muted">Для бега от 8 км/ч учитываем уклон по формуле ACSM. При указанной дистанции скорость рассчитываем по ней. Иначе используем обычную оценку по виду нагрузки.</p>
     <p class="small muted">Укажи, сколько шагов уже входит в дневное число. Введи 0, если они посчитаны отдельно. Пустое поле — оценка по длительности.</p>
     <button class="btn pri">Записать активность</button></form>
-    ${rows.map((entry,i)=>`<div class="row small"><span class="grow">${ACTIVITY_TYPES[entry.type]?.[0]||'Активность'} · ${entry.minutes} мин${entry.distance?' · '+gxNum(entry.distance)+' км · '+gxNum(entry.distance*60/entry.minutes)+' км/ч'+(entry.grade?' · '+entry.grade+'%':''):''}${stats.weight?' · ≈'+Math.round(entryBurn(entry,stats.weight))+' ккал':''}</span><button class="btn" data-act="activitydelete" data-i="${i}" aria-label="Удалить активность">✕</button></div>`).join('')}
+    ${rows.map((entry,i)=>`<div class="row small"><span class="grow">${ACTIVITY_TYPES[entry.type]?.[0]||'Активность'} · ${entry.minutes} мин${entry.distance?' · '+gxNum(entry.distance)+' км · '+gxNum(entry.distance*60/entry.minutes)+' км/ч'+(entry.grade?' · '+entry.grade+'%':''):''}${stats.weight?' · ≈'+Math.round(entryBurn(entry,stats.weight))+' ккал':''}</span><button class="btn" data-act="activitydelete" data-date="${k}" data-i="${i}" aria-label="Удалить активность">✕</button></div>`).join('')}
+  `;
+}
+function workoutCard(k){
+  const stats=activitySummary(k);
+  return `<div class="card axis-body"><h2>Кардио и расход энергии</h2>
+    ${activityForm(k)}
     <h3>Оценка за день</h3><div class="nums"><span>Шаги · <b>${nf(stats.steps)}</b></span><span>Активность · <b>${stats.active===null?'—':'≈'+Math.round(stats.active)+' ккал'}</b></span>
     <span>Силовые · <b>${Math.round(stats.gymKcal)} ккал</b></span><span>Кардио · <b>${Math.round(stats.cardio)} ккал</b></span>
     <span>Шаги вне кардио · <b>${Math.round(stats.fromSteps)} ккал</b></span><span>Покой + активность · <b>${stats.total===null?'—':'≈'+Math.round(stats.total)+' ккал'}</b></span></div>
@@ -6325,6 +6376,88 @@ function fdStats(entries){
     return {value:count?totals[j]:null,partial:count>0&&count<entries.length};
   });
 }
+// Баланс сравнивает еду с оценкой за сутки, независимо от плана питания.
+function fdEnergy(k, intake=fdStats(fdG().log[k]||[])[0]){
+  const a=activitySummary(k,true), training=gymG().activity?.[k]||[];
+  const lacksTime=!!gymG().log[k]?.length&&!training.some(e=>e.type.startsWith('strength'));
+  const eaten=intake.value==null?null:Math.round(intake.value);
+  const burn=a.total==null||lacksTime?null:Math.round(a.total);
+  const diff=eaten==null||burn==null||intake.partial?null:eaten-burn;
+  let issue='';
+  if(lacksTime)issue='Добавь длительность силовой тренировки.';
+  else if(a.base==null)issue='Для оценки нужны вес, рост и возраст от 18 лет.';
+  else if(!a.hasSteps&&!training.length)issue='Внеси шаги или тренировку для расчёта расхода.';
+  else if(intake.partial||eaten==null)issue='Для баланса укажи калории за каждый приём пищи.';
+  else if(!a.hasSteps)issue='Шаги за день пока не указаны.';
+  return {k,a,eaten,burn,diff,partial:intake.partial,lacksTime,issue};
+}
+function fdDiffLabel(n){
+  return n<0?'Дефицит':n>0?'Профицит':'Баланс';
+}
+function fdEnergyStrip(r){
+  const cell=(title,n,suffix='')=>`<span>${title}<b>${n==null?'—':gxNum(n)+suffix}</b></span>`;
+  return `<div class="fdEnergy">${cell('Съедено',r.eaten,r.partial?'*':'')}${cell('Расход',r.burn)}${cell(fdDiffLabel(r.diff),r.diff==null?null:Math.abs(r.diff))}</div>`;
+}
+function fdBalance(r){
+  return `<button type="button" class="fdBalance" data-gx="energy:${r.k}">
+    <strong>${r.k===gxToday()?'Предварительно':'Оценка за сутки'} · ккал <span>Подробнее ›</span></strong>
+    ${fdEnergyStrip(r)}
+    ${r.issue?`<small>${r.issue}</small>`:''}</button>`;
+}
+function fdEnergyPanel(k){
+  if(!planDate(k)||k>gxToday())return;
+  const r=fdEnergy(k), a=r.a, p=fdG().prof;
+  const part=(title,n)=>`<div><span>${title}</span><b>${n==null?'—':gxNum(Math.round(n))}</b></div>`;
+  const stepCount=a.hasSteps?String(a.steps):'';
+  const fields=gxField('steps','Шаги за день, шт.',stepCount,'number','max="200000"');
+  const profile=`<div class="gxGrid">${gxField('h','Рост, см',p.h,'number','max="300"')}${gxField('a','Возраст, лет',p.a,'number','max="125"')}
+    ${gxField('w','Вес профиля, кг',p.w,'number','max="700"')}${gxSelect('sex','Пол',[['m','Мужчина'],['f','Женщина']],p.sex||'m')}</div>
+    ${hintG('Для всех дат используем текущий профиль. Вес берём из последнего замера на выбранную дату, при его отсутствии — из профиля.')}`;
+  panelG('Баланс · '+fmtD(parse(k)),`<div class="fdDetail">
+    ${fdEnergyStrip(r)}
+    ${r.issue?hintG(r.issue):''}
+    <b>Из чего состоит расход · ккал</b>
+    <div class="fdParts">
+    ${part('Покой за 24 часа',a.base)}
+    ${part('Силовые',a.weight&&!r.lacksTime?a.gymKcal:null)}
+    ${part('Кардио',a.weight?a.cardio:null)}
+    ${part('Шаги вне кардио'+(a.hasSteps?' · '+gxNum(a.uncovered):''),a.weight&&a.hasSteps?a.fromSteps:null)}
+    </div>
+    ${hintG('Баланс = съедено − расход за сутки. Это оценка по внесённым данным, без учёта переваривания пищи и незаписанных нагрузок. Шаги ходьбы и бега вычитаем из дневных шагов.'+(k===gxToday()?' Сегодня итог предварительный.':''))}
+    ${gxForm('energy:'+k,fields+`<details class="gxFold" ${a.base==null?'open':''}><summary>Профиль${a.weight?' · в расчёте '+gxNum(a.weight)+' кг':''}</summary>${profile}</details>`,'Сохранить данные')}
+    <details class="gxFold" ${gymG().log[k]?.length&&!a.gymKcal?'open':''}><summary>Тренировки · ${(gymG().activity?.[k]||[]).length} · добавить</summary>
+      ${activityForm(k)}</details>
+    </div>`);
+}
+function fdGraphs(series){
+  const valid=series.filter(r=>r.diff!=null);
+  const mean=valid.length?Math.round(valid.reduce((s,r)=>s+r.diff,0)/valid.length):null;
+  const scale=(value,step)=>Math.max(step,Math.ceil(value/step)*step);
+  const top=scale(Math.max(...series.flatMap(r=>[r.eaten||0,r.burn||0])),500);
+  const extent=scale(Math.max(...series.map(r=>Math.abs(r.diff||0))),100);
+  const day=series.at(-1);
+  const chart=balance=>{
+    const bar=(val,max,cls)=>val==null?'<i class="fdMissing"></i>':`<i class="${cls}" style="height:${Math.abs(val)*100/max}%"></i>`;
+    const buttons=series.map(r=>{
+      const note=n=>n==null?'нет данных':gxNum(n);
+      const label=fmtD(parse(r.k))+', съедено '+note(r.eaten)+(r.partial?' (не полностью)':'')+', расход '+note(r.burn)+', баланс '+note(r.diff);
+      return `<button type="button" class="fdDayBar" data-act="fdplot" data-date="${r.k}" aria-label="${label}" aria-pressed="${r.k===day.k}">
+        <span>${balance?bar(r.diff,extent*2,r.diff<0?'fdMinus':r.diff>0?'fdPlus':'fdEven'):bar(r.partial?null:r.eaten,top,'fdIn')+bar(r.burn,top,'fdOut')}</span>${r.k.slice(8)}</button>`;
+    }).join('');
+    return `<div class="fdPlot ${balance?'fdSigned':''}">
+      <div class="fdScale">${balance?`<span>+${extent}</span><span>0</span><span>−${extent}</span>`:`<span>${top}</span><span>${top/2}</span><span>0</span>`}</div>
+      ${buttons}</div>`;
+  };
+  return `<div id="fdGraphs">
+    <div class="fdGraphTitle">Калории за сутки <small>ккал</small></div>
+    <div class="fdKeys"><span class="fdIn"></span>Съедено<span class="fdOut"></span>Расход</div>
+    ${chart(false)}
+    <div class="fdKeys"><span class="fdMinus"></span>Дефицит<span class="fdPlus"></span>Профицит</div>
+    ${chart(true)}
+    <div aria-live="polite"><button type="button" class="fdBalance" data-gx="energy:${day.k}"><strong>${fmtD(parse(day.k))} · ккал <span>Подробнее ›</span></strong>${fdEnergyStrip(day)}</button></div>
+    ${hintG('Нажми на столбец для просмотра дня. Прочерк — нет полных данных.'+(mean==null?'':` В среднем за день · ${mean>0?'+':''}${gxNum(mean)} ккал. Дней с расчётом · ${valid.length} из 7.`))}
+    <b>Питание по дням</b></div>`;
+}
 function fdWeek(k){
   const days=Array.from({length:7},(_,i)=>key(addD(parse(k),i-6)));
   const stats=days.map(d=>fdStats(fdG().log[d]||[]));
@@ -6333,7 +6466,7 @@ function fdWeek(k){
     return known.length?gxNum(known.reduce((s,x)=>s+x.value,0)/known.length):'—';
   });
   const cells=values=>values.map(v=>`<span>${v}</span>`).join('');
-  return gxFold('Статистика за 7 дней',`<div class="fdWeek">
+  return gxFold('Графики и статистика за 7 дней',`${fdGraphs(days.map((day,i)=>fdEnergy(day,stats[i][0])))}<div class="fdWeek">
     <div>${cells(['Дата','ккал','Б, г','Ж, г','У, г'])}</div>
     ${days.map((d,i)=>`<button type="button" data-act="fdday" data-date="${d}" ${d===k?'aria-current="date"':''}>${cells([d.slice(8)+'.'+d.slice(5,7),...stats[i].map(x=>x.value==null?'—':gxNum(x.value)+(x.partial?'*':''))])}</button>`).join('')}
     <div>${cells(['Сред.',...means])}</div></div>
@@ -6359,6 +6492,7 @@ function foodCard(){
     <button class="navbtn" data-act="fdday" data-date="${next}" aria-label="Следующий день" ${current?'disabled':''}>›</button></div>
    <div class="gxGrid gxBlock fdTotals">${rows}</div>
    ${!list.length?hintG('За этот день пока нет записей.'):stats.some(x=>x.partial||x.value==null)?hintG('— нет данных · * сумма только по заполненным записям.'):''}
+   ${fdBalance(fdEnergy(k,stats[0]))}
    ${fdWeek(k)}
    ${fdQuick(k,list)}
    <div class="row small"><span class="grow">Вода · ${water==null?'—':gxNum(water)}${p.water?' / '+gxNum(p.water):''} мл</span>${gxButton('bio:'+k,'Внести воду')}</div>
@@ -6512,6 +6646,7 @@ function gxAction(action){
  const finish=()=>{gx.close();save(true);render()};
  switch(cmd){
  case 'close':gx.close();return;
+ case 'energy':fdEnergyPanel(a);return;
  case 'quick':panelG('Быстрая запись','<div class="gxGrid">'+[['gym:training','Тренировка'],['gym:food','Питание'],['bio:sleep','Сон'],['bio:weight','Вес'],['bio:pages','Чтение'],['money','Доход'],['diary','Дневник'],['mood','Настроение'],['bio:steps','Шаги'],['task','Своё дело'],['bio','Наблюдения'],['control','Самоконтроль']].map(x=>gxButton(...x)).join('')+'</div>');return;
  case 'task':case 'mood':gx.close();document.querySelector(cmd==='task'?'#ownCard':'.gxMood')?.scrollIntoView({block:'center'});return;
  case 'diary':gx.close();diaryDate=k;location.hash='#diary';return;
@@ -6574,6 +6709,16 @@ document.addEventListener('submit',async e=>{
  if(cmd==='goal'){
   if(!(v.target>0)||v.end<v.from||(['weight','fatPercent','waist'].includes(v.metric)&&(!+v.value||+v.value===+v.target))||v.metric==='lift'&&!v.lift)return error('Проверь даты и цель. Для веса, жира и талии укажи отличающийся стартовый замер.');
   g.goals[i===''?g.goals.length:+i]={...v,target:+v.target,value:+v.value};reopen='vision';
+ }
+ if(cmd==='energy'){
+   if(!planDate(a)||a>gxToday()||v.steps!==''&&!Number.isInteger(+v.steps))return error('Проверь дату и число шагов.');
+   const p=fdG().prof;
+   for(const id of ['a','w','h'])if(v[id]!==''&&!(+v[id]>0))return error('Проверь рост, возраст и вес.');
+   if(v.steps===''){if(getDay(a)?.n)delete getDay(a).n.steps}
+   else ensureDay(a).n.steps=+v.steps/1000;
+   for(const id of ['a','w','h'])if(v[id]==='')delete p[id];else p[id]=+v[id];
+   p.sex=v.sex;
+   reopen='energy:'+a;
  }
  if(cmd==='bio'){
   if(v.date!==gxDate||v.date>gxToday())return error('Проверь дату');
