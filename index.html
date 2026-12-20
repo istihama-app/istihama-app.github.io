@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="ihsan-version" content="v78">
+<meta name="ihsan-version" content="v79">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#15140f">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -187,6 +187,23 @@ main{zoom:var(--fz,1)} #townwrap{zoom:calc(1 / var(--fz,1))} #ev .evsheet{zoom:v
 @media (max-width:360px){.pradj{grid-template-columns:1fr} .rhead{flex-wrap:wrap;row-gap:6px} .rhead .rst{flex-wrap:wrap}}
 .khbig{display:flex;align-items:baseline;gap:10px} .khbig b{font-size:30px} .qrow{padding:10px 0;border-top:1px solid var(--line)} .fafter{display:flex;flex-wrap:wrap;gap:4px} .fafter .chip{min-width:34px;padding:3px 8px;justify-content:center}
 .moodrow{display:grid;grid-template-columns:repeat(5,1fr);gap:4px} .mood{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);font-size:11.5px;color:var(--muted);cursor:pointer} .mood i{width:18px;height:18px;border-radius:50%;background:color-mix(in srgb,var(--mc) 35%,var(--card));border:2px solid var(--mc)} .mood.on{border-color:var(--mc);color:var(--ink);font-weight:650;background:color-mix(in srgb,var(--mc) 12%,var(--card))} .mood.on i{background:var(--mc)}
+#strengthDay{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;scroll-margin:20px}
+#strengthDay>.btn,#strengthForm details .btn{width:100%;margin-top:10px}
+.strengthMetrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
+.strengthMetrics>div{display:grid;gap:1px;padding:8px 10px;border-radius:var(--r2);background:var(--soft);font-size:13px;overflow-wrap:anywhere}
+.strengthMetrics b{font-size:19px}
+.strengthMetrics small{font-size:12px}
+.strengthDone{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0 0;margin-top:10px;border-top:1px solid var(--line)}
+.strengthDone small{display:block;color:var(--muted);margin-top:3px}
+#strengthForm .in{font-size:16px;min-width:0;padding:10px 6px}
+#strengthForm .gxGrid{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+#strengthForm .gxGrid label{min-width:0}
+#strengthForm output{padding:12px;border-radius:var(--r2);background:var(--soft);font-weight:650;font-size:15px}
+#strengthForm details summary{line-height:1.4}
+#strengthForm small,#strengthForm .gxHint{line-height:1.45}
+.extraLift:not([hidden]){display:flex;align-items:center;gap:9px;margin:10px 0;font-size:14px}
+.extraLift input{flex:none;width:20px!important;height:20px}
+@media(min-width:650px){.strengthMetrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .fdBalance{display:block;width:100%;margin:7px 0 2px;padding:10px 12px;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:var(--r2);text-align:left}
 .fdBalance strong,.fdGraphTitle,.fdParts>div{display:flex;align-items:center;justify-content:space-between;gap:4px}
 .fdBalance strong{font-size:13px;margin-bottom:6px}
@@ -687,12 +704,12 @@ body{background:var(--pat,none) fixed, radial-gradient(1100px 480px at 50% -180p
 #gxUndo{position:fixed;bottom:calc(85px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:120;background:var(--ink);color:var(--card);padding:12px 20px;border:0;border-radius:25px;white-space:nowrap}
 
 </style>
-<link rel="stylesheet" href="./valley.css?v=78"><link rel="stylesheet" href="./horizon.css?v=78">
+<link rel="stylesheet" href="./valley.css?v=79"><link rel="stylesheet" href="./horizon.css?v=79">
 </head>
 <body>
-<script src="./horizon.js?v=78"></script>
-<script src="./valley.js?v=78"></script>
-<script src="./valley-city.js?v=78"></script>
+<script src="./horizon.js?v=79"></script>
+<script src="./valley.js?v=79"></script>
+<script src="./valley-city.js?v=79"></script>
 <div class="app">
   <aside id="side"></aside>
   <main id="main"></main>
@@ -1603,6 +1620,115 @@ function gymSuggest(e){ const L = gymLast(e); if (!L) return {w:e.includes('По
 function gymBest(e){ const G = gymG(), pts = Object.keys(G.log).sort().map(k => { const r = (G.log[k] || []).filter(x => x.e === e); if (!r.length) return null; const bw = r.every(x => !x.w); return {k, v:bw ? Math.max(...r.map(x => x.r)) : Math.max(...r.map(x => x.w)), bw}; }).filter(Boolean); return pts; }
 function spark(pts){ if (pts.length < 2) return ''; const v = pts.map(p => p.v), mn = Math.min(...v), mx = Math.max(...v), W = 120, H = 32, x = i => 4 + i*(W - 8)/(pts.length - 1), y = a => H - 4 - (mx === mn ? .5 : (a - mn)/(mx - mn))*(H - 8);
   return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline points="${pts.map((p, i) => `${x(i).toFixed(1)},${y(p.v).toFixed(1)}`).join(' ')}" fill="none" stroke="var(--body)" stroke-width="2" stroke-linejoin="round"/><circle cx="${x(pts.length - 1).toFixed(1)}" cy="${y(v[v.length - 1]).toFixed(1)}" r="3" fill="var(--body)"/></svg>`; }
+// Подходы остаются в gym.log. Минуты записываются один раз в общий журнал активности.
+function strengthEntries(k){
+  return (gymG().activity?.[k]||[]).map((row,i)=>({row,i})).filter(({row})=>row.type==='strength'||row.type==='strengthHard');
+}
+function strengthTotals(k){
+  const rows=gymG().log[k]||[];
+  let sets=0,reps=0,volume=0;
+  for(const x of rows){
+    const count=x.s*x.r;
+    sets+=Number(x.s);reps+=count;volume+=count*x.w;
+  }
+  return {moves:new Set(rows.map(x=>x.e)).size,sets,reps,volume:Math.round(volume*100)/100};
+}
+function strengthSummary(k){
+  const log=gymG().log,entries=strengthEntries(k),now=strengthTotals(k);
+  const last=Object.keys(log).filter(d=>d<k&&log[d].length).sort().at(-1);
+  const prev=last&&strengthTotals(last),weight=weightOn(k);
+  const metrics=[['moves','Упражнений'],['sets','Подходов'],['reps','Повторов'],['volume','Объём, кг']];
+  const diff=id=>{
+    if(!prev)return '';
+    const n=Math.round((now[id]-prev[id])*100)/100;
+    return `<small class="muted">${n>0?'+':''}${n?gxNum(n):'без изменений'}</small>`;
+  };
+  return `<section id="strengthDay">
+    <div class="row"><b class="grow">Итоги силовой за день</b>${entries.length?'<span class="small">✓ Учтено</span>':''}</div>
+    ${prev?`<div class="tiny muted">Сравнение с тренировкой за ${fmtD(parse(last))}</div>`:''}
+    <div class="strengthMetrics">${metrics.map(([id,label])=>`<div><span>${label}</span><b>${gxNum(now[id])}</b>${diff(id)}</div>`).join('')}</div>
+    <div class="tiny muted">Объём = вес снаряда × повторы × подходы. Свой вес не входит.</div>
+    ${entries.length?entries.map(({row,i})=>`<div class="strengthDone">
+      <div><b>${row.estimate?'≈ ':''}${gxNum(row.minutes)} мин${weight?' · ≈ '+gxNum(Math.round(entryBurn(row,weight)))+' ккал':''}</b>
+      <small>${row.type==='strengthHard'?'Интенсивно':'Умеренно'}${row.estimate?' · время по подходам':''}</small></div>
+      ${gxButton('strength:'+k+':'+i,'Изменить')}</div>`).join(''):gxButton('strength:'+k,'Завершить тренировку','pri')}
+    ${entries.length&&!weight?hintG('Для расчёта калорий добавь вес через «Изменить».'):''}
+    ${entries.some(x=>x.row.estimate&&x.row.estimate.sets!==now.sets)?hintG('Число подходов изменилось. Проверь длительность через «Изменить».'):''}
+  </section>`;
+}
+function strengthEstimate(sets,work,rest){
+  return Math.max(1,Math.round((sets*work+Math.max(0,sets-1)*rest)/60));
+}
+function strengthInput(f,apply=false){
+  const fields=f.elements,btn=f.querySelector('[data-gx=esttime]');
+  if(btn){
+    const minutes=strengthEstimate(+f.dataset.sets,+fields.work.value,+fields.rest.value);
+    btn.textContent='Взять оценку · '+minutes+' мин';
+    btn.disabled=minutes>600;
+    if(apply&&!btn.disabled){
+      fields.minutes.value=minutes;f.dataset.estimated='1';
+      f.timeEstimate={sets:+f.dataset.sets,work:+fields.work.value,rest:+fields.rest.value};
+      f.querySelector('details').open=false;
+    }
+  }
+  const time=+fields.minutes.value,weight=+f.dataset.weight||+fields.weight?.value;
+  const kcal=Math.round(entryBurn({type:fields.type.value,minutes:time},weight));
+  f.querySelector('output').textContent=time>=1&&time<=600&&weight>0?
+    '≈ '+gxNum(kcal)+' ккал сверх покоя'+(f.dataset.estimated?' · время по подходам':''):
+    'Укажи '+(weight>0?'минуты':'вес и минуты')+' для оценки расхода';
+}
+function strengthPanel(k,i){
+  if(k!==gxToday()||!gymG().log[k]?.length)return;
+  const entries=strengthEntries(k),row=entries.find(x=>String(x.i)===i)?.row;
+  if(i==null?entries.length:!row)return;
+  const sets=strengthTotals(k).sets, weight=weightOn(k);
+  const duration=gxField('minutes','Время, мин',row?.minutes??'','number','required max="600"');
+  const intensity=gxSelect('type','Интенсивность',[['strength','Умеренно'],['strengthHard','Интенсивно']],row?.type||'strength');
+  const estimate=gxFold('Оценить время по подходам',
+    hintG('Выбери среднее время на подход и отдых между подходами.')+
+    `<div class="gxGrid">${gxSelect('work','Подход, сек.',[20,30,40,45,60,90,120].map(n=>[n,n]),row?.estimate?.work??40)}
+    ${gxSelect('rest','Пауза, сек.',[0,30,45,60,90,120,150,180,240,300].map(n=>[n,n]),row?.estimate?.rest??90)}</div>`+
+    hintG(sets+' '+plural(sets,'подход','подхода','подходов')+' · '+(sets-1)+' '+plural(sets-1,'пауза','паузы','пауз'))+gxButton('esttime','Взять оценку'));
+  panelG(row?'Изменить силовую':'Завершить тренировку',`<form id="strengthForm" data-growth="finishlift:${k}:${i??''}" data-weight="${weight}" data-sets="${sets}" data-estimated="${row?.estimate?'1':''}">
+    <div class="gxGrid">${duration}${intensity}</div>
+    <small class="muted">Укажи время всей силовой с перерывами между подходами. Отдельно записанное кардио сюда не включай.</small>
+    ${entries.length>1?hintG('Несколько силовых за день. Меняешь только эту запись.'):estimate}
+    ${weight?`<small>Вес для расчёта · ${gxNum(weight)} кг</small>`:gxField('weight','Твой вес сегодня, кг','','number','required max="700"')}
+    <output aria-live="polite"></output>
+    <small class="muted">Расход учитывается в «Питании» автоматически.</small>
+    <button class="btn pri">${row?'Сохранить изменения':'Сохранить тренировку'}</button><small role="alert"></small>
+  </form>`);
+  const form=gx.querySelector('#strengthForm');
+  form.original=row;form.timeEstimate=row?.estimate;
+  form.oninput=e=>{
+    if(e.target.name==='minutes')form.dataset.estimated='';
+    strengthInput(form);
+  };
+  strengthInput(form);
+}
+function saveStrength(f,k,i,v){
+  const gym=gymG(), sets=strengthTotals(k).sets;
+  if(k!==gxToday()||!sets||sets!==+f.dataset.sets)return 'День или число подходов изменились. Открой тренировку заново.';
+  if(!['strength','strengthHard'].includes(v.type)||!(+v.minutes>=1&&+v.minutes<=600))return 'Укажи время от 1 до 600 минут.';
+  if(!weightOn(k)&&!(+v.weight>0&&+v.weight<=700))return 'Введи свой вес для расчёта.';
+  const edit=i!=='',entries=strengthEntries(k);
+  if(edit?!entries.some(x=>x.i===+i&&x.row===f.original):entries.length)return 'Запись изменилась. Открой тренировку заново.';
+  const row={...f.original,type:v.type,minutes:+v.minutes,steps:0};
+  if(f.dataset.estimated)row.estimate=f.timeEstimate;
+  else delete row.estimate;
+  gym.activity ||= {};
+  const rows=gym.activity[k]||=[],idx=edit?+i:rows.length;
+  const d=ensureDay(k), oldWeight=d.n.weight;
+  if(!weightOn(k))d.n.weight=+v.weight;
+  rows[idx]=row;
+  if(!save(true)){
+    if(edit)rows[idx]=f.original;else rows.pop();
+    if(oldWeight===undefined)delete d.n.weight;else d.n.weight=oldWeight;
+    return 'Не удалось сохранить. Сделай резервную копию.';
+  }
+  gx.close();render();$('#strengthDay')?.scrollIntoView({block:'center'});
+  toast(edit?'Расход обновлён':'Тренировка учтена в питании');
+}
 function pGym(){ const G = gymG(), tk = key(today()), todayL = G.log[tk] || [];
   if (!gymSel || !G.ex.includes(gymSel)) gymSel = G.ex[0] || ''; if (!gymDraft || gymDraft.e !== gymSel){ const sg = gymSuggest(gymSel); gymDraft = {e:gymSel, w:sg.w, r:sg.r, s:sg.s}; }
   const sg = gymSuggest(gymSel), D = gymDraft, num = (f, step, unit) => `<div class="gnum"><span class="tiny muted">${unit}</span><div class="row" style="flex-wrap:nowrap;gap:6px;align-items:center"><button class="navbtn" data-act="gstep" data-f="${f}" data-d="${-step}">−</button><b>${String(D[f]).replace('.', ',')}</b><button class="navbtn" data-act="gstep" data-f="${f}" data-d="${step}">+</button></div></div>`;
@@ -1610,7 +1736,7 @@ function pGym(){ const G = gymG(), tk = key(today()), todayL = G.log[tk] || [];
     <div class="gsug small">${sg.why}</div><div class="gnums">${num('w', 2.5, 'вес, кг (0 — свой)')}${num('r', 1, 'повторов')}${num('s', 1, 'подходов')}</div>
     <button class="btn pri" style="width:100%;margin-top:10px" data-act="gadd" ${gymSel?'':'disabled'}>Записать: ${esc(gymSel)}</button>
     <button class="btn" style="margin-top:8px" data-act="gplanadd" ${gymSel?'':'disabled'}>В план на сегодня</button>
-    ${todayL.length ? `<div class="muted small" style="margin:12px 0 4px">Сегодня записано</div>${todayL.map((x, i) => `<div class="row small" style="flex-wrap:nowrap;padding:4px 0;border-top:1px solid var(--line)"><span class="grow">${esc(x.e)}</span><b>${x.w ? String(x.w).replace('.', ',') + ' кг × ' : ''}${x.r} × ${x.s}</b><button class="navbtn" style="width:30px;height:30px;min-height:0;margin-left:8px" data-act="gdel" data-i="${i}" aria-label="Удалить">✕</button></div>`).join('')}` : ''}</div>`;
+    ${todayL.length ? `<div class="muted small" style="margin:12px 0 4px">Сегодня записано</div>${todayL.map((x, i) => `<div class="row small" style="flex-wrap:nowrap;padding:4px 0;border-top:1px solid var(--line)"><span class="grow">${esc(x.e)}</span><b>${x.w ? String(x.w).replace('.', ',') + ' кг × ' : ''}${x.r} × ${x.s}</b><button class="navbtn" style="width:30px;height:30px;min-height:0;margin-left:8px" data-act="gdel" data-i="${i}" aria-label="Удалить">✕</button></div>`).join('')}${strengthSummary(tk)}` : ''}</div>`;
   const names = new Set([...G.ex,...Object.values(G.log).flatMap(rows=>rows.map(x=>x.e))]);
   const prog = [...names].map(e => ({e, p:gymBest(e)})).filter(x => x.p.length);
   h += `<div class="card row"><h2 class="grow">${ic('chart')} Замеры тела</h2><button class="btn" data-act="ptab" data-t="measures">Открыть замеры</button></div>`;
@@ -5663,6 +5789,14 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', async e => {
   const t = e.target;
+  if(t.form?.dataset.form==='activityadd'&&t.name==='type'){
+    const extra=t.form.elements.extraLift;
+    if(extra){
+      extra.checked=false;
+      extra.required=t.value.startsWith('strength');
+      extra.parentElement.hidden=!extra.required;
+    }
+  }
   if(t.id==='fdDate'){if(!t.value||t.value>gxToday())t.value=fdDay();else fdSelect(t.value);return}
   if(t.form?.dataset.form==='cycleRange'&&['start','end'].includes(t.name)){
     const {start,end}=t.form.elements;
@@ -5730,6 +5864,7 @@ document.addEventListener('submit', async e => {
       if(!planDate(date)||date>gxToday())return toast('Проверь дату');
       const minutes=Number(fd.get('minutes')), distance=Number(fd.get('distance'));
       if(!Object.hasOwn(ACTIVITY_TYPES,type)||!(minutes>=1&&minutes<=600)||!(distance>=0&&distance<=300))return toast('Проверь данные активности');
+      if(type.startsWith('strength')&&strengthEntries(date).length&&!fd.has('extraLift'))return toast('Силовая уже записана. Отметь, если это ещё одна тренировка.');
       const steps=meta[2]?(fd.get('steps')===''?minutes*(type==='run'?160:100):Number(fd.get('steps'))):0;
       if(!(steps>=0&&steps<=100000))return toast('Проверь число шагов');
       gym.activity ||= {}; (gym.activity[date] ||= []).push({type,minutes,distance:distance||(+fd.get('speed')||0)*minutes/60,steps,grade:type==='run'?+fd.get('grade'):0});
@@ -6101,6 +6236,7 @@ function activityForm(k){
     <label class="f">Шаги этой ходьбы или бега<input class="in" name="steps" type="number" min="0" max="100000"></label></div>
     <p class="tiny muted">Для бега от 8 км/ч учитываем уклон по формуле ACSM. При указанной дистанции скорость рассчитываем по ней. Иначе используем обычную оценку по виду нагрузки.</p>
     <p class="small muted">Укажи, сколько шагов уже входит в дневное число. Введи 0, если они посчитаны отдельно. Пустое поле — оценка по длительности.</p>
+    ${strengthEntries(k).length?'<label class="extraLift"><input type="checkbox" name="extraLift" required>Силовая уже учтена. Это ещё одна силовая за день.</label>':''}
     <button class="btn pri">Записать активность</button></form>
     ${rows.map((entry,i)=>`<div class="row small"><span class="grow">${ACTIVITY_TYPES[entry.type]?.[0]||'Активность'} · ${entry.minutes} мин${entry.distance?' · '+gxNum(entry.distance)+' км · '+gxNum(entry.distance*60/entry.minutes)+' км/ч'+(entry.grade?' · '+entry.grade+'%':''):''}${stats.weight?' · ≈'+Math.round(entryBurn(entry,stats.weight))+' ккал':''}</span><button class="btn" data-act="activitydelete" data-date="${k}" data-i="${i}" aria-label="Удалить активность">✕</button></div>`).join('')}
   `;
@@ -6646,6 +6782,8 @@ function gxAction(action){
  const finish=()=>{gx.close();save(true);render()};
  switch(cmd){
  case 'close':gx.close();return;
+ case 'strength':strengthPanel(a,i);return;
+ case 'esttime':strengthInput(gx.querySelector('#strengthForm'),true);return;
  case 'energy':fdEnergyPanel(a);return;
  case 'quick':panelG('Быстрая запись','<div class="gxGrid">'+[['gym:training','Тренировка'],['gym:food','Питание'],['bio:sleep','Сон'],['bio:weight','Вес'],['bio:pages','Чтение'],['money','Доход'],['diary','Дневник'],['mood','Настроение'],['bio:steps','Шаги'],['task','Своё дело'],['bio','Наблюдения'],['control','Самоконтроль']].map(x=>gxButton(...x)).join('')+'</div>');return;
  case 'task':case 'mood':gx.close();document.querySelector(cmd==='task'?'#ownCard':'.gxMood')?.scrollIntoView({block:'center'});return;
@@ -6709,6 +6847,11 @@ document.addEventListener('submit',async e=>{
  if(cmd==='goal'){
   if(!(v.target>0)||v.end<v.from||(['weight','fatPercent','waist'].includes(v.metric)&&(!+v.value||+v.value===+v.target))||v.metric==='lift'&&!v.lift)return error('Проверь даты и цель. Для веса, жира и талии укажи отличающийся стартовый замер.');
   g.goals[i===''?g.goals.length:+i]={...v,target:+v.target,value:+v.value};reopen='vision';
+ }
+ if(cmd==='finishlift'){
+   const message=saveStrength(f,a,i,v);
+   if(message)error(message);
+   return;
  }
  if(cmd==='energy'){
    if(!planDate(a)||a>gxToday()||v.steps!==''&&!Number.isInteger(+v.steps))return error('Проверь дату и число шагов.');
