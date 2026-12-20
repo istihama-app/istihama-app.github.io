@@ -6,10 +6,11 @@ const Valley=(()=>{
  function catalog(){
    const links=VIEWS.filter(x=>!['tools','path'].includes(x.id)&&(x.id!=='plan'||planOn())).map(x=>[x.n,x.id,'','Разделы']);
    for(const [id,title] of Object.entries(TOOL_N)){
-     if(id==='familyTree'||id==='tasbih'||(unl()<2&&['qibla','cal','timer'].includes(id)))continue;
-     const dest=['namaz','cal','qibla','timer'].includes(id)?'tools':'path';
+     if(id==='timer'||id==='familyTree'||id==='tasbih'||(unl()<2&&['qibla','cal'].includes(id)))continue;
+     const dest=['namaz','cal','qibla'].includes(id)?'tools':'path';
      links.push([title,dest,id,AX[TOOL_AX[id]]?.n||'Инструменты']);
    }
+   if(view==='today'&&visibleG('quick'))links.unshift(['Быстрая запись','today','quick','Действия']);
    return links.filter(x=>viewOpen(x[1]));
  }
  function finder(){
@@ -28,6 +29,7 @@ const Valley=(()=>{
    list.onclick=e=>{
      const b=e.target.closest('[data-link]');if(!b)return;
      const [,v,k]=links[b.dataset.link];dlg.close();
+     if(k==='quick'){gxAction('quick');return}
      if(v===view&&!k){window.scrollTo(0,0);return}
      if(v==='path')pathTab=k;
      if(v==='tools')toolTab=k;

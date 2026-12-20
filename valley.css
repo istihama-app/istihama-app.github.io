@@ -31,7 +31,7 @@ main#main{padding-inline:16px}
 #main .axh{font:600 22px var(--serif)}
 #main .axcard .item{padding-block:12px}
 #main .axcard .pr button{min-height:45px}
-#main .item .mark{border-radius:8px}
+#main .item .mark{border-radius:50%}
 #main .dfold{background:none;border:0;padding:7px 3px}
 #main .dfold summary{min-height:36px}
 #main .dfold summary .tiny{margin-left:auto}
@@ -101,12 +101,6 @@ main#main{padding-inline:16px}
 .spark span{position:absolute;background:var(--a,var(--pri));inset:auto 0 0;opacity:.28;transform-origin:bottom}
 .spark small{color:inherit;position:relative;font-size:14px;font-weight:600}
 .spark button:has([style="height:0%"]){background:none;border:1px dashed var(--line)}
-.vguide{display:flex;gap:8px;margin:2px 0 10px}
-.vguide select,.vguide button{min-height:40px;color:var(--ink);font-size:14px;border:0;border-radius:8px;padding:7px 10px;background:var(--soft)}
-.vguide select{flex:1;min-width:0}
-.vguide button{background:var(--pri);color:var(--onpri)}
-.vstop:not(:empty){margin-bottom:10px}
-.vstop button{width:100%}
 #main .townwrap:not(.full){border-radius:10px}
 #main .citycard{border-left:3px solid var(--pri)}
 #main .card:has(>.townwrap){padding:10px!important}

@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="ihsan-version" content="v75">
+<meta name="ihsan-version" content="v76">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#15140f">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -199,23 +199,6 @@ main{zoom:var(--fz,1)} #townwrap{zoom:calc(1 / var(--fz,1))} #ev .evsheet{zoom:v
 .sep{height:1px;background:var(--line);margin:12px 0}
 .capsule{text-align:center;padding:20px}
 .pill-good{color:var(--good);font-weight:600}
-/* ---- Практика: таймер ---- */
-.tchip.run{background:var(--a);border-color:var(--a);color:#fff}
-.tchip.pause{background:var(--as);border-color:var(--a);color:var(--a)}
-.tchip b{font-variant-numeric:tabular-nums}
-.trun{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.tring{position:relative;width:132px;height:132px;flex:none;margin:0 auto}
-.tring svg{display:block}
-.tring .tt{position:absolute;inset:0;display:grid;place-items:center;font-size:27px;font-weight:700;font-variant-numeric:tabular-nums}
-.trow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:12px 0;border-top:1px solid var(--line)}
-.trow:first-child{border-top:0}
-.trow .temo{font-size:22px;width:30px;text-align:center;flex:none}
-.trow .nm{flex:1;min-width:160px}
-.tctl{display:flex;align-items:center;gap:8px;margin-left:auto}
-.stepper{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
-.stepper button{border:0;background:var(--soft);width:40px;height:40px;font-size:19px}
-.stepper span{min-width:64px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums;font-size:15px}
-.btn.go{min-width:100px;padding:10px 14px}
 /* ---- Практика: чётки ---- */
 :root{--bead1:#d39b5c;--bead2:#7b4a1f;--cur1:#41b38a;--cur2:#145c42}
 @media (prefers-color-scheme:dark){:root{--bead1:#e0ad72;--bead2:#6b3f19;--cur1:#7fe0b9;--cur2:#1f7a5a}}
@@ -343,7 +326,6 @@ html,body{touch-action:pan-x pan-y;overscroll-behavior:none}
 .copts{margin:6px 0 8px} .copts .chip.btn{padding:7px 12px;min-height:36px;background:var(--card);text-align:left} .copts .chip.btn.on{background:var(--ink);color:var(--card)}
 .hero .legend .hl small{font-size:12.5px;font-weight:500;color:var(--muted);display:block;margin-top:1px} .herofoot{margin-top:12px;padding-top:10px}
 .flycoin{position:fixed;z-index:80;width:18px;height:18px;margin:0;pointer-events:none}
-.giftcard{background:linear-gradient(150deg,color-mix(in srgb,var(--gold) 16%,var(--card)),var(--card) 60%);border-color:color-mix(in srgb,var(--gold) 45%,var(--line))}
 .owni .item{flex:1;min-width:0} .owndel{flex:none;width:36px;height:36px;font-size:20px;line-height:1}
 .gtools{position:absolute;left:8px;right:56px;top:8px;display:flex;gap:6px;overflow-x:auto;z-index:2;scrollbar-width:none;padding-bottom:2px} .gtools::-webkit-scrollbar{display:none} .gtools .chip{white-space:nowrap;background:color-mix(in srgb,var(--card) 92%,transparent);flex:none} .gtools .chip.on{background:var(--ink);color:var(--card)}
 .banner.tmove{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--card))}
@@ -418,7 +400,6 @@ nav.bottom a .i{font-size:19px;line-height:1;height:23px;margin-bottom:3px} nav.
 .axcard h2 .pct{font-size:13px;font-weight:650;background:var(--as);padding:3px 10px;border-radius:999px}
 .item{gap:13px;min-height:54px} .mark{transition:background .18s,border-color .18s,transform .18s} .mark.full{transform:scale(1.05)}
 .pr{gap:7px;margin-top:7px} .pr button{width:46px;height:40px;border-radius:12px;transition:background .15s,border-color .15s,transform .12s}
-.trow .temo{color:var(--muted);font-size:20px;display:grid;place-items:center}
 /* переход между разделами */
 @keyframes pg{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 #main.enter{animation:pg .24s ease-out}
@@ -526,19 +507,6 @@ body{background:var(--pat,none) fixed, radial-gradient(1100px 480px at 50% -180p
 .family-level .chips{justify-content:center}
 .family-focus{display:grid;justify-items:center;padding:12px;border-block:1px solid var(--line);background:var(--soft);overflow-wrap:anywhere}
 .family-link{border-top:1px solid var(--line);padding:8px 0;overflow-wrap:anywhere}
-.life-wheel{display:grid;justify-items:center;gap:12px;text-align:center}
-.life-dial{position:relative;width:min(100%,252px);aspect-ratio:1;border-radius:50%;touch-action:none;cursor:grab}
-.life-dial:focus-visible{outline:2px solid var(--pri);outline-offset:3px}
-.life-dial::after{content:"";position:absolute;top:-5px;left:calc(50% - 7px);width:0;height:0;border:7px solid transparent;border-top:13px solid var(--pri);pointer-events:none}
-.life-face{position:absolute;inset:0;border-radius:50%;border:2px solid var(--line);transform:rotate(var(--turn));transition:transform .22s ease;
-  background:conic-gradient(from -30deg,var(--faith-s) 0 60deg,var(--mind-s) 60deg 120deg,var(--spirit-s) 120deg 180deg,var(--body-s) 180deg 240deg,var(--tint) 240deg 300deg,var(--soft) 300deg)}
-.life-face::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from -30deg,var(--line) 0 1deg,transparent 1deg 60deg)}
-.life-mark{position:absolute;inset:0;display:grid;justify-items:center;align-items:start;padding-top:18px;transform:rotate(var(--sector));pointer-events:none}
-.life-mark .ic{width:25px;height:25px;transform:rotate(calc(0deg - var(--sector) - var(--turn)));transition:transform .22s ease}
-.life-center{position:absolute;inset:33%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);border-radius:50%;color:var(--pri);pointer-events:none}
-.life-center .ic{width:30px;height:30px}
-.life-controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;width:min(100%,360px)}
-@media(prefers-reduced-motion:reduce){.life-face,.life-mark .ic{transition:none}}
 #quickCard[data-quick-swipe]{touch-action:pan-y}
 #quickCard[data-quick-swipe] h2{user-select:none}
 #quickCard[data-swipe="yes"]{border-color:var(--good)}
@@ -661,12 +629,12 @@ body{background:var(--pat,none) fixed, radial-gradient(1100px 480px at 50% -180p
 #gxUndo{position:fixed;bottom:calc(85px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:120;background:var(--ink);color:var(--card);padding:12px 20px;border:0;border-radius:25px;white-space:nowrap}
 
 </style>
-<link rel="stylesheet" href="./valley.css"><link rel="stylesheet" href="./horizon.css">
+<link rel="stylesheet" href="./valley.css?v=76"><link rel="stylesheet" href="./horizon.css?v=76">
 </head>
 <body>
-<script src="./horizon.js"></script>
-<script src="./valley.js"></script>
-<script src="./valley-city.js"></script>
+<script src="./horizon.js?v=76"></script>
+<script src="./valley.js?v=76"></script>
+<script src="./valley-city.js?v=76"></script>
 <div class="app">
   <aside id="side"></aside>
   <main id="main"></main>
@@ -731,7 +699,6 @@ const RULES = [
   'Не пропускай два дня подряд. Один пропуск — случайность, два — начало новой привычки.',
   'В плохой день хватает минимума: 5 намазов, страница Корана, 10 страниц книги, 30 отжиманий, три строки в дневнике.',
   'Минимум засчитывается. Нажми на пункт второй раз — он станет «½».',
-  'Главный поступок дня выбирается утром, а не вечером.',
   'Раз в неделю — один шаг навстречу страху. Лёгкий тоже считается.',
   'Телефон в другой комнате, пока идёт глубокое чтение.',
   'Выученную суру сразу читай в намазе — так она не забудется.',
@@ -749,7 +716,7 @@ const BOOKS0 = [
 const SURAS0 = ['аль-Фатиха (проверить у учителя)','ан-Нас','аль-Фаляк','аль-Ихляс','аль-Масад','ан-Наср','аль-Кафирун','аль-Каусар','аль-Маун','Курайш','аль-Филь','аль-Хумаза','аль-Аср','ат-Такасур','аль-Кариа','аль-Адият','аз-Зальзаля','аль-Баййина','аль-Кадр','аль-Аляк','ат-Тин','Аят аль-Курси (2:255)','Последние аяты «аль-Бакары» (2:285–286)'];
 const SURA_ST = ['—','учу','выучил','проверено ✓'];
 const QLEVEL = ['не читаю','знаю буквы','читаю по слогам','читаю медленно','читаю с таджвидом','читаю бегло'];
-// Таймеры задач: item — какой пункт дня отметить, когда отсчёт дойдёт до нуля; tr — тренировка дня (если ещё не выбрана)
+// Справочник занятий прошлых версий для совместимости истории начислений.
 const TPRESETS = [
   {id:'read',   e:'📖', t:'Чтение книги',      m:60, item:'deep'},
   {id:'audio',  e:'🎧', t:'Видео / аудио',      m:30, item:'light'},
@@ -850,9 +817,14 @@ function migrate(firstRun = false){ const d = defaults();
   if (S.settings && S.settings.weather && !['auto','off'].includes(S.settings.weather)) S.settings.weather = 'auto';   // ручной выбор дождя/снега убран из настроек
   for (const k in d.settings) if (S.settings[k] === undefined) S.settings[k] = d.settings[k];
   for (const k in d.rev) if (!S.rev[k]) S.rev[k] = {};
-  // v2: таймеры, чётки, кибла (старые поля не трогаем)
+  // В поле timers остаются история старых занятий и настройка сигнала намаза.
   for (const k in d.timers) if (S.timers[k] === undefined) S.timers[k] = d.timers[k];
   if (!Array.isArray(S.timers.list) || !S.timers.list.length) S.timers.list = d.timers.list;
+  // Прежние сеансы ставим на паузу без автоматических отметок и начислений.
+  for(const r of Object.values(S.timers.run||{}))if(r&&typeof r==='object'&&r.st){
+    r.acc=Math.max(0,+r.acc||0)+Math.max(0,Date.now()-(+r.st||Date.now()));
+    r.st=null;
+  }
   for (const k in d.tasbih) if (S.tasbih[k] === undefined) S.tasbih[k] = d.tasbih[k];
   if (!Array.isArray(S.tasbih.list) || !S.tasbih.list.length) S.tasbih.list = d.tasbih.list;
   S.tasbih.list.forEach(x=>{ x.c = +x.c||0; x.l = +x.l||0; x.n = Math.max(1, +x.n||33); });
@@ -896,7 +868,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) save(
 
 // Постепенное открытие (v36): новый человек видит приложение по шагам — по числу дней, в которые он что-то отметил.
 // Владелец и кто нажал «Открыть всё сразу» (settings.allOpen) видят всё. settings.unlSeen — какой шаг уже показан с поздравлением.
-const UNL = [{n:1, need:0}, {n:2, need:3, t:'Итоги и неделя, календарь и таймер, газета и жители города'}, {n:3, need:7, t:'Дом и дерево года, подарок дня'}, {n:4, need:14, t:'Свой квартал и страница года'}];
+const UNL = [{n:1, need:0}, {n:2, need:3, t:'Итоги и неделя, календарь'}, {n:3, need:7, t:'Дом и дерево года'}, {n:4, need:14, t:'Свой квартал и страница года'}];
 let actC = null; const actDays = () => { if (actC && actC.v === S.days) return actC.n; let n = 0; for (const k in S.days){ const d = S.days[k]; if (d && ((d.p || []).some(Boolean) || Object.values(d.c || {}).some(v => v > 0) || (d.own || []).some(o => o && o.d))) n++; } actC = {v:S.days, n}; return n; };
 const unl = () => (!S || isOwner() || S.settings.allOpen) ? 4 : UNL.filter(u => actDays() >= u.need).length;
 const VIEW_UNL = {stats:2, week:2, home:3, tree:3, year:4};   // участок и записи открыты сразу
@@ -1035,7 +1007,6 @@ window.addEventListener('hashchange', route);
 ['gesturestart','gesturechange','gestureend'].forEach(t => document.addEventListener(t, e => e.preventDefault(), {passive:false}));
 document.addEventListener('touchmove', e => { if (e.touches.length > 1 && !(e.target.closest && e.target.closest('#tmap'))) e.preventDefault(); }, {passive:false});
 function goMainTab(to,swipe=false){
-  if(to==='way')wayWheelOpen=false;
   if(swipe){history.replaceState(history.state,'','#'+to);route();}
   else if(location.hash==='#'+to){render();window.scrollTo(0,0);}
   else location.hash='#'+to;
@@ -1047,7 +1018,7 @@ function goMainTab(to,swipe=false){
     gesture=null;
     if(e.touches.length!==1||document.querySelector('dialog[open]')||townFull||evOpen||S.settings.onb)return;
     const touch=e.touches[0];
-    if(e.target.closest('input,textarea,select,canvas,.vista,.tabs,.gtabs,.wrap,.townwrap,[data-act=tog] .mark,#quickCard,#lifeDial,#diaryLeaf,#diaryPages,#beads'))return;
+    if(e.target.closest('input,textarea,select,canvas,.tabs,.gtabs,.wrap,.townwrap,[data-act=tog] .mark,#quickCard,#diaryLeaf,#diaryPages,#beads'))return;
     gesture={id:touch.identifier,x:touch.clientX,y:touch.clientY,view};
   },{passive:true});
   main.addEventListener('touchmove',e=>{
@@ -1083,21 +1054,20 @@ function goMainTab(to,swipe=false){
 
 function renderNav(){
   $('#side').innerHTML = `<div class="brand">Ихсан <span class="brandar" lang="ar">إحسان</span></div><div class="brand-s">каждое дело — на совесть</div>` +
-    NAV_S.filter(id => (id !== 'plan' || planOn()) && viewOpen(id)).map(id=>VIEWS.find(v=>v.id===id)).map(v=>`<a href="#${v.id}" class="${v.id===view?'on':''}"><span>${v.i}</span>${v.n}${v.id === 'town' && newsUnread() ? ' <i class="ndot side"></i>' : ''}</a>`).join('') +
+    NAV_S.filter(id => (id !== 'plan' || planOn()) && viewOpen(id)).map(id=>VIEWS.find(v=>v.id===id)).map(v=>`<a href="#${v.id}" class="${v.id===view?'on':''}"><span>${v.i}</span>${v.n}</a>`).join('') +
     `<div class="foot">Все данные хранятся только на этом устройстве.</div>`;
   const cg = grpOf(view); if (cg) grpLast[cg.id] = view;
-  $('#bnav').innerHTML = GROUPS.filter(g => g.v.some(viewOpen)).map(g=>{ const v = VIEWS.find(x=>x.id===g.v[0]), to = g.id!=='way' && grpLast[g.id] && g.id !== (cg && cg.id) ? grpLast[g.id] : g.v[0]; return `<a href="#${to}" data-g="${g.id}" ${g.id==='way'?'data-act="wayroot"':''} class="${cg && cg.id===g.id ?'on':''}"><span class="i">${v.i}${g.id === 'town' && newsUnread() ? '<i class="ndot" aria-label="свежие вести"></i>' : ''}</span>${g.n}</a>`; }).join('');
+  $('#bnav').innerHTML = GROUPS.filter(g => g.v.some(viewOpen)).map(g=>{ const v = VIEWS.find(x=>x.id===g.v[0]), to = g.id!=='way' && grpLast[g.id] && g.id !== (cg && cg.id) ? grpLast[g.id] : g.v[0]; return `<a href="#${to}" data-g="${g.id}" ${g.id==='way'?'data-act="wayroot"':''} class="${cg && cg.id===g.id ?'on':''}"><span class="i">${v.i}</span>${g.n}</a>`; }).join('');
 }
 function topbar(title){ return `<div class="top"><h1>${title}</h1>${planOn() ? '' : '<!--'}<a class="icon-btn mob" href="#plan" aria-label="План"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg> План</a>${planOn() ? '' : '-->'}<a class="icon-btn mob" href="#setup"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg></a></div>`; }
 function render(){
   syncTodayDate();
-  if (view === 'town' && S.town && newsUnread()){ popSync(); S.town.news = key(today()); save(); }
   if (view !== 'town'){ if (townFull) townFullSet(false); townMove = ''; townBuild = false; townPick = ''; }
   renderNav();
   const f = {today:vToday, week:vWeek, tools:vTools, beads:vBeads, tree:vTree, plot:vPlot, town:vTown, home:vHome, more:vMore, stats:vStats, path:vPath, diary:vDiary, plan:vPlan, setup:vSetup, year:vYear, way:vWay}[view];
   let html = viewOpen(view) ? f() : lockView(view); const tb = gtabs();
   if (tb){ const i = html.indexOf('<div class="top">'), j = i >= 0 ? html.indexOf('</div>', i) : -1; html = j >= 0 ? html.slice(0, j+6) + tb + html.slice(j+6) : tb + html; }
-  $('#main').innerHTML = html; Valley.mount($('#main'),view); Horizon.mount($('#main'),view); if(view==='town')Panorama.mount($('#main')); after(); evSync(); onbSync();
+  $('#main').innerHTML = html; Valley.mount($('#main'),view); Horizon.mount($('#main'),view); after(); evSync(); onbSync();
 }
 let afterFns = []; function after(){ const a = afterFns; afterFns = []; a.forEach(f=>f()); }
 
@@ -1150,8 +1120,7 @@ function ownCard(k, day){
   return h; }
 
 /* ================== МЕЛКИЕ РАДОСТИ ================== */
-// Подарок дня: каждый день одна бесплатная мелочь на выбор из трёх — для города, участка или комнаты. Копится не больше чем за 3 дня.
-// Те же мелочи всегда можно купить за монеты (p). Всё полученное лежит в S.gift.got по порядку и встаёт на заранее намеченные места.
+// Ранее полученные украшения остаются на своих местах.
 const TRINK = { ttree:{n:'Дерево', w:'town', p:20}, tfir:{n:'Ёлка', w:'town', p:20}, tbench:{n:'Скамейка', w:'town', p:25}, tlamp:{n:'Фонарь', w:'town', p:30}, tflow:{n:'Клумба', w:'town', p:20},
   pbush:{n:'Куст', w:'plot', p:15}, pflow:{n:'Клумба у дома', w:'plot', p:20}, plamp:{n:'Фонарик', w:'plot', p:25}, pbird:{n:'Скворечник', w:'plot', p:25},
   rplant:{n:'Растение в комнату', w:'room', p:20}, rmat:{n:'Коврик у входа', w:'room', p:15}, rcandle:{n:'Фонарь-свеча', w:'room', p:25} };
@@ -1160,21 +1129,7 @@ const trinkGot = w => S.gift.got.filter(g=>TRINK[g.t] && TRINK[g.t].w === w);
 // в какую комнату встанет вещь: в выбранную во вкладке «Дом», если там такой ещё нет, иначе в первую открытую без неё
 function trinkRoom(t){ const has = r => S.gift.got.some(g=>g.t === t && g.r === r), open = HOME.rooms.map(r=>r.id).filter(homeOpen); return open.find(r=>r === S.home.room && !has(r)) || open.find(r=>!has(r)) || ''; }
 function trinkFree(t){ const o = TRINK[t]; if (!o) return false; return o.w === 'room' ? !!trinkRoom(t) : o.w === 'plot' ? !!S.build.clear && trinkGot('plot').length < TRINK_MAX.plot : trinkGot('town').length < TRINK_MAX.town; }
-const giftBase = () => { const lo = addD(today(), -3), p = S.gift.p ? parse(S.gift.p) : addD(today(), -1); return p < lo ? lo : p > today() ? today() : p; };
-const giftAvail = () => Math.round((today() - giftBase())/864e5);
-// три варианта на выбор: одни и те же, пока подарок не забран (сид — день подарка)
-function giftOffer(){ const R = rng(hstr('gift' + (S.settings.start || '') + key(giftBase()))), ids = Object.keys(TRINK).filter(trinkFree); for (let i=ids.length-1;i>0;i--){ const j = Math.floor(R()*(i+1)); [ids[i],ids[j]] = [ids[j],ids[i]]; } return ids.slice(0, 3); }
 function trinkAdd(t){ const o = TRINK[t], g = {t, d:key(today())}; if (o.w === 'room') g.r = trinkRoom(t); S.gift.got.push(g); return o.w === 'room' ? `${o.n} — ${HOME.rooms.find(r=>r.id === g.r).n.toLowerCase()}` : `${o.n} — ${TRINK_W[o.w][1]}`; }
-const trinkTile = (t, act, X) => { const o = TRINK[t], ok = trinkFree(t), buy = act === 'tbuy'; return `<button class="gtile" data-act="${act}" data-t="${t}" ${!ok || (buy && o.p > X.bal) ? 'disabled' : ''}>${ic(TRINK_W[o.w][0])}<b>${o.n}</b><span class="tiny muted">${ok ? TRINK_W[o.w][1] : 'мест больше нет'}</span>${buy ? `<span class="gp">${o.p}${CO}</span>` : ''}</button>`; };
-function giftCard(){ const n = giftAvail(), of = n ? giftOffer() : []; if (!n || !of.length) return '';
-  return `<div class="card giftcard" id="giftCard"><div class="rhead"><b style="font-size:17px">Подарок дня</b><span class="rst">${n > 1 ? `накопилось ${n}` : 'просто так'}</span></div><div class="tiny muted" style="margin:2px 0 10px">Выбери одну мелочь — она появится сразу. Копится не больше чем за три дня.</div><div class="gtiles">${of.map(t=>trinkTile(t, 'gift')).join('')}</div></div>`; }
-
-/* ================== ПРОЩЕ ВВОДИТЬ ================== */
-// Числа — кнопками «−/+» с запоминанием прошлого значения: первое нажатие подставляет вчерашнее число, дальше шаг.
-const NUMF = {quran:[5,0], pages:[5,0], steps:[.5,1], sleep:[.5,1], weight:[.1,1]};
-function lastNum(f, k){ const ks = Object.keys(S.days).filter(x=>x < k && S.days[x].n && num(S.days[x].n[f]) != null).sort(); return ks.length ? num(S.days[ks[ks.length-1]].n[f]) : null; }
-function numStep(k, f, label){ const v = num(getPath(`days|${k}|n|${f}`)), prev = lastNum(f, k);
-  return `<div class="nfield"><span class="f">${label}${v == null && prev != null ? ` <span class="tiny">· было ${String(prev).replace('.', ',')}</span>` : ''}</span><div class="nstep"><button data-act="nst" data-f="${f}" data-d="-1" aria-label="${label}: меньше">−</button>${inp(`days|${k}|n|${f}`, prev != null ? String(prev) : '—', 'num')}<button data-act="nst" data-f="${f}" data-d="1" aria-label="${label}: больше">+</button></div></div>`; }
 // Готовые варианты: нажатие добавляет или убирает фразу в тексте поля (сам текст остаётся обычной строкой, формат данных прежний)
 const chipSet = v => String(v || '').split(/;\s*/).map(x=>x.trim()).filter(Boolean);
 const chipText = (path, opts) => { const cur = chipSet(getPath(path)); return `<div class="chips copts">${opts.map(o=>`<button class="chip btn ${cur.includes(o)?'on':''}" data-act="ctx" data-p="${esc(path)}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`; };
@@ -1213,25 +1168,24 @@ function vToday(){
   const name = S.settings.name ? `, ${esc(S.settings.name)}` : '';
   const before = viewDate < startDate() ? `<div class="banner">План стартует ${fmtD(startDate())}. Отмечать можно уже сейчас.</div>` : '';
   let h = topbar(isT ? `Ассаляму алейкум${name}` : 'День');
-  h += `<div class="datebar"><button class="navbtn" data-act="dprev" aria-label="Предыдущий день">‹</button><div class="d"><b>${fmtD(viewDate)}</b><span class="muted small">${DFULL[viewDate.getDay()]} · ${hijTxt(viewDate)}</span></div>${viewDate<t?'<button class="navbtn" data-act="dnext" aria-label="День вперёд">›</button>':isT&&visibleG('quick')?'<button class="navbtn" style="background:var(--pri);color:var(--onpri);font-size:24px" aria-label="Быстрая запись" title="Быстрая запись" data-gx="quick">＋</button>':'<span aria-hidden="true"></span>'}</div>`;
+  h += `<div class="datebar"><button class="navbtn" data-act="dprev" aria-label="Предыдущий день">‹</button><div class="d"><b>${fmtD(viewDate)}</b><span class="muted small">${DFULL[viewDate.getDay()]} · ${hijTxt(viewDate)}</span></div>${viewDate<t?'<button class="navbtn" data-act="dnext" aria-label="День вперёд">›</button>':'<span aria-hidden="true" class="dateSpace"></span>'}</div>`;
   if (!isT) h += `<div style="text-align:center;margin:-4px 0 10px"><button class="chip btn" data-act="dtoday">Вернуться к сегодня</button></div>`;
   const ramadan = ramadanCard(isT);
   h += ramadan + (isT && !isOwner() && !S.settings.allOpen && unl() > (S.settings.unlSeen || 1) ? unlCard() : '') + yearBanner(isT) + warn + before;
   if (isT) h += quickCard(k,day);
-  h += `<div class="card hero">${S.settings.wmark === false ? '' : '<span class="wmark" aria-hidden="true" lang="ar">إحسان</span>'}<div class="rings">${Horizon.dashboard(day,k,active)}</div><div class="hl">${dayStatus(k,day,sc)}<small>${viewDate < t ? `выполнено ${active.filter(i=>itemVal(day,i.id) >= 1).length}` : `осталось ${active.filter(i=>itemVal(day,i.id) < 1).length}`} из ${active.length}${minsToday.length && sc < .5 ? ` · минимум ${minsToday.filter(id=>minOk(day,id)).length} из ${minsToday.length}` : ''}</small></div>
-    <div class="herofoot">${isT && !quickOpen ? '<button class="chip btn" data-act="quickopen">Быстрые отметки</button>' : ''}<span class="chip" title="Засчитанные дни подряд. Один пропуск прощается, два подряд обнуляют">${ic('flame')}Серия: <b>${streak()}</b> дн.</span>${isT?`<a class="chip" id="todayCoins" href="#town">+${nf(coins().today)}${CO} сегодня</a>`:''}${isT && unl() >= 3 && giftAvail() && giftOffer().length ? `<button class="chip btn gchip" data-act="gogift" title="Подарок дня: одна мелочь на выбор">${ic('plus')}Подарок</button>` : ''}${isT ? `<button class="chip btn ${day && day.ev ? 'on' : (curPhase() === 'evening' || curPhase() === 'night') ? 'gchip' : ''}" data-act="evopen">${day && day.ev ? '✓ Итог дня' : 'Итог дня'}</button>` : ''}${yUndo && yUndo.k === k ? `<button class="chip btn on" data-act="asyundo">Отменить «как вчера»</button>` : getDay(key(addD(viewDate,-1))) && viewDate <= t ? `<button class="chip btn" data-act="asyest" title="Отметить те же пункты, что вчера">Как вчера</button>` : ''}</div></div>`;
-  h += `<details class="card dfold" ${day && day.focus ? 'open' : ''}><summary>${ic('target')}<b>Главный поступок дня</b><span class="muted tiny">необязательно</span></summary>${inp(`days|${k}|focus`,'Что сегодня самое важное? Одна строка')}</details>`;
+  h += `<div class="card hero">${S.settings.wmark === false ? '' : '<span class="wmark" aria-hidden="true" lang="ar">إحسان</span>'}<div class="day-summary">${Horizon.dashboard(day)}</div><div class="hl">${dayStatus(k,day,sc)}<small>${viewDate < t ? `выполнено ${active.filter(i=>itemVal(day,i.id) >= 1).length}` : `осталось ${active.filter(i=>itemVal(day,i.id) < 1).length}`} из ${active.length}${minsToday.length && sc < .5 ? ` · минимум ${minsToday.filter(id=>minOk(day,id)).length} из ${minsToday.length}` : ''}</small></div>
+    <div class="herofoot">${isT && !quickOpen ? '<button class="chip btn" data-act="quickopen">Быстрые отметки</button>' : ''}<span class="chip" title="Засчитанные дни подряд. Один пропуск прощается, два подряд обнуляют">${ic('flame')}Серия: <b>${streak()}</b> дн.</span>${isT?`<a class="chip" id="todayCoins" href="#town">+${nf(coins().today)}${CO} сегодня</a>`:''}${isT ? `<button class="chip btn ${day && day.ev ? 'on' : (curPhase() === 'evening' || curPhase() === 'night') ? 'gchip' : ''}" data-act="evopen">${day && day.ev ? '✓ Итог дня' : 'Итог дня'}</button>` : ''}${yUndo && yUndo.k === k ? `<button class="chip btn on" data-act="asyundo">Отменить «как вчера»</button>` : getDay(key(addD(viewDate,-1))) && viewDate <= t ? `<button class="chip btn" data-act="asyest" title="Отметить те же пункты, что вчера">Как вчера</button>` : ''}</div></div>`;
   h += planToday(k);
   AXO.forEach(a=>{
     const its = itemsOn(k).filter(i=>i.ax===a);
     const applicableCount=its.filter(i=>!cycleExempt(k,i.id)).length;
-    const fold = !!(S.settings.fold || {})[a], nd = its.filter(i => itemVal(day,i.id) >= 1).length;
-    h += `<div class="card axcard axis-${a} ${fold ? 'folded' : ''}"><h2 class="axh" data-act="axfold" data-a="${a}" role="button" aria-expanded="${!fold}"><span class="axb">${ic(AXI[a])}</span>${AX[a].n}${fold ? `<span class="tiny muted" style="margin-left:6px;font-weight:500">${nd} из ${applicableCount}</span>` : ''}<span class="pct">${pct(day?axisScore(day,a):0)}%</span><span class="chev">${fold ? '▸' : '▾'}</span></h2>`;
+    const fold = S.settings.fold?.[a] !== 0, nd = its.filter(i => itemVal(day,i.id) >= 1).length;
+    h += `<div class="card axcard axis-${a} ${fold ? 'folded' : ''}"><h2 class="axh" tabindex="0" data-act="axfold" data-a="${a}" role="button" aria-expanded="${!fold}"><span class="axb">${ic(AXI[a])}</span>${AX[a].n}${fold ? `<span class="tiny muted" style="margin-left:6px;font-weight:500">${nd} из ${applicableCount}</span>` : ''}<span class="pct">${pct(day?axisScore(day,a):0)}%</span><span class="chev">${fold ? '▸' : '▾'}</span></h2>`;
+    if (fold){h+='</div>';return}
     if(its.some(i=>itemWeight(i,k)>1)){
       const applicable=its.filter(i=>!cycleExempt(k,i.id));
       h += `<div class="tiny muted">Баллы задач · ${applicable.reduce((n,i)=>n+itemWeight(i,k)*itemVal(day,i.id),0)} из ${applicable.reduce((n,i)=>n+itemWeight(i,k),0)}</div>`;
     }
-    if (fold){ h += (a === 'faith' ? cycleDayCard(k) : '') + '</div>'; return; }
     if(isT)h+=goalCards(a,false);
     its.forEach(i=>{
       if (cycleExempt(k,i.id)){ h += `<div class="item"><span class="mark">–</span><span class="lbl">${esc(i.t)}<div class="hint">Не требуется</div></span></div>`; }
@@ -1262,14 +1216,10 @@ function vToday(){
   h += ownCard(k, day);
   const duePeople = isT ? peopleDue(k).length : 0;
   if (duePeople) h += `<div class="card row"><span class="grow small">Близкие · напоминаний ${duePeople}</span><a class="btn" href="#path" data-act="ptab" data-t="people">Открыть</a></div>`;
-  h += `<div class="card"><h2><svg class="ic" aria-hidden="true"><use href="#i-hash"/></svg> Цифры дня</h2><div class="nums">
-    ${numStep(k,'quran','Коран, минут')}${numStep(k,'pages','Страниц книги')}${numStep(k,'steps','Шаги, тыс.')}${numStep(k,'sleep','Сон, часов')}${numStep(k,'weight','Вес утром, кг')}</div>
-    <div class="muted tiny" style="margin-top:8px">Удерживай задачу для правки. Смахни от кружка вправо для правки или влево, чтобы убрать. Нажми на пункт один раз — ✓. Второй раз — «½», засчитан минимум. Третий — снять отметку. Числа: «+» и «−», первое нажатие подставляет прошлое значение.</div></div>`;
   const myf = !isOwner() && planOn() && S.myplan && S.myplan.months && S.myplan.months[k.slice(0,7)];
   if (myf && AXO.some(a => myf[a])) h += `<a class="card" href="#plan" style="display:block;text-decoration:none;color:inherit"><h2>${ic('compass')} Фокус месяца · ${MN[viewDate.getMonth()]}</h2>${AXO.filter(a => myf[a]).map(a => `<div class="row" style="margin:5px 0;flex-wrap:nowrap;align-items:flex-start"><span class="dot" style="background:var(--${a});margin-top:7px"></span><div class="small"><b>${AX[a].n}.</b> ${esc(myf[a])}</div></div>`).join('')}</a>`;
   if (mp && isOwner()) h += `<div class="card"><h2><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg> Фокус месяца · ${MN[viewDate.getMonth()]}</h2><div class="muted small" style="margin:-6px 0 8px">${st.n} — «${st.t}»</div>${AXO.map((a,i)=>`<div class="row" style="margin:6px 0;align-items:flex-start;flex-wrap:nowrap"><span class="dot" style="background:var(--${a});margin-top:7px"></span><div><b>${AX[a].n}.</b> ${esc(mp[i])}</div></div>`).join('')}</div>`;
   h += `<div class="card"><h2><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg> Правило дня</h2><div>${RULES[(viewDate.getDate()+viewDate.getMonth())%RULES.length]}</div></div>`;
-  if (isT && unl() >= 3) h += giftCard();
   h += `<div class="card gxMood"><h2>${ic('heart')} Настроение дня</h2>${moodRow(k)}<div class="chips" style="margin-top:10px"><a class="chip btn" href="#diary" data-act="wellDiary" data-k="${k}">Записать самочувствие</a><a class="chip btn" href="#path" data-act="ptab" data-t="wellbeing">О тревоге и панике</a></div></div>`;
   if (isT) h += bkCard();
   if (isT) h += `<button class="btn pri" style="display:block;width:100%;text-align:center;padding:13px;margin-bottom:10px" data-act="evopen">${day && day.ev ? '✓ Итог дня подведён — открыть' : 'Подвести итог дня'}</button>`;
@@ -1386,79 +1336,8 @@ function popSync(){ const T = S.town, tk = key(today()); if (!T) return;
   T.pop.h = T.pop.h.slice(-30); T.pop.v = v; T.pop.d = tk; save(); }
 const popNow = () => { const p = S.town && S.town.pop; return p ? Math.min(p.v, popCap()) : 0; };
 const popTax = () => { const v = popNow(); return v ? Math.floor(v*popHappy(v)/30) : 0; };   // довольные жители поднимают потолок налога
-function popCard(){ popSync(); const v = popNow(), cap = popCap(), N = popNeeds(v), hp = popHappy(v), t = Math.min(cap, popTarget(v)), H = S.town.pop.h, prev = H.length > 1 ? H[H.length-2][1] : v, dl = v - prev;
-  const mood = hp >= .85 ? 'довольны' : hp >= .65 ? 'спокойны' : hp >= .45 ? 'ворчат' : 'недовольны', low = N.filter(n => n.cov < .85).sort((a,b)=>a.cov - b.cov).slice(0,2);
-  const helpers = n => n.jobs ? [] : Object.keys(n.s).filter(id => bState(id).next).slice(0,3);
-  const gTxt = {food:'в квартале — лавка', work:'в квартале — мастерская или деловой центр', rest:'в квартале — сквер или деревья'};
-  let h = `<div class="card popcard"><div class="rhead"><b style="font-size:17px">Жители</b><span class="rst">${dl ? `${dl > 0 ? '+' : '−'}${nf(Math.abs(dl))} за день` : 'без перемен'}</span></div>
-    <div class="pbig"><b>${nf(v)}</b><span>жителей · мест в домах ${nf(cap)}</span></div>
-    <div class="row" style="gap:8px;align-items:center;margin:6px 0 10px"><span class="small">Настроение: <b>${pct(hp)}%</b> — ${mood}</span><div class="bar grow"><i style="width:${pct(hp)}%;background:${hp >= .85 ? 'var(--good)' : hp >= .55 ? 'var(--gold)' : 'var(--body)'}"></i></div></div>
-    <div class="pneeds">${N.map(n=>`<div class="pn ${n.cov < .85 ? 'low' : ''}"><span>${n.n}</span><div class="bar"><i style="width:${pct(n.cov)}%"></i></div><b>${pct(n.cov)}%</b></div>`).join('')}</div>`;
-  if (low.length) h += `<div class="plow">${low.map(n=>`<div class="small" style="margin-top:8px"><b>${n.n}: ${pct(n.cov)}%.</b> ${n.jobs ? `Мест работы ${nf(n.sup)} на ${nf(n.dem)} взрослых.` : `Хватает на ${nf(n.sup)} жителей из ${nf(v)}.`}${helpers(n).length || gTxt[n.id] ? ' Помогут:' : ''}</div>
-      <div class="chips" style="margin-top:4px">${helpers(n).map(id=>`<button class="chip btn" data-act="tpick" data-g="${id}">${ECON.town[id].n}${bLvl(id) ? ` → ур. ${bLvl(id)+1}` : ''}</button>`).join('')}${gTxt[n.id] && cityLvl() >= 2 ? `<span class="chip">${gTxt[n.id]}</span>` : ''}</div>`).join('')}</div>`;
-  h += `<div class="tiny muted" style="margin-top:10px">${v >= cap*.97 && hp >= .7 ? 'Дома заполнены — новым семьям негде жить. Стройте дома в квартале.' : t > v ? `Город растёт: каждый день въезжают новые семьи (ждут ещё ~${nf(t - v)}).` : t < v ? 'Жителям чего-то не хватает — часть семей понемногу уезжает.' : 'Сколько мест, столько и жителей — город в равновесии.'} Жители меняются раз в день: построенное сегодня скажется завтра. Довольные жители поднимают потолок налога: сейчас +${popTax()}.</div></div>`;
-  return h; }
-
-/* ================== ПРОСЬБЫ ЖИТЕЛЕЙ ================== */
-// Одна просьба за раз: выдаётся в новый день, когда прошлой нет (выполнена, отклонена или истекла). Срок — 3 дня.
-// Что просят — от состояния города и сида дня (детерминированно). Награда — не монеты (монеты только за дела):
-// благодарность жителей (+5% к настроению на 7 дней) и «почёт» города. S.town.req = {d, k, a, base, until, done, skip}, S.town.thx = дата конца благодарности, S.town.honor.
-const gCount = t => Object.values(gGrid()).filter(x => Array.isArray(t) ? t.includes(x) : x === t).length;
-const gHomeCap = () => Object.values(gGrid()).reduce((a,t)=>a + (POP.home[t] || 0), 0);
-const REQ = {
-  up:    {past:a => `улучшено здание «${ECON.town[a].n}»`, t:a => `Улучши: ${ECON.town[a].n.toLowerCase()}`, why:a => { const n = POP.needs.find(n => n.s && n.s[a]); return n ? `жителям не хватает: ${n.n.toLowerCase()}` : 'город растёт, и этого стало мало'; }, val:a => bLvl(a), need:1, go:a => ({act:'tpick', g:a})},
-  trees: {past:() => 'в квартале посадили деревья', t:() => 'Посади деревья в квартале — 2 клетки', why:() => 'летом во дворах жарко, хочется тени', val:() => gCount('trees'), need:2, go:() => ({act:'gbuild'})},
-  home:  {past:() => 'в квартале прибавилось жилья', t:() => 'Построй или надстрой дом в квартале', why:() => 'к родственникам приезжают семьи, им негде жить', val:() => gHomeCap(), need:6, go:() => ({act:'gbuild'})},
-  shop:  {past:() => 'у домов открылась лавка', t:() => 'Открой лавку в квартале', why:() => 'до магазина далеко ходить', val:() => gCount('shop'), need:1, go:() => ({act:'gbuild'})},
-  work:  {past:() => 'появились новые места работы', t:() => 'Построй мастерскую в квартале', why:() => 'молодым негде работать', val:() => gCount(['work','office']), need:1, go:() => ({act:'gbuild'})},
-  park:  {past:() => 'у домов разбили сквер', t:() => 'Разбей сквер у домов', why:() => 'детям негде гулять', val:() => gCount('park'), need:1, go:() => ({act:'gbuild'})},
-  road:  {past:() => 'дороги квартала стали длиннее', t:() => 'Продли дороги квартала — ещё 2 клетки', why:() => 'к новым домам трудно подъехать', val:() => gCount('road'), need:2, go:() => ({act:'gbuild'})} };
-function reqPick(dk){ const L = cityLvl(), v = popNow(), N = popNeeds(v), R = rng(hstr('req' + dk + (S.settings.start||''))), opts = [];
-  N.filter(n => n.cov < .9 && n.s).forEach(n => Object.keys(n.s).filter(id => bState(id).next).slice(0,1).forEach(id => opts.push(['up', id], ['up', id])));
-  if (L >= 2){ if (gCount('road')) opts.push(['trees'], ['home'], ['park']); opts.push(['road']);
-    const f = N.find(n=>n.id==='food'), w = N.find(n=>n.id==='work'); if (gCount('road') && f && f.cov < 1) opts.push(['shop']); if (gCount('road') && w && w.cov < 1) opts.push(['work']); }
-  if (!opts.length){ const c = Object.keys(ECON.town).filter(id => bState(id).next).sort((a,b)=>bState(a).cost - bState(b).cost)[0]; if (c) opts.push(['up', c]); }
-  if (!opts.length) return null; const [k, a] = opts[Math.floor(R()*opts.length)]; return {k, a:a || '', base:REQ[k].val(a)}; }
-function reqSync(){ const T = S.town, tk = key(today()); if (!T || cityLvl() < 1) return null; popSync(); let r = T.req, ch = false;
-  if (r && !r.done && !r.skip){ if (REQ[r.k].val(r.a) - r.base >= REQ[r.k].need){ r.done = tk; T.thx = key(addD(today(), 7)); T.honor = (T.honor||0) + 1; ch = true; reqJust = r; }
-    else if (r.until < tk){ r.skip = 'late'; ch = true; } }
-  if ((!r || r.done || r.skip) && (!r || r.d < tk)){ const p = reqPick(tk); if (p){ if (r && r.done) T.reqDone = {k:r.k, a:r.a, done:r.done}; T.req = {d:tk, ...p, until:key(addD(today(), 2)), done:'', skip:''}; ch = true; } }
-  if (ch) save(); return T.req || null; }
-let reqJust = null;   // только что выполненная — показать благодарность один раз
+// Ранее полученный бонус сохраняется до истечения срока.
 const thxOn = () => !!(S.town && S.town.thx && S.town.thx >= key(today()));
-function reqCard(){ const r = reqSync(); if (reqJust){ const j = reqJust; reqJust = null; setTimeout(()=>toast('Жители благодарят! Настроение +5% на неделю'), 60); }
-  if (!r) return ''; const Q = REQ[r.k], cur = Math.max(0, Math.min(Q.need, Q.val(r.a) - r.base)), tk = key(today()), left = Math.round((parse(r.until) - today())/864e5), g = Q.go(r.a);
-  if (r.done) return r.done === tk ? `<div class="card reqcard done"><b>✓ Просьба выполнена</b><div class="small" style="margin-top:4px">«${Q.t(r.a)}». Жители благодарят: настроение +5% до ${fmtD(parse(S.town.thx))}. Почёт города: ${S.town.honor}.</div><div class="tiny muted" style="margin-top:4px">Новая просьба — завтра.</div></div>` : '';
-  if (r.skip) return '';
-  return `<div class="card reqcard"><div class="rhead"><b style="font-size:16px">Просьба жителей</b><span class="rst">${left > 0 ? `ещё ${left + 1} ${plural(left + 1,'день','дня','дней')}` : 'последний день'}</span></div>
-    <div style="margin-top:4px"><b>${Q.t(r.a)}</b></div><div class="tiny muted">Почему: ${Q.why(r.a)}.</div>
-    ${Q.need > 1 ? `<div class="bar" style="margin:8px 0 2px"><i style="width:${pct(cur/Q.need)}%;background:var(--gold)"></i></div><div class="tiny muted">${r.k === 'home' ? `${cur} из ${Q.need} мест` : `${cur} из ${Q.need}`}</div>` : ''}
-    <div class="row" style="gap:8px;margin-top:8px">${g.act === 'tpick' ? `<button class="btn pri" data-act="tpick" data-g="${g.g}">Показать здание</button>` : cityLvl() >= 2 ? `<button class="btn pri" data-act="gbuild">Строить квартал</button>` : ''}<button class="btn" data-act="reqskip">Не сейчас</button></div>
-    <div class="tiny muted" style="margin-top:6px">Выполнишь — жители поблагодарят: настроение +5% на неделю. Монет за просьбы нет — монеты только за дела.</div></div>`; }
-
-/* ================== ГАЗЕТА ДНЯ ================== */
-// «Вести» — несколько строк о городе за прошедшие сутки: жители, вчерашние стройки, просьбы, жалобы, погода, приметы сезона.
-// Всё от данных и сида дня. Прочитана — когда открыт «Город» (S.town.news = дата); до этого на кнопке «Город» горит точка.
-const NEWS_S = {
-  winter:[['Дети лепят снеговика у школы','school'],['На базаре продают горячие чуреки','bazaar'],['Дворники с утра расчищают тротуары',''],['В пекарне очередь за горячим хлебом','bakery'],['Ночью был мороз, лужи затянуло льдом','']],
-  spring:[['В сквере зацвели абрикосы','square'],['На огородах начали копать грядки',''],['Река поднялась от талого снега',''],['Во дворах сушат ковры после зимы',''],['Школьники сажают деревья у дороги','school']],
-  summer:[['На базаре первые черешня и абрикосы','bazaar'],['Вечером весь город вышел гулять в парк','park'],['На стадионе играют в футбол до темноты','stadium'],['В родник выстроилась очередь — жара','spring'],['Старики играют в нарды у остановки','stop']],
-  autumn:[['На базаре горы тыкв и айвы','bazaar'],['Дворники сгребают листья в сквере','square'],['Начался учебный год, у школы шумно','school'],['Соседи заготавливают дрова на зиму',''],['В пекарне пекут хлеб с тыквой','bakery']] };
-const newsUnread = () => !!(S.town && cityLvl() >= 1 && unl() >= 2 && (S.town.news || '') < key(today()));
-function newsItems(){ const T = S.town, tk = key(today()), yk = key(addD(today(), -1)), H = (T.pop && T.pop.h) || [], v = popNow(), N = popNeeds(v), out = [], R = rng(hstr('news' + tk));
-  const dl = H.length > 1 ? H[H.length-1][1] - H[H.length-2][1] : 0, worst = [...N].sort((a,b)=>a.cov - b.cov)[0], fam = n => Math.max(1, Math.round(n/3.5));
-  out.push(dl > 0 ? `В город въехали ${fam(dl)} ${plural(fam(dl),'семья','семьи','семей')} — теперь здесь живут ${nf(v)} человек` : dl < 0 ? `Город покинули ${nf(-dl)} жителей${worst && worst.cov < .85 ? `: не хватает — ${worst.n.toLowerCase()}` : ''}` : `Спокойный день: в городе ${nf(v)} жителей, все на месте`);
-  const built = S.build.log.filter(l => l.d === yk && +l.c > 0).map(l => l.t.replace(/^(Город|Квартал): /, '')); if (built.length) out.push(`Вчера построено: ${[...new Set(built)].slice(0,3).join(', ')}${built.length > 3 ? ' и другое' : ''}`);
-  const r = [T.req, T.reqDone].find(x => x && x.done === yk); if (r) out.push(`Жители благодарят: ${REQ[r.k].past(r.a)}`);
-  if (worst && worst.cov < .7) out.push(`Жители жалуются: ${worst.n.toLowerCase()} — хватает только на ${pct(worst.cov)}%`);
-  else if (popHappy(v) >= .9) out.push('Жители довольны городом — на улицах спокойно и чисто');
-  const w = Wx.at(today()); out.push(`Погода: сегодня ${Wx.N[w.day || w.k]}`);
-  const sp = (NEWS_S[curSeason()] || []).filter(([,b]) => !b || bLvl(b)); if (sp.length) out.push(sp[Math.floor(R()*sp.length)][0]);
-  return out; }
-function newsCard(){ popSync(); const L = cityLvl(), it = newsItems(), t = today();
-  return `<div class="card newscard"><div class="rhead"><b style="font-size:16px">Вести · ${CITY.names[L-1]}</b><span class="rst">${fmtD(t)}</span></div>
-    <div class="nhead">${esc(it[0])}</div><ul class="nlist">${it.slice(1).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`; }
-
 /* ================== НАМАЗ, КАЛЕНДАРЬ, РАМАДАН (v34) ================== */
 // Время намазов считается в телефоне по формуле положения солнца для места из «Киблы» (S.qibla: широта, долгота), показывается в часовом поясе телефона.
 // Метод (углы Фаджра и Иши), Аср (шафиитский / ханафитский) и поправки ±мин — в S.pray. Хиджра — Intl (Умм аль-Кура), иначе табличный расчёт; сдвиг ±дни — settings.hijriAdj.
@@ -1863,16 +1742,16 @@ function foodCard(){ const F = fdG(), tk = key(today()), L = F.log[tk] || [], T 
       <div class="tiny muted" style="margin-top:6px">Норма — по формуле Миффлина — Сан Жеора: для похудения −15%, белок 2 г на кг веса. Это ориентир, не врачебный совет.</div></details></div>`; }
 
 /* ================== ПУТЬ: ЧЕТЫРЕ РАЗДЕЛА (v38) ================== */
-// Вкладка «Путь» = четыре раздела (Вера, Разум, Нафс, Тело). В каждом: цель года, сегодня в разделе, плитки инструментов с живыми подписями, таймеры раздела.
+// Вкладка «Путь» = четыре раздела (Вера, Разум, Нафс, Тело). В каждом: цель года, сегодня в разделе, плитки инструментов с живыми подписями.
 // Инструменты — прежние страницы (#tools, #path, #diary); сверху у них «‹ Раздел» и вкладки только этого раздела.
 let wayTab = 'faith';
 const OWNER_GOALS = {faith:'Читать Коран с таджвидом, 20 сур наизусть, смыслы прочитаны целиком.', mind:'Около 25 книг, итоговое эссе.', spirit:'40–50 шагов навстречу страхам, 4 больших вызова, своя инициатива.', body:'93–95 кг, талия −6…10 см, присед 140×5, жим 110×5, становая 180×5, 15 подтягиваний, 5 км быстрее 25 минут.'};
 const WAY = {faith:[['namaz','tools','namaz','mosque','Намаз'],['khatm','path','khatm','book','Хатм Корана'],['suras','path','suras','book','Суры наизусть'],['qada','path','qada','list','Восполнение (каза)'],['sadaqa','path','sadaqa','heart','Садака'],['zakat','path','zakat','list','Закят'],['tasbih','tools','tasbih','beads','Чётки'],['cal','tools','cal','cal','Календарь'],['qibla','tools','qibla','compass','Кибла']],
-  mind:[['books','path','books','book','Книги'],['studies','path','studies','list','Обучение'],['savings','path','savings','target','Накопления'],['timer','tools','timer','timer','Таймеры']],
+  mind:[['books','path','books','book','Книги'],['studies','path','studies','list','Обучение'],['savings','path','savings','target','Накопления']],
   spirit:[['fears','path','fears','ladder','Лестница страхов'],['wellbeing','path','wellbeing','heart','Самочувствие'],['people','path','people','user','Близкие'],['diary','diary','','lock','Дневник и мухасаба'],['capsule','path','capsule','mail','Письмо себе']],
-  body:[['gym','path','gym','dumb','Тренировки'],['measures','path','measures','scale','Замеры и вес'],['ba','path','ba','camera','До / После'],['timer','tools','timer','timer','Таймеры']]};
-const TOOL_AX = {khatm:'faith', qada:'faith', sadaqa:'faith', zakat:'faith', namaz:'faith', cal:'faith', tasbih:'faith', qibla:'faith', timer:'', suras:'faith', books:'mind', studies:'mind', savings:'mind', fears:'spirit', wellbeing:'spirit', people:'spirit', familyTree:'spirit', capsule:'spirit', gym:'body', measures:'body', ba:'body'};
-const TOOL_N = {khatm:'Хатм Корана', qada:'Восполнение (каза)', sadaqa:'Садака', zakat:'Закят', namaz:'Намаз', cal:'Исламский календарь', tasbih:'Чётки', qibla:'Кибла', timer:'Таймеры', suras:'Суры наизусть', books:'Книги', studies:'Обучение', savings:'Накопления', fears:'Лестница страхов', wellbeing:'Самочувствие', people:'Близкие', familyTree:'Древо семьи', capsule:'Письмо себе', gym:'Тренировки', measures:'Замеры и вес', ba:'До / После'};
+  body:[['gym','path','gym','dumb','Тренировки'],['measures','path','measures','scale','Замеры и вес'],['ba','path','ba','camera','До / После']]};
+const TOOL_AX = {khatm:'faith', qada:'faith', sadaqa:'faith', zakat:'faith', namaz:'faith', cal:'faith', tasbih:'faith', qibla:'faith', suras:'faith', books:'mind', studies:'mind', savings:'mind', fears:'spirit', wellbeing:'spirit', people:'spirit', familyTree:'spirit', capsule:'spirit', gym:'body', measures:'body', ba:'body'};
+const TOOL_N = {khatm:'Хатм Корана', qada:'Восполнение (каза)', sadaqa:'Садака', zakat:'Закят', namaz:'Намаз', cal:'Исламский календарь', tasbih:'Чётки', qibla:'Кибла', suras:'Суры наизусть', books:'Книги', studies:'Обучение', savings:'Накопления', fears:'Лестница страхов', wellbeing:'Самочувствие', people:'Близкие', familyTree:'Древо семьи', capsule:'Письмо себе', gym:'Тренировки', measures:'Замеры и вес', ba:'До / После'};
 function waySub(id){ try { const t = today(), tk = key(t);
   if (id === 'namaz'){ const nx = prNext(); return `следующий — ${PR_N[nx.id]} ${hm(nx.at)}`; }
   if (id === 'cal') return hijTxt(t);
@@ -1894,11 +1773,9 @@ function waySub(id){ try { const t = today(), tk = key(t);
   if (id === 'gym'){ const ks = Object.keys(gymG().log).filter(k => (gymG().log[k] || []).length).sort(); return ks.length ? `последняя — ${fmtD(parse(ks[ks.length - 1]))}` : 'записать первую'; }
   if (id === 'measures'){ const w = weightPoints(); return w.length ? `вес ${String(w[w.length - 1].v).replace('.', ',')} кг` : 'вес, талия, сила'; }
   if (id === 'ba') return S.before && S.before.locked ? '«До» зафиксировано' : 'зафиксировать «До»';
-  if (id === 'timer') return `${S.timers.list.length} таймеров`;
   } catch(e){} return ''; }
 function vWay(){ const a = AX[wayTab] ? wayTab : 'faith';
-  let h = topbar('Путь')+'<div class="row" style="margin-bottom:8px">'+planSetupControls()+'</div>';
-  h += wayWheelOpen ? wayWheel() : `<div class="chips" style="margin-bottom:10px"><button class="chip btn" data-act="wheelToggle">${ic('compass')} Колесо жизни</button><a class="chip btn" href="#tools" data-act="gotool" data-t="timer">${ic('timer')} Таймеры</a></div>`;
+  let h = topbar('Путь');
   h += `<div class="waytabs">${AXO.map(x => `<button class="wt axis-${x} ${x === a ? 'on' : ''}" data-act="wayax" data-a="${x}"><span class="axb">${ic(AXI[x])}</span>${AX[x].n}</button>`).join('')}</div>`;
   const tk = key(today()), day = getDay(tk), its = countedItems(tk).filter(i=>i.ax===a), nd = its.filter(i=>itemVal(day,i.id)>=1).length;
   const goal = isOwner() ? OWNER_GOALS[a] : (S.myplan && S.myplan.goals && S.myplan.goals[a]) || '';
@@ -1907,7 +1784,7 @@ function vWay(){ const a = AX[wayTab] ? wayTab : 'faith';
     ${a === 'spirit' ? '' : `<span class="rst">${({faith:'Коран, намаз, иман', mind:'учёба и чтение', body:'тело и здоровье'})[a]}</span>`}</div>
     ${a === 'spirit' ? '<div class="small muted" style="margin-top:4px">Самочувствие, размышления, работа со страхами и отношения с близкими.</div>' : ''}
     ${goal ? `<div class="small" style="margin-top:6px"><span class="muted">Цель года:</span> ${esc(goal)}</div>` : `<div class="tiny muted" style="margin-top:6px">${planOn() ? 'Цель года можно записать в «Плане».' : 'Цель года можно записать, если включить «План года» в настройках.'}</div>`}
-    <a class="waytoday" href="#today" data-act="dtoday"><span>Сегодня в разделе: <b>${nd} из ${its.length}</b></span><span class="bar" style="flex:1"><i style="width:${pct(its.length ? nd/its.length : 0)}%;background:var(--a)"></i></span><span class="dgo">отметить →</span></a></div>`;
+    <a class="waytoday" href="#today" data-act="dtoday" data-a="${a}"><span>Сегодня в разделе: <b>${nd} из ${its.length}</b></span><span class="bar" style="flex:1"><i style="width:${pct(its.length ? nd/its.length : 0)}%;background:var(--a)"></i></span><span class="dgo">отметить →</span></a></div>`;
   h+=Valley.rhythm(Array.from({length:7},(_,i)=>addD(today(),i-6)),a);
   const progress=day?axisScore(day,a):0;
   const colors=['--line','--a'];
@@ -1922,60 +1799,7 @@ function vWay(){ const a = AX[wayTab] ? wayTab : 'faith';
   h += `<div class="card row axis-${a}">${ring}<div class="grow"><b>Сегодня</b><div class="small muted">${details[a]}</div></div></div>`;
   h += `<div class="waygrid">${WAY[a].map(([id, v, t, icn, n]) => { const lock = !viewOpen(v); return `<button class="wtile ${lock ? 'locked' : ''}" data-act="wgo" data-v="${v}" data-t="${t}" data-a="${a}" ${lock ? 'disabled' : ''}><span class="wti axis-${a}">${ic(icn)}</span><b>${n}</b><span class="tiny muted">${lock ? 'откроется позже' : esc(waySub(id))}</span></button>`; }).join('')}</div>`;
   if (a === 'spirit' && S.bigCh && S.bigCh.length) h += `<div class="card"><h2>${ic('target')} Большие вызовы года</h2>${S.bigCh.map((b, i) => `<button class="item" data-act="bigch" data-i="${i}"><span class="mark ${b.done ? 'full' : ''}">${b.done ? '✓' : ''}</span><span class="lbl">${esc(b.t)}${b.date ? `<div class="hint">пройден ${fmtD(parse(b.date))}</div>` : ''}</span></button>`).join('')}</div>`;
-  const tm = S.timers.list.filter(p => tItem(p) && tItem(p).ax === a);
-  if (tm.length) h += `<div class="card"><h2>${ic('timer')} Таймеры раздела</h2><div class="chips">${tm.map(tChip).join('')}</div><div class="tiny muted" style="margin-top:6px">Таймер закончился — пункт дня отмечается сам. Сделал без таймера — отметь пункт на «Сегодня» вручную.</div></div>`;
   return h; }
-const WHEEL_AREAS = [
-  [AX.faith.n,'mosque','faith'],[AX.mind.n,'book','mind'],[AX.spirit.n,'compass','spirit'],
-  [AX.body.n,'dumb','body'],['Близкие','user','people'],['Самочувствие','heart','wellbeing']
-];
-let wayWheelOpen = false, wheelStep = 0;
-const wheelArea = () => WHEEL_AREAS[((wheelStep % WHEEL_AREAS.length) + WHEEL_AREAS.length) % WHEEL_AREAS.length];
-function wayWheel(){
-  afterFns.push(()=>{
-    const dial = $('#lifeDial');
-    let start = null;
-    const angle = e => { const b = dial.getBoundingClientRect(); return Math.atan2(e.clientY - b.top - b.height/2,e.clientX - b.left - b.width/2); };
-    dial.addEventListener('pointerdown',e=>{
-      if (!e.isPrimary || e.button !== 0) return;
-      start = angle(e);
-      dial.setPointerCapture(e.pointerId);
-    });
-    dial.addEventListener('pointerup',e=>{
-      if (start === null) return;
-      const raw = angle(e) - start, delta = Math.atan2(Math.sin(raw),Math.cos(raw));
-      start = null;
-      if (Math.abs(delta) >= .22) wheelShift(-Math.sign(delta)*Math.max(1,Math.round(Math.abs(delta)/(Math.PI/3))));
-    });
-    dial.addEventListener('pointercancel',()=>{ start = null; });
-    dial.addEventListener('keydown',e=>{
-      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-      e.preventDefault(); wheelShift(e.key === 'ArrowLeft' ? -1 : 1);
-    });
-  });
-  return `<div class="card life-wheel"><div class="row" style="width:100%"><h2 class="grow" style="margin:0">Колесо жизни</h2><button class="navbtn" data-act="wheelToggle" aria-label="Закрыть колесо">✕</button></div>
-    <div class="life-dial" id="lifeDial" tabindex="0" aria-label="Колесо жизни, можно вращать или использовать стрелки">
-      <div class="life-face" id="lifeFace" style="--turn:${wheelStep * -60}deg" aria-hidden="true">${WHEEL_AREAS.map(([,icon],j)=>`<span class="life-mark" style="--sector:${j*60}deg">${ic(icon)}</span>`).join('')}</div>
-      <span class="life-center" aria-hidden="true">${ic('compass')}</span>
-    </div>
-    <div class="life-controls"><button class="navbtn" data-act="wheelStep" data-v="-1" aria-label="Предыдущая сфера">‹</button>
-      <b id="wheelArea" aria-live="polite">${wheelArea()[0]}</b><button class="navbtn" data-act="wheelStep" data-v="1" aria-label="Следующая сфера">›</button></div>
-    <div class="chips"><button class="btn pri" data-act="wheelGo">Открыть</button><button class="chip btn ${S.settings.wheelSound?'on':''}" data-act="wheelSound" aria-pressed="${!!S.settings.wheelSound}">Щелчок</button></div></div>`;
-}
-function wheelShift(delta){
-  wheelStep += delta;
-  $('#lifeFace')?.style.setProperty('--turn',wheelStep * -60 + 'deg');
-  const label = $('#wheelArea'); if (label) label.textContent = wheelArea()[0];
-  if (!S.settings.wheelSound) return;
-  vib(12);
-  try {
-    audioUnlock(); if (!AC) return;
-    const wave = AC.createOscillator(), volume = AC.createGain(), now = AC.currentTime;
-    wave.type = 'triangle'; wave.frequency.value = 660;
-    volume.gain.setValueAtTime(.035,now); volume.gain.exponentialRampToValueAtTime(.001,now+.04);
-    wave.connect(volume); volume.connect(AC.destination); wave.start(now); wave.stop(now+.04);
-  } catch(e){}
-}
 const backTo = a => a ? `<a class="chip btn backc" href="#way" data-act="wayax" data-a="${a}">‹ ${AX[a].n}</a>` : `<a class="chip btn backc" href="#way" data-act="wayroot">‹ Путь</a>`;
 
 /* ================== ВЕЧЕРНИЙ ИТОГ ================== */
@@ -3101,7 +2925,7 @@ function vMyPlan(){ const P = S.myplan = S.myplan || {}, s0 = startDate(), ms = 
   h += `<div class="card"><h2>${ic('target')} Цели на год</h2>${AXO.map(a => `<label class="f"><span class="dot" style="background:var(--${a})"></span> ${AX[a].n}${txt(`myplan|goals|${a}`, a === 'faith' ? 'Например: выучить 10 сур, читать Коран каждый день' : a === 'mind' ? 'Например: 20 книг, закончить курс' : a === 'spirit' ? 'Например: меньше гнева, больше доброго' : 'Например: минус 8 кг, 10 тыс. шагов', 2)}</label>`).join('')}</div>`;
   h += `<div class="card"><h2>${ic('compass')} Фокус месяцев</h2><div class="muted tiny" style="margin:-6px 0 8px">На что делаешь упор в этом месяце — по строчке на раздел.</div>${ms.map(m => { const k = key(m).slice(0, 7);
     return `<details class="mpl" ${k === cur ? 'open' : ''}><summary><b>${MN[m.getMonth()]} ${m.getFullYear()}</b>${k === cur ? ' <span class="chip">сейчас</span>' : ''}${AXO.some(a => P.months && P.months[k] && P.months[k][a]) ? ' ✓' : ''}</summary>${AXO.map(a => `<label class="f"><span class="dot" style="background:var(--${a})"></span> ${AX[a].n}${inp(`myplan|months|${k}|${a}`, '')}</label>`).join('')}</details>`; }).join('')}</div>`;
-  h += `<div class="card"><h2>${ic('timer')} Мой распорядок дня</h2>${txt('myplan|day', 'По строчке: 05:30 — Фаджр, азкары\n06:00 — Коран\n…', 8)}</div>`;
+  h += `<div class="card"><h2>${ic('cal')} Мой распорядок дня</h2>${txt('myplan|day', 'По строчке: 05:30 — Фаджр, азкары\n06:00 — Коран\n…', 8)}</div>`;
   h += `<div class="card"><h2>${ic('bulb')} Мои правила</h2>${txt('myplan|rules', 'Например: не пропускаю два дня подряд', 4)}</div>`;
   return h; }
 function vPlan(){
@@ -3305,14 +3129,13 @@ function vSetup(){
   return h;
 }
 
-/* ================== ПРАКТИКА: ТАЙМЕР, ЧЁТКИ, КИБЛА ================== */
+/* ================== ПРАКТИКА: НАМАЗ, КАЛЕНДАРЬ, ЧЁТКИ, КИБЛА ================== */
 let toolTab = 'namaz';
 function vBeads(){return topbar('Чётки')+tTasbih();}
 function vTools(){
-  const fa = toolTab !== 'timer';
-  let h = topbar(TOOL_N[toolTab] || 'Практика') + backTo(fa ? 'faith' : '');
-  if (fa) h += `<div class="tabs">${[['namaz', ic('mosque') + ' Намаз'],['tasbih', ic('beads') + ' Чётки'],['cal', ic('cal') + ' Календарь'],['qibla', ic('compass') + ' Кибла']].filter(([k]) => unl() >= 2 || k === 'namaz' || k === 'tasbih').map(([k,n])=>`<button class="${toolTab===k?'on':''}" data-act="ttab" data-t="${k}">${n}</button>`).join('')}</div>`;
-  return h + ({namaz:tPray, cal:tCal, timer:tTimer, tasbih:tTasbih, qibla:tQibla}[toolTab] || tPray)();
+  let h = topbar(TOOL_N[toolTab] || 'Практика') + backTo('faith');
+  h += `<div class="tabs">${[['namaz', ic('mosque') + ' Намаз'],['tasbih', ic('beads') + ' Чётки'],['cal', ic('cal') + ' Календарь'],['qibla', ic('compass') + ' Кибла']].filter(([k]) => unl() >= 2 || k === 'namaz' || k === 'tasbih').map(([k,n])=>`<button class="${toolTab===k?'on':''}" data-act="ttab" data-t="${k}">${n}</button>`).join('')}</div>`;
+  return h + ({namaz:tPray, cal:tCal, tasbih:tTasbih, qibla:tQibla}[toolTab] || tPray)();
 }
 
 /* ---- сигнал ---- */
@@ -3324,68 +3147,16 @@ function beep(){ if (!S.timers.sound) return; try { audioUnlock(); if (!AC) retu
     g.gain.setValueAtTime(0, t0+dt); g.gain.linearRampToValueAtTime(.07, t0+dt+.03); g.gain.exponentialRampToValueAtTime(.0001, t0+dt+.35);
     o.connect(g); g.connect(AC.destination); o.start(t0+dt); o.stop(t0+dt+.4); }); } catch(e){} }
 
-/* ---- таймер: храним время старта и накопленное, а не тикающий счётчик ---- */
-const tPreset = id => S.timers.list.find(p=>p.id===id);
-const tRem = r => r.dur - r.acc - (r.st ? Date.now() - r.st : 0);
+// Только для подсчёта монет за занятия, завершённые в старых версиях.
+const tPreset = id => S.timers.list.find(p=>p?.id===id);
 const tItem = p => p && itemsAll().find(i=>i.id===p.item);
-const fmtT = ms => { const s = Math.max(0, Math.ceil(ms/1000)), hh = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60; return (hh ? hh+':'+pad(m) : m) + ':' + pad(x); };
-function tToggle(id){ const p = tPreset(id), R = S.timers.run, r = R[id], now = Date.now(); audioUnlock();
-  if (!r){ if (!p) return; R[id] = {dur:p.m*60000, acc:0, st:now, day:key(today())}; toast(`Пошёл отсчёт: ${p.t}, ${p.m} мин`); }
-  else if (r.st){ r.acc += now - r.st; r.st = null; toast('Пауза'); }
-  else r.st = now;
-  save(true); }
-function tFinish(id){
-  const r = S.timers.run[id], p = tPreset(id) || {t:'Задача'}; delete S.timers.run[id];
-  const day = r.day || key(today()), d = ensureDay(day), min = Math.round(r.dur/60000);
-  if (tItem(p)) d.c[p.item] = 1;
-  if (p.item === 'quran') d.n.quran = (+d.n.quran||0) + min;
-  if (p.tr && !d.tr) d.tr = p.tr;
-  (S.timers.log[day] ||= []).push({id, t:p.t, min, at:Date.now()});
-  return p; }
-function tCheck(){
-  const done = []; for (const id of Object.keys(S.timers.run)){ const r = S.timers.run[id]; if (r && r.st && tRem(r) <= 0) done.push(tFinish(id)); }
-  if (!done.length) return false;
-  save(true); beep(); vib([250,120,250]); toast(`Время вышло ✓ ${done.map(p => tItem(p) ? `«${tItem(p).t}» отмечено` : p.t).join(', ')}`);
-  const ae = document.activeElement; if (!(ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName))) render();
-  return true; }
-function tTick(){
-  if (tCheck()) return;
-  document.querySelectorAll('[data-tl]').forEach(el=>{ const r = S.timers.run[el.dataset.tl]; if (r) el.textContent = fmtT(tRem(r)); });
-  document.querySelectorAll('[data-tring]').forEach(el=>{ const r = S.timers.run[el.dataset.tring]; if (r) el.setAttribute('stroke-dasharray', `${Math.max(0,tRem(r))/r.dur*326.7} 400`); });
-}
-setInterval(tTick, 500);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) tCheck(); });   // вернулся в приложение — закончившийся таймер сразу отмечает пункт
-const TICO = {read:'book', audio:'head', quran:'book', ilm:'mosque', str:'dumb', cardio:'heart', run:'run', walk:'walk'}, AXI = {faith:'crescent', mind:'book', spirit:'flame', body:'dumb'};
-const ic = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`, tIco = p => ic(TICO[p.id] || 'timer');
-function tChip(p){ const r = S.timers.run[p.id];
-  return `<button class="chip btn tchip ${r?(r.st?'run':'pause'):''}" data-act="tgo" data-id="${esc(p.id)}">${r ? `${r.st?'<svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg>':'<svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>'} ${esc(p.t)} <b data-tl="${esc(p.id)}">${fmtT(tRem(r))}</b>` : `<svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg> ${esc(p.t)} · ${p.m} мин`}</button>`; }
+const AXI = {faith:'crescent', mind:'book', spirit:'flame', body:'dumb'};
+const ic = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 function axTools(ax, isT){
   let c = '';
   if (ax === 'body' && isT) c += `<a class="chip btn" href="#path" data-act="ptab" data-t="gym" style="text-decoration:none">${ic('dumb')} Журнал тренировок</a>`;
   if (ax === 'faith') c += `<a class="chip btn" href="#tools" data-act="gotool" data-t="tasbih" style="text-decoration:none"><svg class="ic" aria-hidden="true"><use href="#i-beads"/></svg> Чётки</a><a class="chip btn" href="#tools" data-act="gotool" data-t="qibla" style="text-decoration:none"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg> Кибла</a>`;
   return c ? `<div class="sep"></div><div class="chips">${c}</div>` : ''; }
-function tTimer(){
-  const T = S.timers, run = Object.keys(T.run);
-  let h = '';
-  run.forEach(id=>{ const r = T.run[id], p = tPreset(id) || {t:'Задача', e:'⏱'}, it = tItem(p), ax = it?.ax || 'mind';
-    h += `<div class="card axcard axis-${ax}"><div class="trun"><div class="tring"><svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="52" fill="none" stroke="var(--soft)" stroke-width="11"/><circle data-tring="${esc(id)}" cx="66" cy="66" r="52" fill="none" stroke="var(--a)" stroke-width="11" stroke-linecap="round" stroke-dasharray="${Math.max(0,tRem(r))/r.dur*326.7} 400" transform="rotate(-90 66 66)"/></svg><div class="tt" data-tl="${esc(id)}">${fmtT(tRem(r))}</div></div>
-      <div class="grow" style="min-width:180px"><h2 style="margin-bottom:2px">${tIco(p)} ${esc(p.t)}</h2><div class="muted small">${r.st?'идёт отсчёт':'<svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg> на паузе'} · всего ${Math.round(r.dur/60000)} мин</div>${it?`<div class="muted tiny">Когда дойдёт до нуля, отметится «${esc(it.t)}»</div>`:''}
-      <div class="row" style="margin-top:12px"><button class="btn pri go" data-act="tgo" data-id="${esc(id)}">${r.st?'<svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg> Пауза':'<svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Продолжить'}</button><button class="btn" data-act="treset" data-id="${esc(id)}">Сбросить</button></div></div></div></div>`; });
-  h += `<div class="card"><h2><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg> Задачи с таймером</h2><div>${T.list.map(p=>{ const r = T.run[p.id], it = tItem(p);
-    return `<div class="trow"><span class="temo">${tIco(p)}</span><div class="nm"><b>${esc(p.t)}</b><div class="muted tiny">${it?`засчитает «${esc(it.t)}»`:'без отметки в дне'}</div></div>
-      <div class="tctl"><div class="stepper"><button data-act="tmin" data-id="${esc(p.id)}" data-d="-1" aria-label="меньше">−</button><span>${p.m} мин</span><button data-act="tmin" data-id="${esc(p.id)}" data-d="1" aria-label="больше">+</button></div>
-      <button class="btn ${r?'':'pri'} go" data-act="tgo" data-id="${esc(p.id)}">${r ? (r.st ? '<svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg> <span data-tl="'+esc(p.id)+'">'+fmtT(tRem(r))+'</span>' : '<svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Дальше') : '<svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Старт'}</button>${p.own?`<button class="btn danger" style="padding:6px 10px" data-act="tdel" data-id="${esc(p.id)}">✕</button>`:''}</div></div>`; }).join('')}</div>
-    <div class="muted tiny" style="margin-top:6px">Отвлёкся — нажми «Пауза», потом «Дальше». Пока отсчёт не дошёл до нуля, пункт не засчитан. Можно свернуть или закрыть приложение: время не собьётся.</div></div>`;
-  h += `<div class="card"><h2><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> Своя задача</h2><div class="nums"><label class="f">Название<input class="in" id="t_t" placeholder="Например: заучивание суры"></label><label class="f">Минут<input class="in" id="t_m" type="number" inputmode="numeric" min="1" value="25"></label>
-    <label class="f">Что отметить в дне<select class="in" id="t_i"><option value="">— ничего —</option>${ITEMS_ON().filter(i=>i.id!=='namaz'&&i.id!=='muhasaba').map(i=>`<option value="${i.id}">${esc(i.t)}</option>`).join('')}</select></label></div>
-    <button class="btn pri" style="margin-top:12px" data-act="tadd">Добавить</button></div>`;
-  const lg = T.log[key(today())] || [];
-  h += `<div class="card"><h2>Сегодня по таймеру</h2>${lg.length ? lg.map(x=>`<div class="row" style="padding:5px 0"><span class="done">✓</span><span class="grow">${esc(x.t)}</span><span class="muted small">${x.min} мин · ${new Date(x.at).toTimeString().slice(0,5)}</span></div>`).join('') : '<div class="muted small">Пока ничего. Выбери задачу и нажми «Старт».</div>'}
-    <label class="row" style="margin-top:12px;gap:8px"><input type="checkbox" data-bindc="timers|sound" ${T.sound?'checked':''} style="width:20px;height:20px"> Тихий сигнал по окончании</label>
-    <div class="muted tiny" style="margin-top:6px">Сигнал и вибрация звучат, когда приложение открыто. Если оно было свёрнуто, отметка появится, как только вернёшься. Вибрация есть на Android, на iPhone браузер её не даёт.</div></div>`;
-  return h;
-}
-
 /* ---- чётки ---- */
 const BG = 56; let beadSeq = 0, beadKey = -1;
 const curD = () => S.tasbih.list[S.tasbih.cur] || S.tasbih.list[0];
@@ -3521,7 +3292,6 @@ document.addEventListener('keydown', e=>{
   if (e.code === 'Space' || e.key === 'Enter'){ e.preventDefault(); tbTap(); } });
 window.addEventListener('resize', ()=>{ if (view==='beads'||(view==='tools'&&toolTab==='tasbih'))drawBeads(); });
 document.addEventListener('keydown', e=>{ if (e.key === 'Escape' && townFull){ townFullSet(false); render(); setTimeout(()=>window.dispatchEvent(new Event('resize')), 30); } });
-document.addEventListener('visibilitychange', ()=>{ if (!document.hidden) tCheck(); });
 
 /* ================== ДЕРЕВО ГОДА ================== */
 // Ствол — Вера, корни — Нафс, ветви — Тело, листья — Разум и хорошие дни, плоды — цели года.
@@ -3669,14 +3439,14 @@ function vTree(){
 /* ================== УЧАСТОК И ГОРОД: монеты и стройка ================== */
 // Вся экономика — в ECON, крутить цены только здесь.
 // Расчёт от максимума за год (364 дня; дела Веры монет не дают никогда): 7 пунктов × 10 × 364 = 25 480
-//   + таймер до конца (до 2 в день × 5) ≈ 3 640 + недели без пропусков 52 × 30 = 1 560 + страхи ~20 × 40 = 800 → ≈ 31 500.
+//   + недели без пропусков 52 × 30 = 1 560 и страхи ~20 × 40 = 800.
 // Хороший год (75%+ пунктов) ≈ 22 000 монет. На что их хватает:
 //   свой участок целиком ≈ 11 400 (budget.plot): инструменты 850 + расчистка 300 + дом 7 350 + обстановка 1 500 + двор 1 400
 //   + город: все здания на всех уровнях стоят ≈ 14 200 (budget.town), остаётся ≈ 10 900 плюс бонусы зданий — это около 80% города.
 // Средний год (≈55%) ≈ 15 500: свой участок целиком и треть города.
 const ECON = {
   item:10,                 // за полностью выполненный пункт дня (половина — 5); пункты Веры не считаются
-  timer:5, timerMax:2,     // задача, доведённая таймером до нуля: разные таймеры, не больше 2 в день
+  timer:5, timerMax:2,     // сохранённые бонусы старых версий
   taxK:.25,                // налог города: доля от монет за пункты дня, но не больше числа уровней зданий (devN)
   own:5, ownMax:5,         // «Мои дела»: своё дело на день — 5 монет, в день засчитывается не больше 5 дел
   week:30,                 // неделя без пропусков: каждый день отмечена хотя бы половина «монетных» пунктов
@@ -3754,7 +3524,7 @@ function applyTheme(){
   applyLook();
 }
 // Монеты считаются заново из отметок дней: сняли отметку — монета ушла, поставили снова — вернулась, двойного начисления нет.
-// Дела Веры монет не дают (решение владельца): ни пункты, ни таймеры Корана и уроков.
+// Дела Веры монет не дают (решение владельца): ни пункты, ни занятия Кораном и уроки в старой истории.
 function coins(){
   const tk = key(today()), NF = ['mind','spirit','body'], its = {length: NF.reduce((a,x)=>a+ITEM0[x],0)}, bn = townBonus(), kx = ax => 1 + (bn[ax] + bn.all)/100;   // здания города прибавляют проценты
   const sumD = d => d ? NF.reduce((a,x)=>a+axisScore(d,x)*ITEM0[x],0) : 0, coinD = d => d ? NF.reduce((a,x)=>a+axisScore(d,x)*ITEM0[x]*kx(x),0)*ECON.item : 0;   // свои пункты не раздувают монеты
@@ -4333,7 +4103,7 @@ function vPlot(){
 function coinsCard(C){
   return `<div class="card"><div class="rhead">${CO.replace('class="coin"','class="coin" style="margin:0;font-size:20px"')}<b style="font-size:17px">Откуда монеты</b></div>
       <div class="plist"><div class="g"><span>Пункт дня (Разум, Нафс, Тело) · ${ECON.item}</span><b>${nf(C.items)}</b></div>
-      <div class="g"><span>Таймер доведён до конца · +${ECON.timer} <span class="muted tiny">до ${ECON.timerMax} в день</span></span><b>${nf(C.timers)}</b></div>
+      ${C.timers ? `<div class="g"><span>Бонусы за прежние занятия</span><b>${nf(C.timers)}</b></div>` : ''}
       ${C.bonus > .5 ? `<div class="g"><span class="muted">из них прибавка от зданий города</span><b>${nf(C.bonus)}</b></div>` : ''}
       <div class="g"><span>Мои дела · +${ECON.own} <span class="muted tiny">до ${ECON.ownMax} в день</span></span><b>${nf(C.own)}</b></div>
       <div class="g"><span>Налоги города <span class="muted tiny">${pct(ECON.taxK)}% от дел дня, до ${devN() + distCap() + popTax()} в день</span></span><b>${nf(C.tax)}</b></div>
@@ -4723,24 +4493,23 @@ function howCard(){ const open = !S.settings.howSeen;
       <div class="harr">↓ отмечаешь каждый день</div>
       <div class="hrow"><a class="hbox" href="#today"><b>Сегодня</b><span>дела дня по четырём разделам</span></a></div>
       <div class="hsplit"><div class="hcol"><div class="harr">↓ Разум, Нафс, Тело</div><div class="hbox gold"><b>Монеты</b><span>за отмеченные дела</span></div><div class="harr">↓ тратишь на</div>
-        <div class="hbox"><b>Город · Дом · Участок</b><span>здания, квартал, высотки, комнаты</span></div><div class="harr">↓ город живёт сам</div><div class="hbox"><b>Жители</b><span>растут, если хватает воды, работы, школ; газета и просьбы каждый день</span></div></div>
+        <div class="hbox"><b>Город · Дом · Участок</b><span>здания, квартал, высотки, комнаты</span></div></div>
         <div class="hcol"><div class="harr">↓ Вера</div><div class="hbox faith"><b>Только для себя</b><span>кольцо, серия, процент дня — без монет</span></div><div class="harr">↓ каждый день</div>
         <a class="hbox ${unl() < 3 ? 'locked' : ''}" href="#tree"><b>Дерево года</b><span>Вера — ствол, Нафс — корни, Тело — ветви, Разум — листья</span></a><div class="harr">↓ итоги</div><a class="hbox" href="#way"><b>Путь</b><span>инструменты разделов: намаз, суры, книги, страхи, тренировки</span></a><div class="harr">↓ итоги</div><a class="hbox ${unl() < 2 ? 'locked' : ''}" href="#stats"><b>Итоги</b><span>неделя, месяц, год</span></a></div></div></div></details>`; }
 function vTown(){
-  const Y = townSync(), D = Y.D, X = coins(), T = S.town, B = S.build, L = cityLvl(), nb = nbStages(), gw = goodWeeks(), ids = Object.keys(ECON.town);
-  const nextN = CITY.need[L], prevN = CITY.need[L-1], bon = townBonus(), lvSum = ids.reduce((a,i)=>a+bLvl(i),0), lvAll = ids.reduce((a,i)=>a+ECON.town[i].lv,0);
+  // Население по-прежнему влияет на доход от застройки.
+  if (unl() >= 2) popSync();
+  const {D} = townSync(), X = coins(), T = S.town, B = S.build, L = cityLvl(), nb = nbStages(), gw = goodWeeks(), ids = Object.keys(ECON.town);
+  const nextN = CITY.need[L], bon = townBonus(), lvSum = ids.reduce((a,i)=>a+bLvl(i),0), lvAll = ids.reduce((a,i)=>a+ECON.town[i].lv,0);
   const td = getDay(key(today())), tsc = dayScore(td), left = countedItems(key(today())).filter(i => itemVal(td, i.id) < 1).length;
   let h = `<div class="top"><h1>Город</h1><span class="icon-btn" id="coinBal">${nf(Math.max(0,X.bal))}${CO}</span><a class="icon-btn mob" href="#setup"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg></a></div>`;
   h += `<a class="card daystrip" href="#today"><span class="dsp ${dayKept(td) ? 'ok' : ''}">${pct(tsc)}%</span><span class="grow"><b>${dayKept(td) ? 'День засчитан' : tsc ? 'День идёт' : 'Сегодняшние дела'}</b><span class="tiny muted">${left ? `осталось ${left} из ${ITEMS_ON().length} · ` : 'всё сделано · '}+${nf(X.today)} монет сегодня · серия ${streak()} дн.</span></span><span class="dgo">Отметить →</span></a>`;
   h += unlCard();
-  h += `<div class="card axis-faith citycard"><div class="rhead"><span class="clv">${L}</span><div class="grow"><b style="font-size:18px">${CITY.names[L-1]}</b><div class="tiny muted">уровень города ${L} из 7 · ${MOSQUE_N[L-1].toLowerCase()}</div></div><button class="chip btn" data-act="twn" data-t="mosque">мечеть</button></div>
-    ${L < 7 ? `<div class="bar" style="margin:10px 0 5px"><i style="width:${pct(Math.max(0,Math.min(1,(D-prevN)/(nextN-prevN))))}%"></i></div><div class="tiny muted">До уровня ${L+1} — «${CITY.names[L].toLowerCase()}»: построй или улучши ещё ${Math.max(1,nextN-D)} ур. зданий. Город растёт от застройки, мечеть жители расширяют вместе с ним.</div>` : `<div class="tiny muted" style="margin-top:8px">Высший уровень. Город вырос.</div>`}</div>`;
   const G = gGrid(), gn = t => Object.values(G).filter(x=>x === t).length, TH = {road:'Дорога — 15 монет за клетку. Первая клетка — у нижней улицы, дальше — рядом с другой дорогой.', house:`Жилой дом — 80 монет, ставится рядом с дорогой. Нажми на свой дом ещё раз — надстроишь: два этажа 120, многоэтажка 250 (уровень города 5), высотка 450 (уровень 6), небоскрёб 800 (уровень 7, не больше 3).`, office:'Деловой центр — 300 монет, рядом с дорогой, не больше 4. Стеклянная башня с офисами: +7 к потолку налога.', shop:'Лавка — 120 монет, рядом с дорогой: магазин для 60 жителей и 8 мест работы.', work:'Мастерская — 100 монет, рядом с дорогой: 25 мест работы для жителей.', park:'Сквер — 50 монет, рядом с дорогой: деревья и пруд.', trees:'Деревья — 15 монет, можно где угодно в квартале.', move:townPick ? 'Теперь нажми на пустую клетку — туда и перенесём. Нажми на то же место — отмена.' : 'Нажми на дом, лавку, сквер или деревья, которые хочешь перенести.', del:'Снос возвращает половину цены. Дорогу, у которой что-то стоит, снести нельзя.'};
   if (townBuild) h += `<div class="banner tmove"><b>Стройка квартала.</b> ${TH[townTool]}</div>`;
   if (townMove) h += `<div class="banner tmove">Переставляем: <b>${ECON.town[townMove].n.toLowerCase()}</b>. Нажми на карте другое здание — они поменяются местами. Пустое место будущего здания тоже подходит.<div class="row" style="margin-top:8px"><button class="btn" data-act="tmcancel">Отмена</button></div></div>`;
-  h += `<div class="card" style="padding:8px">${townBuild||townMove?'':ValleyCity.guide()}<div class="townwrap${townFull?' full':''}" id="townwrap"><canvas id="tmap" role="img" aria-label="Карта города. Двигается пальцем, приближается двумя пальцами."></canvas>
+  h += `<div class="card" style="padding:8px"><div class="townwrap${townFull?' full':''}" id="townwrap"><canvas id="tmap" role="img" aria-label="Карта города. Двигается пальцем, приближается двумя пальцами."></canvas>
       <button class="navbtn tfbtn" data-act="tfull" aria-label="${townFull?'Свернуть карту':'Карта на весь экран'}" title="${townFull?'Свернуть карту':'Карта на весь экран'}">${townFull?'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>':'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'}</button>${townBuild ? `<div class="gtools">${DTOOLS.filter(([t])=>!DIST[t] || gOpen(t)).map(([t,n])=>`<button class="chip btn ${townTool===t?'on':''}" data-act="gtool" data-t="${t}">${n}${DIST[t] ? ` · ${DIST[t].p}` : ''}</button>`).join('')}<button class="chip btn on" data-act="gdone">Готово</button></div>` : ''}<div class="tmbtn"><button class="navbtn" data-act="tzoom" data-d="1" aria-label="Крупнее">+</button><button class="navbtn" data-act="tzoom" data-d="-1" aria-label="Мельче">−</button></div></div>
-    <div class="brow2" style="margin-top:8px"><button class="chip btn" data-act="tfly" data-t="plot">${ic('plot')}К участку</button><button class="chip btn" data-act="tfly" data-t="mosque">${ic('mosque')}К мечети</button></div>
     ${!townBuild && todayBuilt().length ? `<button class="chip btn gchip" style="margin-top:8px" data-act="tshow">${ic('town')}Построено сегодня: ${todayBuilt().length} — показать</button>` : ''}
     ${unl() < 4 ? '' : L < 2 ? `<div class="tiny muted" style="margin-top:8px">${ic('lock')}Новый квартал к югу откроется с уровня города 2 — «село».</div>` : townBuild ? '' : `<div style="margin-top:8px"><button class="btn pri" style="width:100%" data-act="gbuild">${ic('town')}Строить квартал</button><span class="tiny muted" style="display:block;margin-top:5px">Новый квартал: ${UP.reduce((a,u)=>a + gn(u), 0)} дом.,${gn('house5')+gn('house9')+gn('tower') ? ` из них ${gn('house5')+gn('house9')+gn('tower')} высок.,` : ''}${gn('office') ? ` ${gn('office')} дел. центр.,` : ''} ${gn('shop')} лав., ${gn('park')} скв., ${gn('road')} клеток дорог · +${distCap()} к потолку налога</span></div>`}
     <div class="tiny muted" style="margin-top:6px">Нажми на любую постройку — откроется её карточка. Кнопка в углу карты разворачивает её на весь экран. ${SEASON_N[curSeason()]}, ${PHASE_N[curPhase()].toLowerCase()}, ${Wx.N[Wx.now().k]}.</div></div>`;
@@ -4753,7 +4522,7 @@ function vTown(){
       <div class="small">Хороших недель: <b>${gw}</b>. Соседи расчищают участки и строятся сами, когда неделя в среднем закрыта на 60% и больше. Построенное не рушится.</div></div>`;
   else if (ECON.town[townSel]) h += `<div class="card selc" id="tsel" style="padding-top:6px;padding-bottom:6px">${bCard(townSel, X, 1).replace('class="tgoal', 'style="border-top:0" class="tgoal')}${TOWN.move.includes(townSel) ? `<div class="row" style="gap:8px;margin:2px 0 6px"><button class="chip btn" data-act="tmove" data-g="${townSel}">${ic('town')}Переставить</button>${S.town.pos && S.town.pos[townSel] ? `<button class="chip btn" data-act="tmback" data-g="${townSel}">Вернуть на своё место</button>` : ''}</div>` : ''}</div>`;
   if(visibleG('money')) h+=officeCard();
-  h += howCard() + (unl() >= 2 ? newsCard() + reqCard() + popCard() : '');
+  h += howCard();
   h += `<div class="kpis pk"><div class="kpi"><div class="v">${ids.filter(i=>bLvl(i)).length}<span class="muted" style="font-size:.6em"> из ${ids.length}</span></div><div class="l">Зданий построено</div></div><div class="kpi"><div class="v">${lvSum}<span class="muted" style="font-size:.6em"> из ${lvAll}</span></div><div class="l">Уровней зданий</div></div><div class="kpi"><div class="v">${nb.filter(s=>s===3).length}<span class="muted" style="font-size:.6em"> из 9</span></div><div class="l">Соседей построились</div></div></div>`;
   const now = ids.filter(i=>bState(i).next).sort((a,b)=>bState(a).cost - bState(b).cost), later = ids.filter(i=>!bState(i).next && !bState(i).max), done = ids.filter(i=>bState(i).max);
   h += `<div class="towngrid"><div><div class="card"><div class="rhead"><b style="font-size:17px">Можно строить сейчас</b><span class="rst">${now.length}</span></div>${now.length ? now.map(i=>bCard(i, X)).join('') : `<div class="small muted" style="margin-top:6px">Всё доступное построено. Новые здания откроет следующий уровень города.</div>`}</div></div><div>`;
@@ -4761,7 +4530,6 @@ function vTown(){
   h += `<div class="card"><div class="rhead"><b style="font-size:17px">Что город уже даёт</b></div>${bl.length ? `<div class="plist">${bl.map(([k,v])=>`<div class="g"><span>${BONUS_T[k][0].toUpperCase() + BONUS_T[k].slice(1)}</span><b>${k==='week' ? '+'+f1(v).replace('.0','') : (k==='mat'?'−':'+') + String(Math.round(v*10)/10).replace('.', ',') + '%'}</b></div>`).join('')}</div>` : `<div class="small muted" style="margin-top:6px">Пока ничего. Школа и библиотека прибавляют монеты за Разум, стадион — за Тело, парк и музей — за Нафс.</div>`}</div>`;
   h += `<div class="card"><div class="rhead"><b style="font-size:17px">Откроется позже</b></div>${[2,3,4,5,6,7].filter(n=>n > L).map(n=>`<div class="tgoal"><div class="prow"><b>Уровень ${n} · ${CITY.names[n-1]}</b></div><div class="tiny muted">${ids.filter(i=>ECON.town[i].L===n).map(i=>ECON.town[i].n).join(', ')}</div></div>`).join('') || `<div class="small muted" style="margin-top:6px">Все здания открыты.</div>`}
     ${later.filter(i=>ECON.town[i].L <= L).length ? `<div class="tiny muted" style="margin-top:8px">Ждут роста города или другой постройки: ${later.filter(i=>ECON.town[i].L <= L).map(i=>ECON.town[i].n.toLowerCase()).join(', ')}.</div>` : ''}${done.length ? `<div class="tiny muted" style="margin-top:6px">Построено полностью: ${done.map(i=>ECON.town[i].n.toLowerCase()).join(', ')}.</div>` : ''}</div>`;
-  if (unl() >= 3) h += giftCard() ;   // лавку мелочей убрали (решение владельца 15.11.2026): мелочи — только подарком дня; купленное остаётся на местах
   h += `<div class="card"><div class="rhead"><b style="font-size:17px">Мой участок</b><span class="rst"><a class="chip btn on" href="#plot" style="text-decoration:none">войти</a></span></div><div class="small muted" style="margin-top:4px">${!B.clear ? 'Пока пустырь: нужна расчистка.' : `Дом: ${STG.filter(s=>B.house[s]).length} из 3 этапов · мечеть: ${STG.filter(s=>B.mosque[s]).length} из 3 · комнат открыто: ${ROOMS.filter(r=>B.open[r.id]).length}`} · соседи: ${T.nb} из ${NB_STEPS} шагов, хороших недель ${gw}.</div></div></div></div>`;
   afterFns.push(()=>TownMap.mount($('#tmap')));
   if (townShowToday){ townShowToday = false; afterFns.push(()=>TownMap.whenReady().then(()=>TownMap.show(todayBuilt()))); }
@@ -4907,11 +4675,25 @@ const TownMap = (()=>{
   const local = e => { const r = M.cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   const unit = (px,py,v) => { const [w,h] = size(); v = v || shown(); return [v.x + (px - w/2)/v.z, v.y + (py - h/2)/v.z]; };   // точка экрана → единицы рисунка
   function zoomAt(px, py, f, ms){ const v = shown(), u = unit(px,py,v), z = clampZ(v.z*f), [w,h] = size(); to({x:u[0] - (px - w/2)/z, y:u[1] - (py - h/2)/z, z}, ms); }
-  // что под пальцем: ближние объекты проверяются первыми, с учётом их высоты
+  // При пересечении границ ближние объекты проверяются первыми.
   const targets = () => [...Object.entries(TOWN.at).map(([id,a])=>[id,a,TOWN.zh[id] ?? 4]), ...TOWN.plots.map(([x,y],i)=>[i===TOWN.own || (i===TOWN.land && S.build.land) ? 'plot' : 'nb', [x,y,x+TOWN.pw,y+TOWN.pd], 3])].sort((a,b)=>(a[0]==='road') - (b[0]==='road') || (b[1][2]+b[1][3])-(a[1][2]+a[1][3]));
   function selRect(id){ return !id ? null : id === 'plot' ? targets().find(t=>t[0]==='plot')[1] : TOWN.at[id] || null; }
   const ground = (px, py) => { const u = unit(px,py), p = (u[0]-TV.OX)/TV.A, q = (u[1]-TV.OY)/TV.Bv; return [(p+q)/2, (q-p)/2]; };
-  function hit(px, py){ const u = unit(px,py); for (const [id,a,zh] of targets()) for (let z=0; z<=zh; z+=.5){ const p = (u[0]-TV.OX)/TV.A, q = (u[1] + z*TV.Zs - TV.OY)/TV.Bv, x = (p+q)/2, y = (q-p)/2; if (x >= a[0]-.4 && x <= a[2]+.4 && y >= a[1]-.4 && y <= a[3]+.4) return id; } return ''; }
+  function hit(px, py){
+    const [x,y] = ground(px,py), lots = targets();
+    // Пустой объём над всей площадью мечети не должен закрывать соседние участки.
+    // Сначала проверяем сам участок, затем фасады и крыши над его границей.
+    for (const [id,a] of lots){
+      if (id !== 'road' && x >= a[0] && x <= a[2] && y >= a[1] && y <= a[3]) return id;
+    }
+    for (const [id,a,zh] of lots){
+      for (let z=0;z<=zh;z+=.5){
+        const dz = z*TV.Zs/(2*TV.Bv);
+        if (x+dz >= a[0]-.4 && x+dz <= a[2]+.4 && y+dz >= a[1]-.4 && y+dz <= a[3]+.4) return id;
+      }
+    }
+    return '';
+  }
   function center(id){ const a = selRect(id) || TOWN.at.mosque, x = (a[0]+a[2])/2, y = (a[1]+a[3])/2; return [TV.OX + (x-y)*TV.A, TV.OY + (x+y)*TV.Bv - (id==='mosque' ? 14 : 4)]; }
   function down(e){ if (!M.ready) return; try { M.cv.setPointerCapture(e.pointerId); } catch(x){} P.set(e.pointerId, local(e)); anim = null; vel = [0,0]; clearTimeout(dT);
     if (P.size === 1){ const p = local(e); drag = {p0:p, p, cam:{...shown()}, t:performance.now(), moved:0}; M.cam = {...drag.cam}; M.cv.classList.add('drag'); }
@@ -4937,7 +4719,6 @@ const TownMap = (()=>{
   setInterval(()=>{ if (M.cv && M.cv.isConnected && M.ready && !document.hidden && curPhase() !== M.ph) build(); }, 60000);   // сменилось время суток
   return { mount, build, hit, M, lifeOn, pop: id => { M.popId = id; }, frames: () => tick.d || 0,
     zoomBy: f => { const [w,h] = size(); zoomAt(w/2, h/2, f, 220); },
-    overview:()=>to({x:TV.cx,y:TV.cy,z:zmin()},520),
     fly: id => {
       const rect=M.cv?.getBoundingClientRect();
       if(rect&&(rect.top<0||rect.bottom>innerHeight-65)&&!townFull)
@@ -5134,7 +4915,7 @@ function homeSVG(room,snapshot=false){
           s += poly(FR(.42+i*.103,z,.42+i*.103+.09,z+hh,.42), col, 'stroke="#3a2d22" stroke-width=".35"') + (b.s === 1 ? line([P(.465+i*.103,.42,z+hh),P(.465+i*.103,.42,z+hh-.12)], '#e0b257', 1.2) : ''); }); });
       put(1.9+.3, s); hot(hbox(.3,0,3.5,.42,2.5), 'books', 'Книжные полки — список книг'); }
     { const c = '#3f6b55'; put(4.4+2.9, box(3.9,2.3,4.9,3.3,0,.42,c) + box(4.72,2.3,4.95,3.3,.42,1.15,c) + box(3.9,2.3,4.75,2.48,.42,.7,sh(c,84)) + box(3.9,3.12,4.75,3.3,.42,.7,sh(c,84)) + poly(FL(3.98,2.52,4.68,3.08,.44), mix(c,'#fff',70)));   // кресло
-      hot(hbox(3.9,2.3,4.95,3.3,1.15), 'read', 'Кресло — таймер чтения'); const lp = XY(5.4,3.6,1.5); put(5.4+3.6, line([P(5.4,3.6,0),P(5.4,3.6,1.5)], '#4a4038', 1.6) + ell(...XY(5.4,3.6,0), 6, 3, '#4a4038') + `<path d="M${n1(lp[0]-8)} ${n1(lp[1]+9)}L${n1(lp[0]-4)} ${n1(lp[1]-3)}h8l4 12z" fill="#ffe2a0"/>`); }
+      hot(hbox(3.9,2.3,4.95,3.3,1.15), 'read', 'Кресло — книги'); const lp = XY(5.4,3.6,1.5); put(5.4+3.6, line([P(5.4,3.6,0),P(5.4,3.6,1.5)], '#4a4038', 1.6) + ell(...XY(5.4,3.6,0), 6, 3, '#4a4038') + `<path d="M${n1(lp[0]-8)} ${n1(lp[1]+9)}L${n1(lp[0]-4)} ${n1(lp[1]-3)}h8l4 12z" fill="#ffe2a0"/>`); }
     { const c = '#8a6240'; let s = box(.15,2.5,1.05,4.5,.72,.8,c) + [[.2,2.55],[.95,2.55],[.2,4.42],[.95,4.42]].map(([x,y])=>line([P(x,y,0),P(x,y,.72)], sh(c,70), 2.4)).join('');   // стол: дневник, а с обстановкой — колба и микроскоп
       s += poly(FL(.35,3.2,.85,3.85,.81), '#fff8ea', 'stroke="#b9ad98" stroke-width=".6"') + line([P(.6,3.2,.81),P(.6,3.85,.81)], '#b9ad98', .8) + line([P(.75,2.75,.81),P(.75,2.75,1.3)], '#4a4038', 1.4) + ell(...XY(.75,2.75,1.3), 6, 3.4, '#ffe2a0');
       if (S.build.furn.mind){ const f = XY(.55,4.2,.81); s += `<path d="M${n1(f[0]-2)} ${n1(f[1]-14)}v6l-5 8h14l-5 -8v-6z" fill="#bfe3ea" stroke="#5a8a94" stroke-width=".8"/><path d="M${n1(f[0]-5)} ${n1(f[1]-3)}h10l2 3h-14z" fill="var(--mind)"/>`; }
@@ -5174,10 +4955,10 @@ function homeSVG(room,snapshot=false){
     h += win(4.2, 5.5) + rugAt(1.8,2.3,3.4,4.3);
     { const st = '#8d949c'; let s = [[.3,1],[.3,3.2],[1.2,1],[1.2,3.2]].map(([x,y])=>line([P(x,y,0),P(x,y,1.75)], st, 3)).join('') + line([P(.3,1,1.7),P(.3,3.2,1.7)], st, 2) + line([P(1.2,1,1.25),P(1.2,3.2,1.25)], st, 2);   // стойка со штангой
       const a = XY(1.2,.6,1.3), b = XY(1.2,3.6,1.3); s += `<path d="M${n1(a[0])} ${n1(a[1])}L${n1(b[0])} ${n1(b[1])}" stroke="#c9cdd3" stroke-width="2.6" stroke-linecap="round"/>` + [[1.2,.85],[1.2,.98],[1.2,3.22],[1.2,3.35]].map(([x,y],i)=>ell(...XY(x,y,1.3), 5, 13, i%3 ? '#2f2f33' : 'var(--body)', 'stroke="#111" stroke-width=".6"')).join('');
-      put(1+3.3, s + box(.45,1.5,1.05,2.7,0,.42,'#3a3a40') + poly(FL(.45,1.5,1.05,2.7,.43), 'var(--body)', 'opacity=".9"')); hot(hbox(.2,.5,1.4,3.7,1.8), 'str', 'Штанга — таймер силовой'); D2.push([1+3.3+.01, 9e9, dot(1.2,2.1,1.55)]); }
-    { const p = XY(4.7,1.3,H), q = XY(4.7,1.3,2.25); put(4.7+1.3, `<path d="M${n1(p[0])} ${n1(p[1])}V${n1(q[1])}" stroke="#4a4038" stroke-width="1.6"/>` + K.cyl(4.7,1.3,.95,2.25,.3,'#a4423a') + dot(4.7,1.3,1.7)); const g = XY(4.7,1.3,.95); hot([[q[0]-16,q[1]-4],[q[0]+16,q[1]-4],[g[0]+16,g[1]+10],[g[0]-16,g[1]+10]].map(v=>n1(v[0])+','+n1(v[1])), 'cardio', 'Груша — таймер кардио'); }
+      put(1+3.3, s + box(.45,1.5,1.05,2.7,0,.42,'#3a3a40') + poly(FL(.45,1.5,1.05,2.7,.43), 'var(--body)', 'opacity=".9"')); hot(hbox(.2,.5,1.4,3.7,1.8), 'str', 'Штанга — журнал силовых тренировок'); D2.push([1+3.3+.01, 9e9, dot(1.2,2.1,1.55)]); }
+    { const p = XY(4.7,1.3,H), q = XY(4.7,1.3,2.25); put(4.7+1.3, `<path d="M${n1(p[0])} ${n1(p[1])}V${n1(q[1])}" stroke="#4a4038" stroke-width="1.6"/>` + K.cyl(4.7,1.3,.95,2.25,.3,'#a4423a') + dot(4.7,1.3,1.7)); const g = XY(4.7,1.3,.95); hot([[q[0]-16,q[1]-4],[q[0]+16,q[1]-4],[g[0]+16,g[1]+10],[g[0]-16,g[1]+10]].map(v=>n1(v[0])+','+n1(v[1])), 'cardio', 'Груша — кардиотренировки'); }
     if (S.build.furn.body || true){ const c = '#3a3a40'; put(4.6+4.2, box(3.7,3.7,5.5,4.5,0,.22,c) + poly(FL(3.8,3.78,5.4,4.42,.23), '#55565c') + line([P(5.4,3.75,.22),P(5.4,3.75,1.2)], '#8d949c', 2.4) + line([P(5.4,4.45,.22),P(5.4,4.45,1.2)], '#8d949c', 2.4) + poly([P(5.4,3.75,1.2),P(5.4,4.45,1.2),P(5.4,4.45,1.45),P(5.4,3.75,1.45)], '#2a2a2e') + line([P(5.4,3.75,1.1),P(4.6,3.75,.95)], '#8d949c', 1.8) + line([P(5.4,4.45,1.1),P(4.6,4.45,.95)], '#8d949c', 1.8) + dot(4.6,4.1,.5));   // дорожка
-      hot(hbox(3.7,3.7,5.5,4.5,1.45), 'run', 'Дорожка — таймер пробежки'); }
+      hot(hbox(3.7,3.7,5.5,4.5,1.45), 'run', 'Дорожка — записать пробежку'); }
     if (!snapshot){ h += poly(WR(.6,1.15,2.8,2.45), '#fff8ea', 'stroke="#6b4a2c" stroke-width="2.4" stroke-linejoin="round"'); const N = nowVals(); [['sq',140],['bp',110],['dl',180],['pu',15]].forEach(([k,g],i)=>{ const v = Math.max(.08, Math.min(1, (N[k]||0)/g)); h += poly(WR(.85+i*.48,1.3,1.15+i*.48,1.3+v*.95), 'var(--body)') + line([P(.8+i*.48,0,2.27),P(1.2+i*.48,0,2.27)], '#c9bfae', 1, 'stroke-dasharray="2 2"'); });   // доска с замерами
       hot(WR(.6,1.15,2.8,2.45), 'meas', 'Доска замеров и рекордов'); h += dot(2.6,0,2.3); }
     if (S.build.furn.body){
@@ -5296,7 +5077,7 @@ function vHome(){
       <div class="card"><div class="rhead"><b style="font-size:17px">Полка</b></div><div class="plist" style="margin-top:6px"><div class="g"><span>Сур выучено</span><b>${lrn} из ${S.suras.length}</b></div><div class="g"><span>Сейчас учу</span><b>${wrk}</b></div><div class="g"><span>Рузба: всего и подряд</span><b>${Rz.n} · ${Rz.cur}</b></div></div>
       <div class="tiny muted" style="margin-top:8px">${cityLvl() >= 5 ? 'Ковры во всю молельную открыты — выбери их в «Ковре».' : 'Ковры во всю молельную откроются, когда город дорастёт до 5-го уровня.'}</div></div>`; }
   else if (room === 'mind'){
-    h += `<div class="card"><div class="rhead"><b style="font-size:17px">Быстрые кнопки</b></div><div class="row" style="margin-top:10px">${q('read','timer','Читать с таймером')}${q('diary','lock','Дневник')}</div></div>` + homeShelf(); }
+    h += `<div class="card"><div class="rhead"><b style="font-size:17px">Быстрые кнопки</b></div><div class="row" style="margin-top:10px">${q('read','book','Книги')}${q('diary','lock','Дневник')}</div></div>` + homeShelf(); }
   else if (room === 'spirit'){ const fd = S.fears.filter(f=>f.done).length, td = getDay(key(today())), done = td && td.c && td.c.fear;
     h += `<div class="card"><div class="rhead"><b style="font-size:17px">Быстрые кнопки</b></div><div class="row" style="margin-top:10px"><button class="btn ${done?'':'pri'}" data-act="hgo" data-t="fear">${ic('flame')}${done ? 'Шаг сегодня сделан ✓' : 'Сделал шаг вопреки страху'}</button>${q('chal','ladder','Лестница страхов')}</div></div>
       <div class="card"><div class="rhead"><b style="font-size:17px">Стена вызовов года</b><span class="rst">${S.bigCh.filter(b=>b.done).length} из ${S.bigCh.length}</span></div>${S.bigCh.map((b,i)=>`<div class="row" style="padding:8px 0;border-top:1px solid var(--line);flex-wrap:nowrap"><span class="grow">${esc(b.t)}${b.done && b.date ? ` <span class="muted tiny">· ${fmtD(parse(b.date))}</span>` : ''}</span><button class="chip btn ${b.done?'on':''}" data-act="bigch" data-i="${i}">${b.done ? 'откован ✓' : 'впереди'}</button></div>`).join('')}
@@ -5321,21 +5102,6 @@ document.addEventListener('click', async e => {
   const el = e.target.closest('[data-act]'); if (!el) return;
   const a = el.dataset.act, k = key(viewDate);
   switch(a){
-    case 'wheelToggle':
-      wayWheelOpen = !wayWheelOpen;
-      if (wayWheelOpen) afterFns.push(()=>$('#lifeDial')?.focus({preventScroll:true}));
-      break;
-    case 'wheelStep': wheelShift(+el.dataset.v); return;
-    case 'wheelSound':
-      S.settings.wheelSound = !S.settings.wheelSound;
-      el.setAttribute('aria-pressed',String(S.settings.wheelSound)); el.classList.toggle('on',S.settings.wheelSound);
-      save(); return;
-    case 'wheelGo': {
-      const area = wheelArea()[2];
-      wayWheelOpen = false;
-      if (Object.hasOwn(AX,area)){ wayTab = area; break; }
-      pathTab = area; location.hash = '#path'; return;
-    }
     case 'familyFocus': familyFocus = el.dataset.id; break;
     case 'familyUnlink': {
       const {parent,child} = el.dataset;
@@ -5433,7 +5199,16 @@ document.addEventListener('click', async e => {
       const day=ensureDay(date);day.sunnaFast=!day.sunnaFast;save(true);break;
     }
     case 'dnext': if (viewDate < today()) viewDate = addD(viewDate,1); break;
-    case 'dtoday': viewDate = today(); break;
+    case 'dtoday': {
+      viewDate = today();
+      const axis=el.dataset.a;
+      if(AXO.includes(axis)){
+        (S.settings.fold ||= {})[axis]=0;
+        afterFns.push(()=>requestAnimationFrame(()=>$('.axcard.axis-'+axis)?.scrollIntoView({block:'start'})));
+        return;
+      }
+      break;
+    }
     case 'quickopen':
       quickIndex = 0; quickOpen = true;
       afterFns.push(()=>$('#quickCard')?.scrollIntoView({block:'nearest'})); break;
@@ -5469,6 +5244,7 @@ document.addEventListener('click', async e => {
     case 'cyclemonth': cycleMonth = Math.min(0,cycleMonth + +el.dataset.v); break;
     case 'cycleday': {
       viewDate = parse(el.dataset.k);
+      (S.settings.fold ||= {}).faith=0;
       afterFns.push(()=>requestAnimationFrame(()=>{ const panel = $('#cycleDay'); if (panel){ panel.open = true; panel.scrollIntoView({block:'center'}); } }));
       return;
     }
@@ -5485,8 +5261,6 @@ document.addEventListener('click', async e => {
       qaG().saum++; S.cycleQada[k] = true; save(true); break;
     case 'tog': { const d = ensureDay(k), c0 = coins().today, r0 = el.getBoundingClientRect(); const id=el.dataset.id,old=d.c[id];undoG('Отметка изменена',()=>{if(old)d.c[id]=old;else delete d.c[id]}); d.c[el.dataset.id] = cycle(d.c[el.dataset.id]||0); if (!d.c[el.dataset.id]) delete d.c[el.dataset.id]; save();
       if (coins().today > c0){ flyFrom = [r0.left + 22, r0.top + 20]; afterFns.push(flyCoin); } break; }
-    case 'nst': { const f = el.dataset.f, st = NUMF[f]; if (!st) return; const d = ensureDay(k), cur = num(d.n[f]), prev = lastNum(f, k); let v = cur == null ? (prev != null ? prev : (+el.dataset.d > 0 ? st[0] : 0)) : cur + (+el.dataset.d)*st[0];
-      d.n[f] = Math.max(0, Math.round(v*Math.pow(10, st[1]))/Math.pow(10, st[1])); save(); break; }
     case 'mst': { const f = el.dataset.k, i = $('#m_' + f), st = MSTEP[f] || (BODY_MEASURES.some(([id])=>id===f) ? .5 : 1); if (!i) return; const prev = latest(f); i.value = i.value === '' ? (prev != null ? prev : st) : Math.max(0, Math.round((+i.value + (+el.dataset.d)*st)*10)/10); return; }
     case 'ctx': { const p = el.dataset.p, v = el.dataset.v, cur = chipSet(getPath(p)), j = cur.indexOf(v); j >= 0 ? cur.splice(j, 1) : cur.push(v); setPath(p, cur.join('; ')); save(); break; }
     case 'cset': { const p = el.dataset.p; setPath(p, getPath(p) === el.dataset.v ? '' : el.dataset.v); save(); break; }
@@ -5535,7 +5309,7 @@ document.addEventListener('click', async e => {
     case 'wgo': { const v = el.dataset.v, t = el.dataset.t; if (v === 'tools') toolTab = t; if (v === 'path') pathTab = t; location.hash = '#' + v; return; }
     case 'axedit': axEdit = el.dataset.a || ''; break;
     case 'itdel': { const it = S.items.find(i => i.id === el.dataset.id && !i.to); if (!it) return; if (!await ask(`Убрать пункт «${esc(it.t)}»? С сегодняшнего дня его не будет. Прошлые дни и отметки сохранятся.`, 'Убрать')) return; const wasMin=minSet().includes(it.id);undoG('Пункт убран',()=>{it.to='';if(wasMin&&!minSet().includes(it.id)&&minSet().length<3)S.settings.minDay=[...minSet(),it.id]});it.to = key(today()); S.settings.minDay = (S.settings.minDay||[]).filter(x => x !== it.id); save(); toast('Пункт убран'); break; }
-    case 'axfold': { const f = S.settings.fold = S.settings.fold || {}; f[el.dataset.a] = f[el.dataset.a] ? 0 : 1; save(); break; }
+    case 'axfold': { const f = S.settings.fold = S.settings.fold || {}; f[el.dataset.a] = f[el.dataset.a] === 0 ? 1 : 0; save(); break; }
     case 'minpick': { const m = minSet(), id = el.dataset.id; if (m.includes(id)) S.settings.minDay = m.filter(x=>x !== id); else if (m.length >= 3){ toast('Не больше трёх — сначала сними один'); return; } else S.settings.minDay = [...m, id]; save(); break; }
     case 'bcyc': { const b = S.books[+el.dataset.i]; b.s = (b.s+1)%3; b.done = b.s===2 ? key(today()) : ''; save(); break; }
     case 'bdel': if (await ask('Удалить книгу из списка?','Удалить')) { S.books.splice(+el.dataset.i,1); save(); } break;
@@ -5624,8 +5398,6 @@ document.addEventListener('click', async e => {
     case 'gtool': townTool = el.dataset.t; townPick = ''; render(); return;
     case 'gdone': townBuild = false; townPick = ''; render(); return;
     case 'tmback': { const g = el.dataset.g, holder = Object.keys(ECON.town).find(id => slotOf(id) === g); if (holder && holder !== g) townSwap(g, holder); else if (S.town.pos) delete S.town.pos[g]; save(); toast('Вернули на своё место ✓'); break; }
-    case 'gogift': { const c = $('#giftCard'); if (c) c.scrollIntoView({block:'center', behavior:'smooth'}); return; }
-    case 'gift': { const t = el.dataset.t; if (!giftAvail() || !giftOffer().includes(t) || !trinkFree(t)) return; const msg = trinkAdd(t); S.gift.p = key(addD(giftBase(), 1)); save(); toast('Подарок: ' + msg); break; }
     case 'tbuy': { const t = el.dataset.t, o = TRINK[t]; if (!o || !trinkFree(t)) return; if (!buy(o.p, `Мелочь: ${o.n.toLowerCase()}`)) return; const msg = trinkAdd(t); save(); toast(msg + ' ✓'); break; }
     case 'hroom': S.home.room = el.dataset.r; homeSlot = ''; homeTry = null; save(); break;
     case 'roomSnapshot': await openRoomSnapshot(el.dataset.r); return;
@@ -5638,12 +5410,17 @@ document.addEventListener('click', async e => {
     case 'shelfFilter': if (!Object.hasOwn(SHELF_FILTERS,el.dataset.v)) return; shelfFilter = el.dataset.v; homeBook = null; break;
     case 'shelfBook': homeBook = S.books[+el.dataset.i] || null; afterFns.push(()=>$('#shelfBookTitle')?.focus()); break;
     case 'hbadd': { const t = $('#hb_t').value.trim(); if (!t) return toast('Впиши название'); homeBook = {st:0, ax:'mind', t, s:0, idea:'', done:''}; S.books.push(homeBook); shelfFilter = 'all'; save(); toast('Книга на полке'); break; }
-    case 'hgo': { const t = el.dataset.t, go = (h2, f) => { if (f) f(); location.hash = h2; }, tm = id => { if (tPreset(id) && !S.timers.run[id]){ tToggle(id); toast('Таймер пошёл'); } toolTab = 'timer'; location.hash = '#tools'; };
+    case 'hgo': { const t = el.dataset.t, go = (h2, f) => { if (f) f(); location.hash = h2; };
       if (t === 'tasbih' || t === 'qibla') return go('#tools', () => { toolTab = t; });
       if (t === 'suras') return go('#path', () => { pathTab = 'suras'; }); if (t === 'chal') return go('#path', () => { pathTab = 'fears'; }); if (t === 'meas') return go('#path', () => { pathTab = 'measures'; });
       if (t === 'own') return go('#today', () => { viewDate = today(); setTimeout(()=>{ const c = $('#ownCard'); if (c) c.scrollIntoView({block:'center', behavior:'smooth'}); }, 120); });
       if (t === 'shop') return go('#town', () => { setTimeout(()=>{ const c = $('#trinkCard'); if (c) c.scrollIntoView({block:'start', behavior:'smooth'}); }, 160); });
-      if (t === 'diary') return go('#diary'); if (t === 'read' || t === 'str' || t === 'cardio' || t === 'run') return tm(t);
+      if (t === 'diary') return go('#diary');
+      if (t === 'read') return go('#path', () => { pathTab = 'books'; });
+      if (t === 'str' || t === 'cardio' || t === 'run') return go('#path', () => {
+        pathTab = 'gym';
+        gxAnchor = t === 'str' ? 'training' : 'cardio';
+      });
       if (t === 'books'){ const c = $('#hbooks'); if (c) c.scrollIntoView({block:'start', behavior:'smooth'}); return; }
       if (t === 'fear'){ const d = ensureDay(key(today())); if (d.c.fear === 1) return toast('Шаг сегодня уже отмечен'); d.c.fear = 1; save(); toast('Шаг вопреки страху отмечен'); break; }
       return; }
@@ -5664,9 +5441,6 @@ document.addEventListener('click', async e => {
       const T = S.town; T.cr[g] = Math.max(0, (T.cr[g]||0) - bFull(g, st.next)); T.bld[g] = st.next; townSel = g; save(); toast(st.next === 1 ? `${o.n} — построено ✓` : `${o.n} — уровень ${st.next} ✓`); break; }
     case 'tfull': townFullSet(!townFull); render(); setTimeout(()=>window.dispatchEvent(new Event('resize')), 30); return;
     case 'tzoom': TownMap.zoomBy(+el.dataset.d > 0 ? 1.6 : 1/1.6); return;
-    case 'tfly': TownMap.fly(el.dataset.t); return;
-    case 'reqskip': { const r = S.town.req; if (r && !r.done){ r.skip = 'no'; save(); toast('Хорошо. Новая просьба — завтра'); } break; }
-    case 'tpick': { const g = el.dataset.g; townSel = g; TownMap.fly(g); render(); setTimeout(()=>{ const c = $('#tsel'); if (c) c.scrollIntoView({block:'nearest', behavior:'smooth'}); }, 50); return; }
     case 'tod': S.settings.tod = el.dataset.v; save(); break;
     case 'wx': S.settings.weather = el.dataset.v; save(); break;
     case 'life': S.settings.life = S.settings.life === false; save(); break;
@@ -5699,13 +5473,6 @@ document.addEventListener('click', async e => {
     case 'calm': calOff += +el.dataset.d; break;
     case 'hadj': S.settings.hijriAdj = +el.dataset.v; for (const k in hijC) delete hijC[k]; save(); break;
     case 'gotool': toolTab = el.dataset.t; return;
-    case 'tgo': tToggle(el.dataset.id); break;
-    case 'treset': if (await ask('Сбросить таймер? Это время не засчитается.','Сбросить')) { delete S.timers.run[el.dataset.id]; save(true); } break;
-    case 'tmin': { const p = tPreset(el.dataset.id); if (!p) return; const up = +el.dataset.d > 0;
-      p.m = up ? (p.m < 10 ? p.m+1 : p.m+5) : (p.m <= 10 ? Math.max(1, p.m-1) : p.m-5); p.m = Math.min(p.m, 600); save(); break; }
-    case 'tadd': { const t = $('#t_t').value.trim(), m = Math.round(+$('#t_m').value); if (!t) return toast('Впиши название'); if (!(m >= 1)) return toast('Сколько минут?');
-      S.timers.list.push({id:'u'+Date.now().toString(36), e:'⏱', t, m:Math.min(m,600), item:$('#t_i').value, own:true}); save(); toast('Добавлено'); break; }
-    case 'tdel': if (await ask('Удалить эту задачу из списка?','Удалить')) { const id = el.dataset.id; S.timers.list = S.timers.list.filter(p=>p.id!==id); delete S.timers.run[id]; save(); } break;
     case 'tbtap': tbTap(); return;
     case 'tbsound': S.settings.beadSound=!S.settings.beadSound; if(S.settings.beadSound)beadClick(false);save();break;
     case 'tbundo': tbUndo(); return;
@@ -6268,7 +6035,7 @@ function undoG(label,fn){
   gxUndoTimer=setTimeout(()=>el.remove(),8500);
 }
 function growthPrefs(){
-  return `<div class="card"><h2>Что показывать в «Сегодня»</h2>${Object.entries({money:'Достаток и бизнес-центр в городе',control:'Самоконтроль',goals:'Цели над задачами',quick:'Быстрая запись'}).map(([k,t])=>`<label class="row"><input type="checkbox" data-gpref="${k}" ${visibleG(k)?'checked':''}>${t}</label>`).join('')}${hintG('Скрытые записи сохраняются. Открыть их можно в «Пути» и «Итогах».')}</div>`;
+  return `<div class="card"><h2>Что показывать в «Сегодня»</h2>${Object.entries({money:'Достаток и бизнес-центр в городе',control:'Самоконтроль',goals:'Цели над задачами'}).map(([k,t])=>`<label class="row"><input type="checkbox" data-gpref="${k}" ${visibleG(k)?'checked':''}>${t}</label>`).join('')}${hintG('Скрытые записи сохраняются. Открыть их можно в «Пути» и «Итогах».')}</div>`;
 }
 function wayExtras(a){
  const data={body:[['bio','Сон и энергия'],['gym:food','Питание'],['gym:progress','Аналитика'],['gym:cardio','Кардио'],['measure','Замеры']],spirit:[['control','Самоконтроль'],['bio','Наблюдения']],mind:[['money','Достаток'],['bio','Работа и блог']],faith:[]}[a];
@@ -6282,7 +6049,7 @@ const gxFields=[
 function bioForm(k){
  const d=gxDaily(k),n=getDay(k)?.n||{};
  return gxForm('bio',gxField('date','Дата пробуждения',k,'date','required max="'+gxToday()+'"')+
- `<div class="gxGrid">${gxField('bed','Лёг',d.bed,'time')}${gxField('wake','Встал',d.wake,'time')}${gxField('sleep','Сон, ч',n.sleep,'number','max="24"')}${gxField('pages','Страницы',n.pages)}${gxField('weight','Вес, кг',n.weight)}${gxField('steps','Шаги, тыс.',n.steps)}</div>`+
+ `<div class="gxGrid">${gxField('bed','Лёг',d.bed,'time')}${gxField('wake','Встал',d.wake,'time')}${gxField('sleep','Сон, ч',n.sleep,'number','max="24"')}${gxField('pages','Страницы',n.pages)}${gxField('quran','Коран, мин',n.quran,'number','max="1440"')}${gxField('weight','Вес, кг',n.weight)}${gxField('steps','Шаги, тыс.',n.steps)}</div>`+
  hintG('При изменении времени сон считается автоматически. Можно поправить длительность вручную. Пустое поле означает отсутствие записи.')+
  `<div class="gxGrid">${gxFields.filter(([id])=>!growth().prefs.off?.includes(id)).map(([id,t,max])=>gxField(id,t,d[id],'number',`max="${max||1e9}" ${max===5?'onchange="if(this.value && +this.value<1)this.value=1"':''}`)).join('')}</div>`)+gxFold('Выбрать показатели',gxFields.map(([id,t])=>`<label class="row"><input type="checkbox" style="width:auto" data-gfield="${id}" ${growth().prefs.off?.includes(id)?'':'checked'}>${t}</label>`).join('')+hintG('Изменения видны при следующем открытии.'));
 }
@@ -6664,7 +6431,7 @@ document.addEventListener('submit',async e=>{
   const n=ensureDay(gxDate).n,d=g.daily[gxDate]||={};
   for(const [id,value] of Object.entries(v)){
    if(id==='date')continue;
-   const obj=['sleep','pages','weight','steps'].includes(id)?n:d;
+   const obj=['sleep','pages','weight','steps','quran'].includes(id)?n:d;
    if(value==='')delete obj[id];else obj[id]=['bed','wake'].includes(id)?value:+value;
   }
  }
@@ -6706,7 +6473,7 @@ document.addEventListener('submit',async e=>{
   // приложение на экране «Домой» было установлено с адресом #today — теперь первым открывается город (один раз за запуск)
   if ((matchMedia('(display-mode: standalone)').matches || navigator.standalone) && location.hash === '#today' && !sessionStorage.getItem('opened')) history.replaceState(null, '', '#town');
   try { sessionStorage.setItem('opened', '1'); } catch(e){}
-  route(); tCheck();
+  route();
   // Офлайн-режим (PWA): только по https или на localhost. При открытии файла двойным щелчком (file://) ничего не делаем.
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost','127.0.0.1'].includes(location.hostname)))
   {

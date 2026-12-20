@@ -11,15 +11,17 @@ const Horizon=(()=>{
    const n=prNext();
    return '<span>'+ic('mosque')+'</span><div>'+(n.tom?'Завтра':'Следующий намаз')+'<strong>'+PR_N[n.id]+'</strong></div><b>'+hm(n.at)+'</b> ›';
  }
- function dashboard(day,k,active){
-   const scores={},counts={};
-   AXO.forEach(a=>{
-     const its=active.filter(i=>i.ax===a);
-     scores[a]=day?axisScore(day,a):0;
-     counts[a]=its.length?its.filter(i=>itemVal(day,i.id)>=1).length+' / '+its.length:'—';
-   });
+ function dashboard(day){
    const p=pct(dayScore(day));
-   return '<div class="sumday"><span>Прогресс дня</span><strong>'+p+'%</strong><i><em style="width:'+p+'%"></em></i></div>'+circles(scores,counts);
+   const legend=AXO.map(a=>{
+     const v=day?pct(axisScore(day,a)):0;
+     return `<button type="button" class="axis-${a}" data-orbit="${a}" aria-label="${AX[a].n} · задачи выполнены на ${v}%">
+       <span class="dot"></span><span class="ln">${AX[a].n}</span>
+       <span class="bar"><i style="width:${v}%"></i></span><b>${v}%</b>
+     </button>`;
+   }).join('');
+   return `<div class="sumday"><span>Прогресс дня</span><strong>${p}%</strong><i><em style="width:${p}%"></em></i></div>
+     <div class="rings">${ringsSVG(day)}<div class="legend">${legend}</div></div>`;
  }
  function faith(){
    const k=key(today()),day=getDay(k),K=khG(),pt=prayTimes(today());
@@ -64,6 +66,14 @@ const Horizon=(()=>{
    }
    if(route==='diary'){main.querySelector('#diaryLeaf')?.classList.add('paperPage');JournalMonth.attach(main)}
  }
+ document.addEventListener('keydown',e=>{
+   if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-act=axfold]')){
+     e.preventDefault();
+     const a=e.target.dataset.a;
+     e.target.click();
+     document.querySelector('.axcard.axis-'+a+' .axh')?.focus({preventScroll:true});
+   }
+ });
  document.addEventListener('click',e=>{
    const b=e.target.closest('[data-orbit],[data-fpray]');if(!b)return;
    if(b.hasAttribute('data-fpray')){
