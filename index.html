@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="ihsan-version" content="v79">
+<meta name="ihsan-version" content="v80">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#15140f">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -187,6 +187,43 @@ main{zoom:var(--fz,1)} #townwrap{zoom:calc(1 / var(--fz,1))} #ev .evsheet{zoom:v
 @media (max-width:360px){.pradj{grid-template-columns:1fr} .rhead{flex-wrap:wrap;row-gap:6px} .rhead .rst{flex-wrap:wrap}}
 .khbig{display:flex;align-items:baseline;gap:10px} .khbig b{font-size:30px} .qrow{padding:10px 0;border-top:1px solid var(--line)} .fafter{display:flex;flex-wrap:wrap;gap:4px} .fafter .chip{min-width:34px;padding:3px 8px;justify-content:center}
 .moodrow{display:grid;grid-template-columns:repeat(5,1fr);gap:4px} .mood{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);font-size:11.5px;color:var(--muted);cursor:pointer} .mood i{width:18px;height:18px;border-radius:50%;background:color-mix(in srgb,var(--mc) 35%,var(--card));border:2px solid var(--mc)} .mood.on{border-color:var(--mc);color:var(--ink);font-weight:650;background:color-mix(in srgb,var(--mc) 12%,var(--card))} .mood.on i{background:var(--mc)}
+#gx:has(#trainingHistory){height:min(790px,calc(94dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+#gx:has(#trainingHistory) header button{white-space:nowrap;flex-shrink:0}
+#trainingHistory{touch-action:manipulation;font-variant-numeric:tabular-nums;--whLift:#288976;--whCardio:#d78c37}
+#trainingHistory .fdDate input{margin:0;font-size:16px}
+#trainingHistory .fdDate label{border-bottom:1px dashed var(--line);font-size:17px}
+.whHint{text-align:center;color:var(--muted);font-size:12px;margin:6px 0 12px}
+.whTabs{display:grid;grid-template-columns:0.72fr 1.15fr 1.05fr 1.05fr;gap:3px;border-radius:12px;background:var(--soft);padding:3px}
+.whTabs button,.whWeek button,.whBar{font-size:13px;font-weight:550;min-width:0;background:none;color:inherit;border:0;padding:0}
+.whTabs button{border-radius:9px;min-height:37px}
+.whTabs [aria-pressed=true]{background:var(--pri,var(--ink));color:var(--onpri,var(--card))}
+.whWeek{display:flex;align-items:center;justify-content:center;gap:12px;font-size:13px}
+.whWeek button{width:42px;height:40px;font-size:22px}
+.whWeek button:disabled{opacity:.3}
+.whPlot{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));user-select:none}
+.whBar{display:grid;justify-items:center;gap:2px;font-size:12px;line-height:16px;min-width:0;padding:4px 0;border-radius:10px}
+.whBar[aria-pressed=true]{background:var(--soft);box-shadow:inset 0 0 0 1px var(--whLift)}
+.whBar>b{font-size:14px}
+.whTrack{width:100%;height:90px;display:flex;justify-content:center;align-items:flex-end;border-bottom:1px solid var(--line);background:repeating-linear-gradient(0deg,transparent 0 29px,var(--line) 29px 30px)}
+.whTrack i{width:48%;max-width:34px;min-height:2px;border-radius:5px 5px 0 0;background:linear-gradient(to top,var(--whLift) var(--split),var(--whCardio) var(--split))}
+.whKey{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:7px 0}
+.whKey i{width:10px;height:10px;border-radius:3px;background:var(--whLift)}
+.whKey i+i{background:var(--whCardio);margin-left:7px}
+.whStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;background:var(--soft);border-radius:12px;padding:10px 0;font-size:12px;margin:10px 0}
+.whStats>div+div{border-left:1px solid var(--line)}
+.whStats b{display:block;font-size:17px;margin-top:3px}
+.whTitle{font-size:14px;font-weight:650;margin:14px 0 6px}
+.whRows{border-collapse:collapse;table-layout:fixed;width:100%;font-size:14px}
+.whRows th,.whRows td{font-weight:500;padding:8px 0 8px 3px;text-align:right;border-bottom:1px solid var(--line)}
+.whRows thead th{color:var(--muted);font-size:12px}
+.whRows th:first-child{text-align:left;width:44%;padding-left:0}
+.whRows tbody th{font-weight:600}
+.whSession{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:14px;margin:11px 0}
+.whSession small{display:block;color:var(--muted)}
+.whSession b{flex:none}
+.whDetail>small{display:block;font-size:12px;line-height:1.45;margin-top:12px}
+@media(max-width:360px){.whBar,.whStats,.whTabs button{font-size:11px}.whTitle,.whRows{font-size:13px}.whRows th:first-child{width:40%}.whStats b{font-size:15px}}
+@media(prefers-reduced-motion:no-preference){.whDetail{animation:whShow .16s ease-out}@keyframes whShow{from{opacity:.55;transform:translateY(4px)}}}
 #strengthDay{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;scroll-margin:20px}
 #strengthDay>.btn,#strengthForm details .btn{width:100%;margin-top:10px}
 .strengthMetrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
@@ -704,12 +741,12 @@ body{background:var(--pat,none) fixed, radial-gradient(1100px 480px at 50% -180p
 #gxUndo{position:fixed;bottom:calc(85px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:120;background:var(--ink);color:var(--card);padding:12px 20px;border:0;border-radius:25px;white-space:nowrap}
 
 </style>
-<link rel="stylesheet" href="./valley.css?v=79"><link rel="stylesheet" href="./horizon.css?v=79">
+<link rel="stylesheet" href="./valley.css?v=80"><link rel="stylesheet" href="./horizon.css?v=80">
 </head>
 <body>
-<script src="./horizon.js?v=79"></script>
-<script src="./valley.js?v=79"></script>
-<script src="./valley-city.js?v=79"></script>
+<script src="./horizon.js?v=80"></script>
+<script src="./valley.js?v=80"></script>
+<script src="./valley-city.js?v=80"></script>
 <div class="app">
   <aside id="side"></aside>
   <main id="main"></main>
@@ -6474,8 +6511,136 @@ function groupFilter(G){
  if(!G.ex.includes(gymSel)||gxFolder&&folderOf(gymSel)!==gxFolder)gxFolder='';
  return gxSelect('groupFilter','Группа упражнений',[['','Все упражнения'],...folderList().filter(t=>G.ex.some(e=>folderOf(e)===t)).map(t=>[t,t])],gxFolder);
 }
+// История читает обе части дневника за одну дату. Шаги за день в расход тренировок не входят.
+function workoutHistoryDay(k){
+  const gym=gymG(), rows=gym.log[k]||[], sessions=gym.activity?.[k]||[];
+  const totals=strengthTotals(k), activity=activitySummary(k);
+  const missingTime=rows.length>0&&!strengthEntries(k).length, hasWeight=activity.weight>0;
+  const minutes=sessions.reduce((sum,e)=>sum+Number(e.minutes),0);
+  const calories=sessions.length&&hasWeight&&!missingTime?Math.round(activity.gymKcal+activity.cardio):null;
+  return {k,rows,sessions,activity,totals,minutes,calories,missingTime,hasWeight};
+}
+function workoutHistoryChart(days,selected,metric){
+  const kcal=metric==='calories';
+  const values=days.map(d=>kcal?d.calories:d.rows.length?d.totals[metric]:null);
+  const max=Math.max(1,...values);
+  const units={calories:'ккал',volume:'кг',sets:'подх.',reps:'повт.'};
+  const bars=days.map((d,i)=>{
+    const date=parse(d.k), n=values[i];
+    const short=n==null?(d.rows.length||d.sessions.length?'…':'—'):n>=10000?gxNum(Math.round(n/100)/10)+'к':gxNum(Math.round(n));
+    const alt=n==null?(short==='…'?'нет данных для расчёта':'нет записей'):gxNum(n)+' '+units[metric];
+    const lift=kcal&&n?d.activity.gymKcal/(d.activity.gymKcal+d.activity.cardio):1;
+    return `<button type="button" class="whBar" aria-label="${fmtD(date)}, ${alt}" aria-pressed="${d.k===selected}" data-day="${d.k}">
+      <span>${short}</span><span class="whTrack">${n==null?'':`<i style="height:${n/max*100}%;--split:${100*lift}%"></i>`}</span>
+      <span>${DN[(date.getDay()+6)%7]}</span><b>${date.getDate()}</b></button>`;
+  }).join('');
+  return `<div class="whPlot">${bars}</div><div class="whKey">${kcal?'<i></i>Силовые <i></i>Кардио · ккал':''}
+    ${bars.includes('…')?'<span>… нет данных</span>':''}</div>`;
+}
+function workoutHistoryDetails(d){
+  const {rows,sessions,totals,minutes,calories,activity}=d;
+  if(!rows.length&&!sessions.length)return '<p class="gxHint">За этот день тренировок в журнале нет. Нажми на столбец или выбери дату.</p>';
+  const totalTime=minutes&&!d.missingTime?(sessions.some(s=>s.estimate)?'≈ ':'')+gxNum(minutes):'—';
+  const stats=[['Время, мин',totalTime],['Объём, кг',rows.length?gxNum(totals.volume):'—'],['Расход, ккал',calories==null?'—':'≈ '+gxNum(calories)]];
+  const note=d.missingTime?'Нет длительности силовой. Общий расход за тренировку неизвестен.':!d.hasWeight?'Нет данных о весе тела для расчёта расхода.':'';
+  return `<div class="whStats">${stats.map(([label,n])=>`<div>${label}<b>${n}</b></div>`).join('')}</div>
+    ${note?hintG(note):''}
+    ${rows.length?`<div class="whTitle">${totals.moves} ${plural(totals.moves,'упражнение','упражнения','упражнений')} · ${totals.sets} ${plural(totals.sets,'подход','подхода','подходов')} · ${totals.reps} ${plural(totals.reps,'повтор','повтора','повторов')}</div>
+    <table class="whRows"><thead><tr><th>Упражнение</th><th>Вес, кг</th><th>Подх.</th><th>Повт.</th></tr></thead>
+    <tbody>${rows.map(x=>`<tr><th scope="row">${esc(x.e)}</th><td>${+x.w?gxNum(x.w):'свой'}</td><td>${gxNum(x.s)}</td><td>${gxNum(x.r)}</td></tr>`).join('')}</tbody></table>`:''}
+    ${sessions.map(e=>{
+      const title=ACTIVITY_TYPES[e.type]?.[0]||'Активность';
+      const duration=(e.estimate?'≈ ':'')+gxNum(e.minutes)+' мин';
+      const energy=d.hasWeight?'≈ '+gxNum(Math.round(entryBurn(e,activity.weight)))+' ккал':'—';
+      return `<div class="whSession"><span>${esc(title)}<small>${duration}${e.distance?' · '+gxNum(e.distance)+' км':''}</small></span><b>${energy}</b></div>`;
+    }).join('')}
+    <small class="muted">${rows.length?'Повторы указаны за подход. ':''}Расход за тренировки указан без дневных шагов и расхода в покое.</small>`;
+}
+function openWorkoutHistory(){
+  const gym=gymG(), todayKey=gxToday();
+  const dates=[...new Set([...Object.keys(gym.log),...Object.keys(gym.activity||{})])].filter(k=>
+    planDate(k)&&k<=todayKey&&(gym.log[k]?.length||gym.activity?.[k]?.length)).sort();
+  const shift=(k,n)=>key(addD(parse(k),n));
+  let selected=dates.at(-1)||todayKey, end=todayKey, metric='calories';
+  const choices=[['calories','Ккал'],['volume','Объём, кг'],['sets','Подходы'],['reps','Повторы']];
+  panelG('История тренировок','<section id="trainingHistory"></section>');
+  const root=gx.querySelector('#trainingHistory');
+  if(!dates.length){
+    root.innerHTML=hintG('В журнале пока нет тренировок. Здесь появятся записанные упражнения и кардио.');
+    return;
+  }
+  function show(k){
+    if(!k||k>todayKey||!planDate(k))return;
+    selected=k;
+    if(k<shift(end,-6)||k>end){
+      const offset=Math.round((parse(todayKey)-parse(k))/86400000);
+      end=shift(todayKey,-7*Math.floor(offset/7));
+    }
+    const days=Array.from({length:7},(_,i)=>workoutHistoryDay(shift(end,i-6)));
+    const day=days.find(d=>d.k===selected);
+    const previous=dates.filter(d=>d<k).at(-1), next=dates.find(d=>d>k);
+    const arrow=(target,name,symbol)=>`<button type="button" class="navbtn" aria-label="${name}" data-day="${target||''}" ${target?'':'disabled'}>${symbol}</button>`;
+    const date=parse(k), from=parse(days[0].k),to=parse(end);
+    const range=(from.getMonth()===to.getMonth()?from.getDate():fmtD(from))+' – '+fmtD(to);
+    root.innerHTML=`<div class="fdDate">
+      ${arrow(previous,'Предыдущая тренировка','‹')}
+      <label>${fmtD(date)} ${date.getFullYear()}<input aria-label="Дата тренировки" type="date" value="${k}" max="${todayKey}"></label>
+      ${arrow(next,'Следующая тренировка','›')}</div>
+      <div class="whHint">Смахни или выбери день на графике</div>
+      <div class="whTabs">${choices.map(([id,t])=>`<button type="button" data-metric="${id}" aria-pressed="${metric===id}">${t}</button>`).join('')}</div>
+      <div class="whWeek">
+       <button type="button" aria-label="На неделю назад" data-week="-7" ${days[0].k<=dates[0]?'disabled':''}>‹</button>
+       <span>${range}</span>
+       <button type="button" aria-label="На неделю вперёд" data-week="7" ${end>=todayKey?'disabled':''}>›</button>
+      </div>
+      ${workoutHistoryChart(days,k,metric)}
+      <div class="whDetail" aria-live="polite">${workoutHistoryDetails(day)}</div>`;
+    gx.scrollTop=0;
+  }
+  root.onclick=e=>{
+    const button=e.target.closest('button');
+    if(!button||button.disabled)return;
+    const {day,week,metric:id}=button.dataset;
+    if(day)show(day);
+    if(id){metric=id;show(selected)}
+    if(week){
+      const target=shift(end,+week);
+      end=target>todayKey?todayKey:target;
+      show(dates.filter(d=>d>=shift(end,-6)&&d<=end).at(-1)||end);
+    }
+    if(!e.detail){
+      const el=id?root.querySelector('[data-metric="'+id+'"]'):root.querySelector('.whBar[aria-pressed=true]');
+      el?.focus({preventScroll:true});
+    }
+  };
+  root.onchange=e=>{
+    if(e.target.type!=='date')return;
+    const k=e.target.value;
+    if(!planDate(k)||k>todayKey)e.target.value=selected;
+    else show(k);
+  };
+  let start;
+  root.ontouchstart=e=>{start=e.touches.length===1&&!e.target.closest('input')?e.touches[0]:null};
+  root.ontouchcancel=()=>{start=null};
+  root.addEventListener('touchmove',e=>{
+    if(!start||e.touches.length!==1){start=null;return}
+    const dx=Math.abs(e.touches[0].clientX-start.clientX),dy=Math.abs(e.touches[0].clientY-start.clientY);
+    if(Math.max(dx,dy)<12)return;
+    if(dx<dy*1.6){start=null;return}
+    if(e.cancelable)e.preventDefault();
+  },{passive:false});
+  root.addEventListener('touchend',e=>{
+    const first=start,last=e.changedTouches[0];start=null;
+    if(!first||last.identifier!==first.identifier)return;
+    const dx=last.clientX-first.clientX,dy=last.clientY-first.clientY;
+    if(Math.abs(dx)<55||Math.abs(dx)<1.6*Math.abs(dy))return;
+    if(e.cancelable)e.preventDefault();
+    show(dx>0?dates.filter(d=>d<selected).at(-1):dates.find(d=>d>selected));
+  },{passive:false});
+  show(selected);
+}
 function gymLinks(){
- return '<div class="gxSticky wrap">'+[['training','Силовые'],['cardio','Кардио'],['food','Питание'],['progress','Аналитика'],['library','Упражнения']].map(([id,t])=>gxButton('gym:'+id,t)).join('')+gxButton('bio','Сон')+'</div>';
+ return '<div class="gxSticky wrap">'+gxButton('gym:training','Силовые')+gxButton('workouts','История')+[['cardio','Кардио'],['food','Питание'],['progress','Аналитика'],['library','Упражнения']].map(([id,t])=>gxButton('gym:'+id,t)).join('')+gxButton('bio','Сон')+'</div>';
 }
 function jumpGym(dest){
  gxAnchor='';
@@ -6782,6 +6947,7 @@ function gxAction(action){
  const finish=()=>{gx.close();save(true);render()};
  switch(cmd){
  case 'close':gx.close();return;
+ case 'workouts':openWorkoutHistory();return;
  case 'strength':strengthPanel(a,i);return;
  case 'esttime':strengthInput(gx.querySelector('#strengthForm'),true);return;
  case 'energy':fdEnergyPanel(a);return;
