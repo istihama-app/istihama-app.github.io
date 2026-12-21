@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="ihsan-version" content="v80">
+<meta name="ihsan-version" content="v81">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#15140f">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -740,13 +740,63 @@ body{background:var(--pat,none) fixed, radial-gradient(1100px 480px at 50% -180p
 .gxMuscles .bar i{background:var(--body)}
 #gxUndo{position:fixed;bottom:calc(85px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:120;background:var(--ink);color:var(--card);padding:12px 20px;border:0;border-radius:25px;white-space:nowrap}
 
+
+.nxBanner{--pine:#10312c;--fern:#125345;--sun:#f6d189;--sky:#387266;position:relative;isolation:isolate;border-radius:17px;overflow:hidden;padding:18px 16px;min-height:110px;display:flex;align-items:center;margin-bottom:12px}
+.nxBanner svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.nxBanner span{font:normal 26px/1.05 Georgia,serif;color:#fff4db;max-width:71%;overflow-wrap:anywhere}
+.nxBanner small{display:block;color:#ffdc94;font:600 11px/1.2 system-ui;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.nxBox{padding:13px;border:1px solid var(--line);border-radius:16px;margin:12px 0;overflow-wrap:anywhere;background:var(--card)}
+.nxBox h3{margin:0 0 7px;font-size:16px}
+.nxLine{display:flex;align-items:center;justify-content:space-between;gap:7px;width:100%;border:0;border-bottom:1px solid var(--line);padding:11px 0;background:none;color:var(--ink);font:inherit;font-size:14px;text-align:left;overflow-wrap:anywhere}
+.nxLine b{max-width:52%;text-align:right;color:var(--good)}
+.nxLine span{flex:1}
+.nxLine .gxHint{margin:4px 0 0}
+.nxTabs,.nxAyat{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.nxTabs .btn,.nxAyat .btn{flex:auto;font-size:13px;padding:9px 10px}
+.nxAyat{max-height:270px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(57px,1fr))}
+.nxAyat .btn{padding:8px 2px}
+.nxWeek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:10px 0}
+.nxWeek .btn{display:block;text-align:center;padding:6px 0;line-height:1.55}
+.nxWeek :disabled{opacity:.42}
+.nxCheck{display:flex;align-items:center;gap:9px;min-height:42px}
+#gx .nxCheck input{width:20px;height:20px;margin:0;flex-shrink:0}
+.nxPhotos{position:relative;height:300px;--cut:50%}
+.nxPhotos img{position:absolute;inset:0;object-fit:contain;background:var(--soft);width:100%;height:100%}
+.nxPhotos img+img{clip-path:inset(0 0 0 var(--cut))}
+.nxPhotos:after{content:"";position:absolute;top:0;left:var(--cut);height:100%;width:2px;background:#d6a64c}
+.nxSet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 39px;gap:7px;align-items:end;padding:9px 0;border-bottom:1px solid var(--line)}
+.nxSet label:last-child{grid-column:1/-1}
+.nxSet .in{padding:9px 5px}
+.nxSet .btn{padding:9px}
+.nxSet>div{min-width:0}
+.nxSteps{display:flex;gap:3px;margin-top:5px}
+.nxSteps .btn{flex:1;min-width:0;padding:5px 0;font-size:17px}
+.nxSet>[data-nx=removeSet]{align-self:center}
+.nxAyat .btn{font-variant-numeric:tabular-nums}
+.nxSecret,#nxLock{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;width:min(93vw,385px)}
+#nxLock::backdrop,.nxSecret::backdrop{background:#102f29}
+body.nxLocked>:not(#nxLock){visibility:hidden!important}
+#nxLock form{display:grid;gap:12px}
+#nxLock .in{width:100%;font-size:21px}
+#gx [role=alert],#nxLock [role=alert]{color:var(--body)}
+#gx .nxBox .bar{display:block;width:100%;margin:8px 0;height:7px}
+#gx .nxBox .bar i,#gx .gxBlock>.bar i{background:var(--good)}
+#gx .nxBox .nxLine:nth-of-type(2)+.bar i{background:var(--mind)}
+#gx [data-gpref]{width:20px;flex-shrink:0;height:20px;margin:0}
+#gx .nxBox+.card label.row{flex-wrap:nowrap;gap:10px;padding-block:6px}
+#gx #nxSets:has(.nxSet:only-child) [data-nx=removeSet]{visibility:hidden}
+#gx .nxCheck{line-height:1.35}
+#gx .nxBox .gxHint{font-size:13px}
+#gx .nxBox .nxLine .gxHint{font-size:12px}
+#gx .nxBox code{font-size:12px;overflow-wrap:anywhere}
+
 </style>
-<link rel="stylesheet" href="./valley.css?v=80"><link rel="stylesheet" href="./horizon.css?v=80">
+<link rel="stylesheet" href="./valley.css?v=81"><link rel="stylesheet" href="./horizon.css?v=81">
 </head>
 <body>
-<script src="./horizon.js?v=80"></script>
-<script src="./valley.js?v=80"></script>
-<script src="./valley-city.js?v=80"></script>
+<script src="./horizon.js?v=81"></script>
+<script src="./valley.js?v=81"></script>
+<script src="./valley-city.js?v=81"></script>
 <div class="app">
   <aside id="side"></aside>
   <main id="main"></main>
@@ -1288,6 +1338,7 @@ function vToday(){
   if (isT) h += quickCard(k,day);
   h += `<div class="card hero">${S.settings.wmark === false ? '' : '<span class="wmark" aria-hidden="true" lang="ar">إحسان</span>'}<div class="day-summary">${Horizon.dashboard(day)}</div><div class="hl">${dayStatus(k,day,sc)}<small>${viewDate < t ? `выполнено ${active.filter(i=>itemVal(day,i.id) >= 1).length}` : `осталось ${active.filter(i=>itemVal(day,i.id) < 1).length}`} из ${active.length}${minsToday.length && sc < .5 ? ` · минимум ${minsToday.filter(id=>minOk(day,id)).length} из ${minsToday.length}` : ''}</small></div>
     <div class="herofoot">${isT && !quickOpen ? '<button class="chip btn" data-act="quickopen">Быстрые отметки</button>' : ''}<span class="chip" title="Засчитанные дни подряд. Один пропуск прощается, два подряд обнуляют">${ic('flame')}Серия: <b>${streak()}</b> дн.</span>${isT?`<a class="chip" id="todayCoins" href="#town">+${nf(coins().today)}${CO} сегодня</a>`:''}${isT ? `<button class="chip btn ${day && day.ev ? 'on' : (curPhase() === 'evening' || curPhase() === 'night') ? 'gchip' : ''}" data-act="evopen">${day && day.ev ? '✓ Итог дня' : 'Итог дня'}</button>` : ''}${yUndo && yUndo.k === k ? `<button class="chip btn on" data-act="asyundo">Отменить «как вчера»</button>` : getDay(key(addD(viewDate,-1))) && viewDate <= t ? `<button class="chip btn" data-act="asyest" title="Отметить те же пункты, что вчера">Как вчера</button>` : ''}</div></div>`;
+  if(isT)h+=NX.daily();
   h += planToday(k);
   AXO.forEach(a=>{
     const its = itemsOn(k).filter(i=>i.ax===a);
@@ -1407,11 +1458,11 @@ function quickSwipe(){
 // Весь год лежит только в этом браузере. Раз в неделю мягко просим сделать копию: на «Сегодня» над кнопкой итога и в окне итога.
 // S.lastExport ставят «Скачать копию» и «Скопировать копию»; «Позже» (S.bkSnooze) откладывает на 3 дня. Пока отмечено меньше 3 дней — не просим.
 const plural = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; };
-function bkDue(){ if (Object.values(S.days).filter(d => d && (Object.keys(d.c||{}).length || (d.p||[]).some(Boolean))).length < 3) return null;
+function bkDue(){ if(S.growth?.prefs?.noReminder)return null; if (!S.growth?.prefs?.remindWeekly && Object.values(S.days).filter(d => d && (Object.keys(d.c||{}).length || (d.p||[]).some(Boolean))).length < 3) return null;
   const now = Date.now(); if (S.bkSnooze && now - S.bkSnooze < 3*864e5) return null; const l = S.lastExport || 0, n = Math.floor((now - l)/864e5);
   return !l ? 'ни разу' : n >= 7 ? `${n} ${plural(n,'день','дня','дней')} назад` : null; }
 function bkCard(){ const w = bkDue(); if (!w) return '';
-  return `<div class="card bkcard"><b>${ic('save')}Копия данных: последняя — ${w}</b><div class="tiny muted" style="margin:4px 0 10px">Весь твой год лежит только в этом телефоне. Потеряется телефон или очистится браузер — без копии пропадёт всё. Скачай файл или скопируй и отправь себе в «Избранное».</div>
+  return `<div class="card bkcard"><b>${ic('save')}Копия данных: последняя — ${w}</b><div class="tiny muted" style="margin:4px 0 10px">Копия без пароля содержит личные данные. Защищённую копию можно создать в настройках. Потеряется телефон или очистится браузер — без копии пропадёт всё. Скачай файл или скопируй и отправь себе в «Избранное».</div>
     <div class="brow3"><button class="btn pri" data-act="export">${ic('down')}Скачать</button><button class="btn" data-act="copyexp">${ic('copy')}Скопировать</button><button class="btn" data-act="bklater">Позже</button></div></div>`; }
 
 /* ================== ЖИТЕЛИ И НУЖДЫ ================== */
@@ -1772,7 +1823,8 @@ function pGym(){ const G = gymG(), tk = key(today()), todayL = G.log[tk] || [];
   let h = gymLinks()+plannedTraining(tk)+`<div class="card axis-body"><h2>${ic('dumb')} Тренировка сегодня</h2>${groupFilter(G)}<div class="chips" id="gxExercises">${G.ex.map(e => `<button class="chip btn ${e === gymSel ? 'on' : ''}" data-act="gsel" ${gxFolder&&folderOf(e)!==gxFolder?'style="display:none"':''} data-e="${esc(e)}">${esc(e)}</button>`).join('')}</div>
     <div class="gsug small">${sg.why}</div><div class="gnums">${num('w', 2.5, 'вес, кг (0 — свой)')}${num('r', 1, 'повторов')}${num('s', 1, 'подходов')}</div>
     <button class="btn pri" style="width:100%;margin-top:10px" data-act="gadd" ${gymSel?'':'disabled'}>Записать: ${esc(gymSel)}</button>
-    <button class="btn" style="margin-top:8px" data-act="gplanadd" ${gymSel?'':'disabled'}>В план на сегодня</button>
+    ${gymSel?NX.btn('sets','По подходам · вес и повторы'):''}
+    <button class="btn" style="margin-top:8px" data-act="gplanadd"  ${gymSel?'':'disabled'}>В план на сегодня</button>
     ${todayL.length ? `<div class="muted small" style="margin:12px 0 4px">Сегодня записано</div>${todayL.map((x, i) => `<div class="row small" style="flex-wrap:nowrap;padding:4px 0;border-top:1px solid var(--line)"><span class="grow">${esc(x.e)}</span><b>${x.w ? String(x.w).replace('.', ',') + ' кг × ' : ''}${x.r} × ${x.s}</b><button class="navbtn" style="width:30px;height:30px;min-height:0;margin-left:8px" data-act="gdel" data-i="${i}" aria-label="Удалить">✕</button></div>`).join('')}${strengthSummary(tk)}` : ''}</div>`;
   const names = new Set([...G.ex,...Object.values(G.log).flatMap(rows=>rows.map(x=>x.e))]);
   const prog = [...names].map(e => ({e, p:gymBest(e)})).filter(x => x.p.length);
@@ -2055,7 +2107,7 @@ function vWay(){ const a = AX[wayTab] ? wayTab : 'faith';
   h += `<div class="waytabs">${AXO.map(x => `<button class="wt axis-${x} ${x === a ? 'on' : ''}" data-act="wayax" data-a="${x}"><span class="axb">${ic(AXI[x])}</span>${AX[x].n}</button>`).join('')}</div>`;
   const tk = key(today()), day = getDay(tk), its = countedItems(tk).filter(i=>i.ax===a), nd = its.filter(i=>itemVal(day,i.id)>=1).length;
   const goal = isOwner() ? OWNER_GOALS[a] : (S.myplan && S.myplan.goals && S.myplan.goals[a]) || '';
-  h+=goalCards(a,true)+wayExtras(a);
+  h+=goalCards(a,true)+(a==='faith'?NX.chips([['practice','Моя практика · Коран и намаз']]):a==='body'?NX.chips([['body','Моё тело'],['phone','Данные iPhone']]):'')+wayExtras(a);
   h += `<div class="card wayhead axis-${a}"><div class="rhead"><b style="font-size:18px">${AX[a].n}${a === 'spirit' ? ' · <bdi lang="ar">نفس</bdi>' : ''}</b>
     ${a === 'spirit' ? '' : `<span class="rst">${({faith:'Коран, намаз, иман', mind:'учёба и чтение', body:'тело и здоровье'})[a]}</span>`}</div>
     ${a === 'spirit' ? '<div class="small muted" style="margin-top:4px">Самочувствие, размышления, работа со страхами и отношения с близкими.</div>' : ''}
@@ -2182,11 +2234,11 @@ function collect(a,b){
   let best = 0, cur = 0, gap = 0; days.forEach((d,i)=>{ if (dayKept(d)){ cur++; gap = 0; best = Math.max(best,cur); } else if (!fullyExcused(key(list[i])) && ++gap >= 2) cur = 0; }); r.best = best;
   return r;
 }
-function barChart(vals, labels, h=120, scale=100){
+function barChart(vals, labels, h=120, scale=100, percent=scale===100){
   const W = 360, n = vals.length, bw = W/n, gap = n>40?1:n>14?3:6;
   let s = `<svg class="svgchart" viewBox="0 0 ${W} ${h+22}" role="img">`;
-  const fmt = v => scale === 100 ? pct(v) + '%' : Math.round(v*scale);
-  (scale === 100 ? [0,.5,.75,1] : [0,.2,.6,1]).forEach(g=>{ const y = h - g*h + 2; s += `<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-dasharray="${g===0?'':'3 4'}"/>`; if (g) s += `<text x="${W-2}" y="${Math.max(10,y-3)}" text-anchor="end" font-size="10" fill="var(--muted)">${fmt(g)}</text>`; });
+  const fmt = v => percent ? pct(v) + '%' : Math.round(v*scale);
+  (percent ? [0,.5,.75,1] : [0,.2,.6,1]).forEach(g=>{ const y = h - g*h + 2; s += `<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-dasharray="${g===0?'':'3 4'}"/>`; if (g) s += `<text x="${W-2}" y="${Math.max(10,y-3)}" text-anchor="end" font-size="10" fill="var(--muted)">${fmt(g)}</text>`; });
   vals.forEach((v,i)=>{ if (v==null) return; const bh = Math.max(v*h, v>0?2:0); s += `<rect x="${i*bw+gap/2}" y="${h-bh+2}" width="${Math.max(1,bw-gap)}" height="${bh}" rx="${Math.min(4,bw/4)}" fill="${v>=.75?'var(--good)':v>=.5?'var(--gold)':'var(--muted)'}" opacity="${v>=.5?1:.55}"><title>${labels[i]}: ${fmt(v)}</title></rect>`; });
   const step = Math.ceil(n/8); labels.forEach((l,i)=>{ if (i%step===0) s += `<text x="${i*bw+bw/2}" y="${h+18}" text-anchor="middle" font-size="11" fill="var(--muted)">${l}</text>`; });
   return s + `</svg>`;
@@ -2239,6 +2291,7 @@ function weeklyComparison(c, title=true){
 function vStats(){
   const R = periodRange(), c = collect(R.a, R.b);
   let h = topbar('Итоги')+'<div class="row" style="margin-bottom:8px">'+planSetupControls()+'</div>';
+  h+=NX.chips([['cal','Календарь жизни'],['insight','Что я заметил'],['week','Моя неделя']]);
   h+='<div class="chips" style="margin-bottom:10px">'+gxButton('vision','Я через год')+gxButton('money','Достаток')+'</div>';
   h += `<div class="tabs">${[['week','Неделя'],['four','4 недели'],['month','Месяц'],['quarter','Квартал'],['stage','Этап плана'],['year','Год']].filter(([k])=>k !== 'stage' || isOwner()).map(([k,n])=>`<button class="${statT===k?'on':''}" data-act="stt" data-t="${k}">${n}</button>`).join('')}</div>`;
   h += `<div class="datebar">${statT!=='year'?`<button class="navbtn" data-act="sprev">‹</button>`:''}<div class="d"><b style="font-size:17px">${R.title}</b><span class="muted small">${c.n} дн. учтено</span></div>${statT!=='year'?`<button class="navbtn" data-act="snext">›</button>`:''}</div>`;
@@ -2999,7 +3052,7 @@ function pBooks(){
   h += `<div class="card"><h2><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> Своя книга</h2><div class="row"><input class="in grow" id="b_t" placeholder="Автор — «Название»"><select class="in" id="b_ax" style="width:auto"><option value="mind">Разум</option><option value="faith">Вера</option><option value="spirit">Нафс</option><option value="body">Тело</option></select></div><button class="btn pri" style="margin-top:8px" data-act="badd">Добавить</button></div>`;
   return h;
 }
-function pSuras(){ return hifzCard() + pSuras0(); }
+function pSuras(){ return NX.chips([['practice','Коран · 114 сур и отметки аятов']])+hifzCard() + pSuras0(); }
 function pSuras0(){
   const n = S.suras.filter(s=>s.s>=2).length;
   let h = `<div class="card"><h2><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg> Наизусть: ${n} из ${S.suras.length}</h2><div class="bar axis-faith" style="margin-bottom:10px"><i style="width:${pct(n/S.suras.length)}%"></i></div><div class="muted tiny">Нажимай на статус: учу → выучил → проверено у учителя.</div></div><div class="card">`;
@@ -3363,7 +3416,7 @@ async function checkBuild(manual=false){
  }catch{say('Не удалось проверить обновления. Записи остались на устройстве.')}
 }
 function vSetup(){
-  let h = topbar('Настройки')+updatePanel();
+  let h = topbar('Настройки')+updatePanel()+NX.chips([['custom','Мой экран'],['protect','Защита записей'],['phone','Данные iPhone']]);
   h += `<div class="card"><h2><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg> Основное</h2><div class="nums"><label class="f">Как к тебе обращаться${inp('settings|name','Имя')}</label><label class="f">Старт плана${inp('settings|start','','date')}</label></div>
     ${isOwner() ? '' : `<div class="row" style="margin-top:12px;flex-wrap:nowrap;gap:10px"><span class="small grow">Открыть всё сразу<br><span class="tiny muted">Разделы открываются постепенно: через 3, 7 и 14 дней с отметками. Можно не ждать.</span></span><button class="chip btn ${S.settings.allOpen ? 'on' : ''}" data-act="allopen">${S.settings.allOpen ? 'вкл' : 'выкл'}</button></div>`}
     ${isOwner() ? '' : `<div class="row" style="margin-top:12px;flex-wrap:nowrap;gap:10px"><span class="small grow">План года<br><span class="tiny muted">Цели на год, фокус каждого месяца, свой распорядок и правила. Кнопка «План» появится вверху.</span></span><button class="chip btn ${S.settings.plan ? 'on' : ''}" data-act="planon">${S.settings.plan ? 'вкл' : 'выкл'}</button></div>`}
@@ -5858,7 +5911,7 @@ document.addEventListener('change', async e => {
   if (t.dataset.bind && t.tagName==='SELECT'){ render(); }
   if (t.id === 'ddate' && t.value)await setDiaryDate(t.value);
   if (t.dataset.photo && t.files[0]){ try { const url = await shrink(t.files[0]); PH[t.dataset.photo] = url; await idbSet('photo_'+t.dataset.photo, url); render(); } catch(err){ toast('Не удалось открыть фото'); } }
-  if (t.id === 'importFile' && t.files[0]){ const fr = new FileReader(); fr.onload = async () => { try { const o = JSON.parse(fr.result); const record=x=>x&&typeof x==='object'&&!Array.isArray(x);
+  if (t.id === 'importFile' && t.files[0]){ const fr = new FileReader(); fr.onload = async () => { try { let o = JSON.parse(fr.result); if(o?.format==='ihsan-sealed-1'){o=await NX.decrypt(o);if(!o)return} const record=x=>x&&typeof x==='object'&&!Array.isArray(x);
       if (o.app !== 'chetyre-sily' || !record(o.state) || !record(o.state.settings) || !record(o.state.days)
           || (o.state.diary!=null&&!record(o.state.diary))) throw 0;
       if(['before','after'].some(k=>o.photos?.[k]!=null&&!/^data:image\/(png|jpe?g|webp|gif);base64,/i.test(o.photos[k])))throw 0;
@@ -5885,6 +5938,7 @@ document.addEventListener('submit', async e => {
       gym.groups ||= {};
       const groups=fd.getAll('groups').filter(group=>BODY_MUSCLES.includes(group));
       if(old!==title){
+        for(const t of gym.templates||[])if(t.e===old)t.e=title;
         for(const goal of growth().goals)if(goal.lift===old)goal.lift=title;
         gym.ex[gym.ex.indexOf(old)]=title;
         for(const row of [...Object.values(gym.log),...Object.values(gym.plans||{})].flat())
@@ -6059,9 +6113,8 @@ document.addEventListener('submit', async e => {
 async function exportText(){ return JSON.stringify({app:'chetyre-sily', v:1, exported:new Date().toISOString(), state:S, photos:{before:PH.before, after:PH.after}}); }
 const isPhone = () => matchMedia('(pointer: coarse)').matches;
 async function shareFile(txt, name, type){ try { const f = new File([txt], name, {type}); if (isPhone() && navigator.canShare && navigator.canShare({files:[f]})){ await navigator.share({files:[f], title:name}); return 'shared'; } } catch(e){ if (e && e.name === 'AbortError') return 'cancel'; } return ''; }
-async function doExport(){
-  const filename = `ihsan-${key(today())}.json`;
-  const txt0 = await exportText(), sh = await shareFile(txt0, filename, 'application/json');
+async function doExport(payload,filename=`ihsan-${key(today())}.json`){
+  const txt0 = typeof payload==='string'?payload:await exportText(), sh = await shareFile(txt0, filename, 'application/json');
   if (sh === 'shared'){ S.lastExport = Date.now(); save(true); toast('Копия готова — сохрани её в «Файлы» или отправь себе'); return; } if (sh === 'cancel') return;
   try { const blob = new Blob([txt0], {type:'application/json'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
@@ -6257,10 +6310,12 @@ function activitySummary(k,includeRest=false){
   }
   const uncovered=Math.max(0,steps-loggedSteps);
   const fromSteps=weight?activeKcal(3.8,uncovered/100,weight):0;
-  const active=rows.length||hasSteps ? (weight?gymKcal+cardio+fromSteps:null) : null;
+  const estimate=rows.length||hasSteps ? (weight?gymKcal+cardio+fromSteps:null) : null;
   const P=fdG().prof, h=Number(P.h), age=Number(P.a);
-  const base=h>0&&age>=18&&weight>0 ? 10*weight+6.25*h-5*age+(P.sex==='f'?-161:5) : null;
-  return {steps,hasSteps,uncovered,base:base>0?base:null,active,total:base>0&&active!==null?base+active:null,weight,gymKcal,cardio,fromSteps};
+  const hdata=S.health?.[k],apple=hdata?.use===true&&num(hdata.active)!=null;
+  const active=apple?+hdata.active:estimate;
+  const base=apple&&hdata.rest>0?+hdata.rest:h>0&&age>=18&&weight>0 ? 10*weight+6.25*h-5*age+(P.sex==='f'?-161:5) : null;
+  return {steps,hasSteps,uncovered,apple,estimate,base:base>0?base:null,active,total:base>0&&active!==null?base+active:null,weight,gymKcal,cardio,fromSteps};
 }
 function activityForm(k){
   const gym=gymG(), rows=gym.activity?.[k]||[], stats=activitySummary(k);
@@ -6279,13 +6334,13 @@ function activityForm(k){
   `;
 }
 function workoutCard(k){
-  const stats=activitySummary(k);
+  const stats=activitySummary(k,true);
   return `<div class="card axis-body"><h2>Кардио и расход энергии</h2>
     ${activityForm(k)}
     <h3>Оценка за день</h3><div class="nums"><span>Шаги · <b>${nf(stats.steps)}</b></span><span>Активность · <b>${stats.active===null?'—':'≈'+Math.round(stats.active)+' ккал'}</b></span>
-    <span>Силовые · <b>${Math.round(stats.gymKcal)} ккал</b></span><span>Кардио · <b>${Math.round(stats.cardio)} ккал</b></span>
-    <span>Шаги вне кардио · <b>${Math.round(stats.fromSteps)} ккал</b></span><span>Покой + активность · <b>${stats.total===null?'—':'≈'+Math.round(stats.total)+' ккал'}</b></span></div>
-    <p class="small muted">Оценка по длительности, типу нагрузки, шагам и весу. Для оценки за день добавь рост и возраст в «Питании». <a href="https://pacompendium.com/adult-compendium/">Справочник активности</a></p></div>`;
+    ${stats.apple?`<span>По данным iPhone · без повторного учёта шагов и занятий</span>`:`<span>Силовые · <b>${Math.round(stats.gymKcal)} ккал</b></span><span>Кардио · <b>${Math.round(stats.cardio)} ккал</b></span>
+    <span>Шаги вне кардио · <b>${Math.round(stats.fromSteps)} ккал</b></span>`}<span>Покой + активность · <b>${stats.total===null?'—':'≈'+Math.round(stats.total)+' ккал'}</b></span></div>
+    ${stats.apple?hintG('Для общего расхода взята активность iPhone.'):`<p class="small muted">Оценка по длительности, типу нагрузки, шагам и весу. Для оценки за день добавь рост и возраст в «Питании». <a href="https://pacompendium.com/adult-compendium/">Справочник активности</a></p>`}</div>`;
 }
 function nutritionTotals(entries){
   return FD_FIELDS.map(([id])=>entries.reduce((sum,e)=>sum+(Number(e[id])||0),0));
@@ -6431,9 +6486,9 @@ function goalForm(a,i){
 }
 function visionG(){
  const v=growth().vision;
- return gxForm('vision',`${typeof v.photo==='string'&&v.photo.startsWith('data:image/jpeg;base64,')?'<img alt="Мой образ через год" style="width:100%;max-height:240px;object-fit:contain;border-radius:12px" src="'+esc(v.photo)+'"><label class="row"><input type="checkbox" style="width:auto" name="clear">Убрать фото</label>':''}<label class="f">Мой образ · фото по желанию<input name="visionPhoto" type="file" accept="image/*"></label><label class="f">Каким я хочу стать<textarea class="in" name="story" rows="5" maxlength="2500">${esc(v.story)}</textarea></label>`+
+ return NX.banner('Я через год','Итоги')+gxForm('vision',`${typeof v.photo==='string'&&v.photo.startsWith('data:image/jpeg;base64,')?'<img alt="Мой образ через год" style="width:100%;max-height:240px;object-fit:contain;border-radius:12px" src="'+esc(v.photo)+'"><label class="row"><input type="checkbox" style="width:auto" name="clear">Убрать фото</label>':''}<label class="f">Мой образ · фото по желанию<input name="visionPhoto" type="file" accept="image/*"></label><label class="f">Каким я хочу стать<textarea class="in" name="story" rows="5" maxlength="2500">${esc(v.story)}</textarea></label>`+
  hintG('Текст хранится в обычной копии. Для личных записей с паролем используй дневник.'))+
- AXO.map(a=>goalCards(a,true)).join('')+archiveG('goals');
+ NX.steps()+AXO.map(a=>goalCards(a,true)).join('')+archiveG('goals');
 }
 function archiveG(group){
  const buttons=growth()[group].map((x,i)=>x.hidden?gxButton('restore:'+group+':'+i,'Вернуть · '+x.title):'').join('');
@@ -6464,8 +6519,9 @@ function moneyStrip(k){
 function moneyG(k,i){
  const g=growth(),m=k.slice(0,7),rows=g.cash.filter(x=>x.date.startsWith(m)),t=cashTotals(rows),target=g.prefs.target||100000,x=g.cash[i]||{};
  const sources=new Map();for(const r of rows)if(r.type==='in')sources.set(r.source,(sources.get(r.source)||0)+r.amount);
- return `<b>${esc(MN[parse(k).getMonth()])} · ${rub(t.income)} из ${gxNum(target)} ₽</b><div class="gxBlock">${gxBar(t.income,target*100)}</div>
+ return NX.banner('Достаток','Итоги')+`<b>${esc(MN[parse(k).getMonth()])} · ${rub(t.income)} из ${gxNum(target)} ₽</b><div class="gxBlock">${gxBar(t.income,target*100)}</div>
  <div class="gxGrid small"><span>Расходы · ${rub(t.expense)}</span><span>Остаток · ${rub(t.net)}</span><span>Часов · ${gxNum(t.hours)}</span><span>Клиентов · ${t.clients}</span><span>Доход/ч · ${t.hours?rub(t.income/t.hours):'—'}</span></div>
+  ${NX.funds(k,t)}
  ${gxFold('Источники дохода',[...sources].map(([s,v])=>hintG((s||'Без названия')+' · '+rub(v))).join('')||'Нет записей')}
  ${gxForm('money:'+(i??''),gxSelect('type','Операция',[['in','Доход'],['out','Расход'],['work','Шаг к заработку']],x.type)+
  gxField('date','Дата',x.date||k,'date','required max="'+gxToday()+'"')+gxText('source','Источник или действие',x.source)+
@@ -6548,6 +6604,7 @@ function workoutHistoryDetails(d){
     ${rows.length?`<div class="whTitle">${totals.moves} ${plural(totals.moves,'упражнение','упражнения','упражнений')} · ${totals.sets} ${plural(totals.sets,'подход','подхода','подходов')} · ${totals.reps} ${plural(totals.reps,'повтор','повтора','повторов')}</div>
     <table class="whRows"><thead><tr><th>Упражнение</th><th>Вес, кг</th><th>Подх.</th><th>Повт.</th></tr></thead>
     <tbody>${rows.map(x=>`<tr><th scope="row">${esc(x.e)}</th><td>${+x.w?gxNum(x.w):'свой'}</td><td>${gxNum(x.s)}</td><td>${gxNum(x.r)}</td></tr>`).join('')}</tbody></table>`:''}
+    ${rows.length?gxFold('Изменить подходы',rows.map((x,i)=>NX.btn('sets:'+d.k+':'+i,(i+1)+'. '+x.e+' · '+x.w+' кг × '+x.r+' × '+x.s+(['',' · легко',' · умеренно',' · тяжело'][x.level]||''))).join('')):''}
     ${sessions.map(e=>{
       const title=ACTIVITY_TYPES[e.type]?.[0]||'Активность';
       const duration=(e.estimate?'≈ ':'')+gxNum(e.minutes)+' мин';
@@ -6556,12 +6613,12 @@ function workoutHistoryDetails(d){
     }).join('')}
     <small class="muted">${rows.length?'Повторы указаны за подход. ':''}Расход за тренировки указан без дневных шагов и расхода в покое.</small>`;
 }
-function openWorkoutHistory(){
+function openWorkoutHistory(initial){
   const gym=gymG(), todayKey=gxToday();
   const dates=[...new Set([...Object.keys(gym.log),...Object.keys(gym.activity||{})])].filter(k=>
     planDate(k)&&k<=todayKey&&(gym.log[k]?.length||gym.activity?.[k]?.length)).sort();
   const shift=(k,n)=>key(addD(parse(k),n));
-  let selected=dates.at(-1)||todayKey, end=todayKey, metric='calories';
+  let selected=initial||dates.at(-1)||todayKey, end=todayKey, metric='calories';
   const choices=[['calories','Ккал'],['volume','Объём, кг'],['sets','Подходы'],['reps','Повторы']];
   panelG('История тренировок','<section id="trainingHistory"></section>');
   const root=gx.querySelector('#trainingHistory');
@@ -6680,16 +6737,16 @@ function fdStats(entries){
 // Баланс сравнивает еду с оценкой за сутки, независимо от плана питания.
 function fdEnergy(k, intake=fdStats(fdG().log[k]||[])[0]){
   const a=activitySummary(k,true), training=gymG().activity?.[k]||[];
-  const lacksTime=!!gymG().log[k]?.length&&!training.some(e=>e.type.startsWith('strength'));
+  const lacksTime=!a.apple&&!!gymG().log[k]?.length&&!training.some(e=>e.type.startsWith('strength'));
   const eaten=intake.value==null?null:Math.round(intake.value);
   const burn=a.total==null||lacksTime?null:Math.round(a.total);
   const diff=eaten==null||burn==null||intake.partial?null:eaten-burn;
   let issue='';
   if(lacksTime)issue='Добавь длительность силовой тренировки.';
   else if(a.base==null)issue='Для оценки нужны вес, рост и возраст от 18 лет.';
-  else if(!a.hasSteps&&!training.length)issue='Внеси шаги или тренировку для расчёта расхода.';
+  else if(!a.apple&&!a.hasSteps&&!training.length)issue='Внеси шаги или тренировку для расчёта расхода.';
   else if(intake.partial||eaten==null)issue='Для баланса укажи калории за каждый приём пищи.';
-  else if(!a.hasSteps)issue='Шаги за день пока не указаны.';
+  else if(!a.apple&&!a.hasSteps)issue='Шаги за день пока не указаны.';
   return {k,a,eaten,burn,diff,partial:intake.partial,lacksTime,issue};
 }
 function fdDiffLabel(n){
@@ -6719,12 +6776,13 @@ function fdEnergyPanel(k){
     ${r.issue?hintG(r.issue):''}
     <b>Из чего состоит расход · ккал</b>
     <div class="fdParts">
-    ${part('Покой за 24 часа',a.base)}
-    ${part('Силовые',a.weight&&!r.lacksTime?a.gymKcal:null)}
+    ${part(a.apple&&S.health[k].rest?'Покой · iPhone':'Покой за 24 часа',a.base)}
+    ${a.apple?part('Активность · iPhone',a.active):`${part('Силовые',a.weight&&!r.lacksTime?a.gymKcal:null)}
     ${part('Кардио',a.weight?a.cardio:null)}
-    ${part('Шаги вне кардио'+(a.hasSteps?' · '+gxNum(a.uncovered):''),a.weight&&a.hasSteps?a.fromSteps:null)}
+    ${part('Шаги вне кардио'+(a.hasSteps?' · '+gxNum(a.uncovered):''),a.weight&&a.hasSteps?a.fromSteps:null)}`}
     </div>
-    ${hintG('Баланс = съедено − расход за сутки. Это оценка по внесённым данным, без учёта переваривания пищи и незаписанных нагрузок. Шаги ходьбы и бега вычитаем из дневных шагов.'+(k===gxToday()?' Сегодня итог предварительный.':''))}
+    ${S.health?.[k]?.active!=null?NX.btn('source:'+k,'Источник расхода'):''}
+    ${a.apple?hintG('Активная энергия iPhone уже включает движение. Шаги и тренировки повторно не учитываются.'):hintG('Баланс = съедено − расход за сутки. Это оценка по внесённым данным, без учёта переваривания пищи и незаписанных нагрузок. Шаги ходьбы и бега вычитаем из дневных шагов.'+(k===gxToday()?' Сегодня итог предварительный.':''))}
     ${gxForm('energy:'+k,fields+`<details class="gxFold" ${a.base==null?'open':''}><summary>Профиль${a.weight?' · в расчёте '+gxNum(a.weight)+' кг':''}</summary>${profile}</details>`,'Сохранить данные')}
     <details class="gxFold" ${gymG().log[k]?.length&&!a.gymKcal?'open':''}><summary>Тренировки · ${(gymG().activity?.[k]||[]).length} · добавить</summary>
       ${activityForm(k)}</details>
@@ -7070,13 +7128,687 @@ document.addEventListener('submit',async e=>{
  if(gx.open)gx.close();render();if(reopen)gxAction(reopen);else toast('Сохранено');
 });
 
+
+/* Личные разделы. На главной появляются только выбранные ярлыки и действия. */
+const NX=(()=>{
+ const T=gxToday, n=gxNum, hint=hintG, prefs=()=>growth().prefs;
+ const shift=(k,d)=>key(addD(parse(k),d)), valid=k=>planDate(k)&&k<=T();
+ const btn=(cmd,t,active=false)=>`<button type="button" class="btn ${active?'pri':''}" data-nx="${esc(cmd)}">${esc(t)}</button>`;
+ const chips=arr=>'<div class="nxTabs">'+arr.map(a=>btn(...a)).join('')+'</div>';
+ const box=(t,h)=>`<section class="nxBox">${t?'<h3>'+esc(t)+'</h3>':''}${h}</section>`;
+ const line=(t,v,cmd='',sub='')=>{
+  const tag=cmd?'button':'div';
+  return `<${tag} class="nxLine" ${cmd?'type="button" data-nx="'+esc(cmd)+'"':''}><span>${esc(t)}${sub?hint(sub):''}</span><b>${esc(v)}${cmd?' ›':''}</b></${tag}>`;
+ };
+ const form=(id,h,t='Сохранить')=>`<form data-nxf="${esc(id)}">${h}<button class="btn pri">${esc(t)}</button><small role="alert"></small></form>`;
+ const check=(name,t,on=false)=>`<label class="nxCheck"><input name="${esc(name)}" type="checkbox" ${on?'checked':''}>${esc(t)}</label>`;
+ const dateField=(name,k,t='Дата')=>gxField(name,t,k,'date','required max="'+T()+'"');
+ const stats=rows=>'<div class="whStats">'+rows.map(([t,v])=>`<div>${esc(t)}<b>${esc(v)}</b></div>`).join('')+'</div>';
+ const val=(v,u='')=>num(v)==null?'—':n(v)+u;
+ const banner=(t,path)=>`<div class="nxBanner"><svg viewBox="0 0 420 140" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="ihSky" x1="0%" y1="10%" x2="95%" y2="60%">
+              <stop stop-color="var(--pine)"/><stop offset=".6" stop-color="var(--fern)"/><stop offset="1" stop-color="var(--sky)"/>
+            </linearGradient>
+            <pattern id="ihStar" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M19 0 24 6 32 6 32 14 38 19 32 24 32 32 24 32 19 38 14 32 6 32 6 24 0 19 6 14 6 6 14 6Z M0 0 19 19 38 0 M0 38 19 19 38 38" stroke="var(--sun)" fill="none" stroke-width=".65"/></pattern>
+          </defs>
+          <rect width="420" height="140" fill="url(#ihSky)"/>
+          <path fill="url(#ihStar)" opacity=".16" d="M0 0H420V140H0Z"/>
+          <g fill="var(--sun)">
+            <path d="M337 18a17 17 0 1 0 17 25 18 18 0 0 1-17-25Z"/>
+            <path d="M363 19l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5ZM301 45l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/>
+          </g>
+          <path d="M160 140 269 107 291 91 312 103 348 65 358 73 393 37 420 53V140" fill="var(--sun)" opacity=".22"/>
+          <path d="M0 118 Q84 101 175 119T331 99L370 91 420 79V140H0" fill="var(--pine)" opacity=".66"/>
+          <g fill="var(--pine)">
+            <path d="M307 125V107H322V100H336V91H384V104H401V115H420V140H0V127Q76 112 158 130T307 125Z"/>
+            <path d="M338 92C335 75 355 75 360 62 365 75 385 75 382 92ZM321 103V65L318 62H330L327 65V103ZM321 60V51L324 41 327 51V60ZM391 106V60L388 56H400L397 60V106ZM391 54V45L394 35 397 45V54Z"/>
+          </g>
+          <path d="M338 92H382M360 62V57M318 62H330M388 56H400M353 119V106Q360 90 367 106V119" stroke="var(--sun)" stroke-width="1.1" fill="none" opacity=".8"/>
+          <g fill="var(--sun)"><rect x="342" y="100" width="3" height="6" rx="1.5"/><rect x="375" y="100" width="3" height="6" rx="1.5"/><rect x="390" y="110" width="3" height="5"/></g>
+        </svg><span><small>${esc(path)}</small>${esc(t)}</span></div>`;
+ const show=(t,path,h,keep=false)=>{
+  const y=gx.scrollTop;
+  panelG('Ихсан · '+path,banner(t,path)+h);
+  if(keep)gx.scrollTop=y;
+ };
+ const saveRender=()=>{if(!save(true))throw Error('Не удалось записать изменения. Проверь свободное место.');render()};
+ const shortcuts=[['gx:gym:training','Тренировки'],['journal','Дневник'],['gx:gym:food','Питание'],['practice','Коран']];
+ const quick=()=>chips(shortcuts.filter((x,i)=>prefs().quick?.includes(i)));
+ function custom(){
+  show('Мой экран','Настройки',box('Быстрый доступ',shortcuts.map(([c,t],i)=>line(t,prefs().quick?.includes(i)?'✓ Видно':'Показать','shortcut:'+i)).join(''))+
+   box('На экране «Сегодня»',quick()+(!prefs().quick?.length?hint('Выбери нужные кнопки выше. Остальное останется в «Пути».'):''))+growthPrefs());
+ }
+ const focusNames=['Ложиться на 20 минут раньше','Отметить настроение после тренировки','Почитать до открытия соцсетей'];
+ function daily(){
+  const k=T(),p=prefs();
+  let h=p.quick?.length?quick():'';
+  for(const id of ['experiment','focus','nextStep']){
+   const x=id==='focus'?p.focusWeeks?.[key(monday(today()))]:p[id];
+   if(x&&x.start<=k&&(id!=='nextStep'||!Object.keys(x.log).length||x.log[k])&&(!x.end||x.end>=k)&&(!x.days||x.days.includes((today().getDay()+6)%7)))
+    h+=line(x.title,x.log?.[k]?'✓ Готово':'Отметить','tick:'+id,id==='nextStep'?'Мой следующий шаг':(id==='focus'?'Фокус недели':'Эксперимент')+' · до '+fmtD(parse(x.end)));
+  }
+  return (h?'<div class="card">'+h+'</div>':'')+(today().getDay()===0?chips([['week','Разобрать неделю']]):'');
+ }
+ const trained=k=>!!(gymG().log[k]?.length||gymG().activity?.[k]?.length||getDay(k)?.c?.train===1||S.health?.[k]?.workout);
+ const sum=(xs)=>xs.length?xs.reduce((a,b)=>a+b,0):null;
+ function calendar(k=T()){
+  if(!valid(k))return;
+  const d=getDay(k),a=d?.n||{},h=S.health?.[k]||{},p=prayerSlots(k),w=workoutHistoryDay(k),e=fdEnergy(k),c=growth().cash.filter(r=>r.date===k);
+  const week=Array.from({length:7},(_,i)=>key(addD(monday(parse(k)),i)));
+  const strip=week.map((z,i)=>`<button class="btn ${z===k?'pri':''}" data-nx="cal:${z}" ${z>T()?'disabled':''}><small>${DN[i]}</small><br>${+z.slice(-2)}</button>`).join('');
+  const activity=w.rows.length?'Силовая · '+w.totals.sets+' подх.':w.sessions.length?'Активность':trained(k)?'Тренировка':'';
+  const details=[activity,w.minutes?w.minutes+' мин':h.workout?h.workout+' мин с iPhone':'',e.eaten!=null?(e.partial?'от ':'')+n(e.eaten)+' ккал съедено':''].filter(Boolean).join(' · ');
+  show('Календарь жизни','Итоги',box('',dateField('nxCalendar',k,'Выбрать день')+'<div class="nxWeek">'+strip+'</div>'+
+   chips([['cal:'+shift(k,-7),'‹ Неделя'],['cal','Сегодня'],...(week[6]<T()?[['cal:'+[shift(k,7),T()].sort()[0],'Неделя ›']]:[])]))+
+   box(fmtD(parse(k))+' · '+DN[week.indexOf(k)],stats([['Сон, ч',val(a.sleep)],['Шаги',a.steps!=null?n(Math.round(a.steps*1000)):'—'],['Настроение',d?.mood?d.mood+'/5':'—']])+
+    line('Вера','Открыть','practice:1:'+k,(p.length?'Намазы '+prayerDone(d,k)+' из '+p.length:'Намазы не требуются')+' · Коран '+val(a.quran,' мин'))+
+    line('Разум',val(a.pages,' стр.'),'gx:bio:'+k,'Экран '+val(gxDaily(k).screen,' мин'))+
+    line('Тело','Баланс','gx:energy:'+k,details||'Нет записей о тренировках и еде')+
+    line('Нафс',S.diary[k]?'Читать':'Написать','journal:'+k,'Мухасаба')+
+    line('Достаток',c.length?rub(cashTotals(c).net):'—','gx:money:'+k,'Доходы минус расходы'))+
+    (Object.keys(h).length?box('Здоровье · iPhone',healthLines(h)+btn('source:'+k,'Сверить расход')):'')+
+    chips([['week:'+k,'Разобрать неделю'],['insight','Наблюдения']]));
+ }
+ function insight(i=0){
+  const [title,yes,no,unit,limit]=[
+   ['Сон и выполненные задачи','От 7 часов','Меньше 7 часов','%',100],
+   ['Тренировки и настроение','Тренировка отмечена','Нет отметки',' из 5',5],
+   ['Экран и чтение','До 3 часов','От 3 часов',' стр.',0]][i];
+  const sets=[[],[]];
+  for(const k of lastDays(28)){
+   const d=getDay(k),a=d?.n||{},screen=num(gxDaily(k).screen);
+   const tasks=countedItems(k).filter(x=>x.ax!=='faith');
+   if(i===0&&num(a.sleep)!=null&&tasks.some(x=>d.c?.[x.id]!=null))
+    sets[+!(a.sleep>=7)].push(mean(tasks.map(x=>itemVal(d,x.id)))*100);
+   if(i===1&&d?.mood)sets[+!trained(k)].push(+d.mood);
+   if(i===2&&screen!=null&&num(a.pages)!=null)sets[+(screen>=180)].push(+a.pages);
+  }
+  const av=sets.map(s=>s.length?mean(s):null),enough=sets.every(s=>s.length>=3),diff=Math.round((av[0]-av[1])*10)/10;
+  const exp=prefs().experiment;
+  show('Что я заметил','Итоги',chips(['Сон','Тренировки','Экран'].map((t,j)=>['insight:'+j,t,j===i]))+
+   box(title,hint('Последние 28 дней · средние значения')+sets.map((s,j)=>line([yes,no][j]+' · '+s.length+' дн.',val(av[j],unit))+gxBar(av[j],limit||Math.max(...av,1))).join('')+
+    hint(enough?(diff===0?'Средние совпали.':'В первой группе среднее '+(diff>0?'выше':'ниже')+' на '+n(Math.abs(diff))+[' п. п.',' балла',' стр.'][i]+'.'):'Для сравнения нужно хотя бы по три дня в каждой группе.')+
+    hint(['Только дни с отметками задач вне Веры. Учитываем все запланированные задачи этих разделов.','Только дни с оценкой настроения. Отсутствие отметки ещё не означает, что тренировки не было.','Только дни, когда внесены и минуты экрана, и страницы.'][i]+' По этим данным нельзя установить причину.'))+
+   box('Попробовать на 7 дней',line(focusNames[i],exp?.id===i&&exp.end>=T()?'✓ Убрать':'Выбрать','experiment:'+i)+
+    (exp?hint(exp.title+' · '+Object.keys(exp.log).length+' из 7 · до '+fmtD(parse(exp.end))):''))+btn('week','К разбору недели'));
+ }
+ function week(k=T()){
+  if(!valid(k))return;
+  const start=key(monday(parse(k))),end=shift(start,6),current=end>=T();
+  function read(first){
+   const keys=Array.from({length:7},(_,i)=>shift(first,i)).filter(d=>d<=T());
+   const pages=keys.map(d=>[d,num(getDay(d)?.n?.pages)]).filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1]);
+   const cash=growth().cash.filter(r=>keys.includes(r.date));
+   const lifts=keys.filter(d=>gymG().log[d]?.length);
+   return {pages,lifts,vals:[lifts.length,sum(pages.map(r=>r[1])),cash.length?cashTotals(cash).income:null]};
+  }
+  const r=read(start),prev=read(shift(start,-7)),focus=prefs().focusWeeks?.[shift(start,7)];
+  const goals=[{title:'Почитать утром · '+Math.max(5,Math.round((r.vals[1]||70)/7))+' стр.'},{title:'Выделить 40 минут на своё дело',days:[1,3]},{title:'Выделить время на тренировку',days:r.lifts.length?r.lifts.map(d=>(parse(d).getDay()+6)%7):[0,2,5]}];
+  const next=shift(start,7);
+  show('Моя неделя','Итоги',chips([['week:'+shift(start,-1),'‹ Раньше'],['week','Сегодня'],...(!current?[['week:'+next,'Позже ›']]:[])])+
+   box(fmtD(parse(start))+' — '+fmtD(parse(end)),r.vals.map((v,i)=>{const f=x=>i===2&&x!=null?rub(x):val(x);return line(['Дни силовых','Страницы','Доход'][i],f(v),'','Неделей раньше · '+f(prev.vals[i]))}).join('')+
+    hint(r.pages[0]?.[1]>0?'Больше всего страниц за день · '+n(r.pages[0][1])+' ('+fmtD(parse(r.pages[0][0]))+').':'Здесь появится самый продуктивный день чтения.')+
+    (current&&end>T()?hint('Неделя ещё идёт. Для сравнения показана вся прошлая неделя.'):''))
+   +(current?box('На следующую неделю',goals.map((g,i)=>line(g.title,focus?.start===next&&focus.id===i?'✓ Убрать':'Выбрать','focus:'+i,g.days?.map(d=>DN[d]).join(', ')||'Каждый день')).join('')+hint('Выбери один фокус. С '+fmtD(parse(next))+' он появится на «Сегодня».')):'')+
+   (focus?hint(focus.title+' · выполнено '+Object.keys(focus.log).length+' дн.'):'' )+btn('insight','Наблюдения'));
+  return goals;
+ }
+
+ function body(all=false){
+  const from=all?key(firstStart()):shift(T(),-27),days=Object.keys(gymG().log).filter(k=>valid(k)&&k>=from).sort();
+  const data=S.measures.filter(x=>valid(x.d)&&x.d>=from).sort((a,b)=>a.d.localeCompare(b.d));
+  const weights=weightPoints(parse(from),today()).map(p=>p.v);
+  const lifts=[...gxMuscleData(days).lifts];
+  function change(t,x,u){return line(t,(x.length>1?n(x[0])+' → ':'')+val(x.at(-1),u))}
+  const fat=data.filter(x=>x.fatPercent>0);
+  const photos=PH.before&&PH.after?`<div class="nxPhotos"><img alt="До" src="${esc(PH.before)}"><img alt="После" src="${esc(PH.after)}"></div><input aria-label="Сравнить фотографии" name="nxSlider" type="range" min="0" max="100" value="50">`:'';
+  show('Моё тело','Тело',chips([['body','За 4 недели',!all],['body:all','С начала программы',all]])+
+   box('Динамика замеров',change('Вес',weights,' кг')+change('Талия',data.filter(x=>x.waist>0).map(x=>x.waist),' см')+
+    change('Доля жира',fat.map(x=>x.fatPercent),'%')+change('Жировая масса',fat.filter(x=>x.w>0).map(x=>x.w*x.fatPercent/100),' кг')+
+    hint('Первый и последний замеры с '+fmtD(parse(from))+'. Для жировой массы нужны вес и доля жира в одном замере. Значения приблизительные.')+gxButton('measure','Добавить замер'))+
+   box('Лучший вес за тренировку',lifts.map(e=>{const values=days.map(k=>Math.max(0,...gymG().log[k].filter(x=>x.e===e).map(x=>+x.w))).filter(Boolean);return values.length?change(e,values,' кг'):line(e,'Свой вес')}).join('')+gxButton('workouts','История тренировок'))+
+   muscleSummary(days)+box('До и после',photos+btn('tool:ba','Мои фотографии'))+gxButton('gym:progress','Подробная аналитика'));
+ }
+ const difficulties=['Не указана','Легко','Умеренно','Тяжело'];
+ const stepField=(id,label,v,max)=>`<div>${gxField(id,label,v,'number','max="'+max+'" required')}<div class="nxSteps">${btn('adjust:'+id+':-1','−')}${btn('adjust:'+id+':1','+')}</div></div>`;
+ const setRow=x=>`<div class="nxSet">${stepField('kg','Кг',x.w,2000)}${stepField('reps','Повторы',x.r,10000)}${stepField('sets','Подходы',x.s??1,200)}${btn('removeSet','×')}${gxSelect('level','Усилие',difficulties.map((t,i)=>[String(i),t]),String(x.level||0))}</div>`;
+ function lift(k=T(),idx,template=false){
+  const edit=idx!==undefined,G=gymG(),old=G.log[k]?.[idx],e=edit?old?.e:gymSel;
+  if(!e)return;
+  const tpl=G.templates?.find(x=>x.e===e);
+  const rows=edit?[old]:template&&tpl?tpl.rows:[{...gymDraft,s:1}];
+  const dates=Object.keys(G.log).filter(z=>z<k&&G.log[z].some(x=>x.e===e)).sort(),last=dates.at(-1);
+  const best=z=>G.log[z].filter(x=>x.e===e).sort((x,y)=>y.w-x.w||y.r-x.r)[0];
+  const prev=last&&best(last),record=dates.reduce((m,z)=>Math.max(m,+best(z).w),0),recent=dates.slice(-7);
+  const past=prev?box('Прошлый раз · '+fmtD(parse(last)),line('Лучший подход',n(prev.w)+' кг × '+n(prev.r))+line('Рекорд до этой даты',val(record,' кг'))+
+   (recent.length>1?barChart(recent.map(z=>best(z).w/(record||1)),recent.map(z=>parse(z).getDate()+'.'+(parse(z).getMonth()+1)),72,record||1,false):'')):'';
+  show(e,'Тренировки',past+box((edit?'Изменить запись':'Новые подходы')+' · '+fmtD(parse(k)),
+   (tpl&&!template&&!edit?btn('template','Из шаблона'):'')+form('sets:'+k+':'+(idx??''),'<div id="nxSets">'+rows.map(setRow).join('')+'</div>'+btn('addSet','＋ Ещё подход')+
+   '<b id="nxVolume"></b>'+hint('Для своего веса поставь 0 кг. Для разных весов добавляй отдельные строки.')+check('template',tpl?'Заменить шаблон упражнения':'Сохранить как шаблон'),edit?'Сохранить изменения':'Записать подходы'))+(edit?btn('history:'+k,'Назад в историю'):gxButton('strength:'+k,'Длительность и расход')));
+  gx.querySelector('form').dataset.exercise=e;volume();
+ }
+ function volume(){
+  const el=$('#nxVolume');if(!el)return;
+  let v=0,s=0;
+  for(const row of gx.querySelectorAll('.nxSet')){
+   const [w,r,count]=[...row.querySelectorAll('input')].map(x=>+x.value);v+=w*r*count;s+=count;
+  }
+  el.textContent='Подходов · '+n(s)+'     Объём · '+n(v)+' кг';
+ }
+ function saveSets(f,k,i,v){
+  const G=gymG(),e=f.dataset.exercise,edit=i!=='',old=G.log[k]?.[i];
+  if(!valid(k)||!edit&&(!G.ex.includes(e)||k!==T())||edit&&old?.e!==e)throw Error('Открой тренировку заново.');
+  const rows=[...f.querySelectorAll('.nxSet')].map(row=>{
+   const [w,r,s,level]=[...row.querySelectorAll('input,select')].map(x=>+x.value);
+   if(!Number.isInteger(r)||r<=0||!Number.isInteger(s)||s<=0||w<0)throw Error('Повторы и подходы должны быть целыми числами больше нуля.');
+   return {e,w,r,s,level,groups:[...(old?.groups||exerciseMuscles(e))]};
+  });
+  if(!rows.length)throw Error('Добавь хотя бы один подход.');
+  if(v.template)G.templates=[...(G.templates||[]).filter(t=>t.e!==e),{e,rows:rows.map(({w,r,s,level})=>({w,r,s,level}))}];
+  if(edit)G.log[k].splice(+i,1,...rows);
+  else{
+   (G.log[k]||=[]).push(...rows);
+   const p=trainingPlan(k)[gymDraft?.planIndex];
+   if(p?.e===e){p.done=true;delete gymDraft.planIndex}
+   if(itemsOn(k).some(x=>x.id==='train'))ensureDay(k).c.train=1;
+  }
+  saveRender();openWorkoutHistory(k);
+ }
+ function funds(k,t){
+  const s=S.savings;
+  if(!s.target||s.currency!=='RUB')return box('Накопления',hint('Для связи с доходами нужна цель в рублях.')+btn('tool:savings','Открыть накопления'));
+  const all=savingTotal(),month=k.slice(0,7),paid=s.entries.filter(x=>x.date?.startsWith(month)).reduce((a,b)=>a+b.amount,0);
+  const remain=Math.max(0,s.target-all),free=t.net-paid;
+  const last=s.entries.at(-1);
+  return box(s.title||'Накопления',line('Собрано',rub(all)+' из '+rub(s.target))+gxBar(all,s.target)+line('Осталось',rub(remain))+
+   line('Отложено за месяц',rub(paid))+line('Свободно за месяц',rub(free))+
+   (paid>0&&remain?hint('Если откладывать столько каждый месяц, до цели примерно '+Math.ceil(remain/paid)+' мес.'):'' )+
+   gxFold('Записать перевод в накопления',hint('Только запись в «Ихсане». Сумма не дублируется в расходах.')+
+   form('deposit:'+k,gxField('amount','Сумма, ₽','','number','required'),'Отложить')+
+   (last?.transfer&&last.date===k?btn('undoDeposit:'+k,'Отменить перевод · '+rub(last.amount)):'')+btn('tool:savings','Все накопления')));
+ }
+ function steps(){
+  const x=prefs().nextStep;
+  let h=box('Следующий шаг',(x?line(x.title,Object.keys(x.log).length?'✓ Готово':'Отметить','tick:nextStep'):'')+
+   gxFold(x?'Изменить шаг':'Выбрать действие на сегодня',form('nextStep',gxText('title','Показывать на «Сегодня»',x?.title||'')+hint('Оставь пустым, чтобы убрать действие.'))));
+  const list=growth().goals.filter(g=>!g.hidden&&['books','training','posts','income','run'].includes(g.metric)&&g.from<=T()&&g.end>=T());
+  if(list.length)h+=gxFold('Темп до цели',list.map(g=>{
+   const days=Math.round((parse(T())-parse(g.from))/864e5)+1,left=Math.round((parse(g.end)-parse(T()))/864e5)+1,v=goalValue(g);
+   return line(g.title,n(v/days*7)+' / нед.','','Осталось '+n(Math.max(0,g.target-v))+' за '+left+' дн. По среднему темпу к сроку получится около '+n(Math.round(v*(days+left-1)/days))+'.');
+  }).join(''));
+  return h;
+ }
+
+ // Номера и количество аятов. Первые 23 позиции старого списка и интервалы сохраняются.
+ const counts=[0,7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+ const names='—|Аль-Фатиха|Аль-Бакара|Аль Имран|Ан-Ниса|Аль-Маида|Аль-Анам|Аль-Араф|Аль-Анфаль|Ат-Тауба|Юнус|Худ|Юсуф|Ар-Раад|Ибрахим|Аль-Хиджр|Ан-Нахль|Аль-Исра|Аль-Кахф|Марьям|Та Ха|Аль-Анбия|Аль-Хадж|Аль-Муминун|Ан-Нур|Аль-Фуркан|Аш-Шуара|Ан-Намль|Аль-Касас|Аль-Анкабут|Ар-Рум|Лукман|Ас-Саджда|Аль-Ахзаб|Саба|Фатыр|Я Син|Ас-Саффат|Сад|Аз-Зумар|Гафир|Фуссилят|Аш-Шура|Аз-Зухруф|Ад-Духан|Аль-Джасия|Аль-Ахкаф|Мухаммад|Аль-Фатх|Аль-Худжурат|Каф|Аз-Зарият|Ат-Тур|Ан-Наджм|Аль-Камар|Ар-Рахман|Аль-Вакиа|Аль-Хадид|Аль-Муджадиля|Аль-Хашр|Аль-Мумтахана|Ас-Сафф|Аль-Джумуа|Аль-Мунафикун|Ат-Тагабун|Ат-Талак|Ат-Тахрим|Аль-Мульк|Аль-Калям|Аль-Хакка|Аль-Мааридж|Нух|Аль-Джинн|Аль-Муззаммиль|Аль-Муддассир|Аль-Кыяма|Аль-Инсан|Аль-Мурсалят|Ан-Наба|Ан-Назиат|Абаса|Ат-Таквир|Аль-Инфитар|Аль-Мутаффифин|Аль-Иншикак|Аль-Бурудж|Ат-Тарик|Аль-Аля|Аль-Гашия|Аль-Фаджр|Аль-Баляд|Аш-Шамс|Аль-Ляйль|Ад-Духа|Аш-Шарх|Ат-Тин|Аль-Аляк|Аль-Кадр|Аль-Баййина|Аз-Зальзаля|Аль-Адият|Аль-Кариа|Ат-Такасур|Аль-Аср|Аль-Хумаза|Аль-Филь|Курайш|Аль-Маун|Аль-Каусар|Аль-Кафирун|Ан-Наср|Аль-Масад|Аль-Ихляс|Аль-Фаляк|Ан-Нас'.split('|');
+ const sura=j=>S.suras.find(x=>x.no===j||x.n===SURAS0[j===1?0:j>=95?115-j:-1]);
+ const ayats=j=>Array.from({length:counts[j]},(_,a)=>+S.ayat?.[j]?.[a]||0);
+ const verses=j=>ayats(j).filter(v=>v===2).length;
+ const link=(url,t)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${t} ↗</a>`;
+ function practice(tab=0,k=T(),j=prefs().sura||1,keep=false){
+  if(!valid(k)||!counts[j])return;
+  const tabs=chips([['practice:0:'+k,'Коран',!tab],['practice:1:'+k,'Намаз',tab]]);
+  let h='';
+  if(tab){
+   const slots=prayerSlots(k),d=getDay(k);
+   h=box('Намазы · '+fmtD(parse(k)),PRAYERS.map((name,i)=>slots.includes(i)?line(name,['Без отметки','✓ Вовремя','↻ Восполнен'][prayerMark(d,i)],'pray:'+k+':'+i):line(name,'Не требуется')).join('')+hint('Нажми ещё раз для восполненного намаза, ещё раз — чтобы снять отметку.'))+
+   box('Шафиитский мазхаб',gxFold('Основа намаза',hint('Краткая памятка для повторения с учителем. Намерение в сердце, вступительный такбир, для обязательного намаза стоя при возможности. В каждом ракаате читают «Аль-Фатиху», совершают поясной поклон, выпрямляются, затем два земных поклона с сидением между ними. Сохраняй спокойствие в каждой позе. В завершение сидя читают последний ташаххуд и салават Пророку ﷺ, затем произносят салям. Важен порядок действий.')+link('https://islamqa.org/shafii/qibla-shafii/33309/','Обязательные элементы · Qibla'))+
+   gxFold('Сунны и витр',hint('После иша и его сунны до наступления фаджра можно совершить витр. Минимум — один ракаат. Один из рекомендуемых вариантов — два ракаата с салямом, затем ещё один с отдельным салямом.')+link('https://seekersguidance.org/answers/prayer-shafii-fiqh/what-is-the-best-way-to-pray-witr/','Витр · SeekersGuidance')));
+  }else{
+   const options=names.slice(1).map((t,i)=>[String(i+1),(i+1)+'. '+t+' · '+counts[i+1]]);
+   const s=sura(j),a=ayats(j),r=verses(j),all=options.reduce((acc,[id])=>acc+verses(+id),0);
+   const review=options.map(([id])=>{
+    const z=+id,x=sura(z),repeat=ayats(z).flatMap((v,i)=>v===1?[i+1]:[]);
+    if(!repeat.length&&!(x?.s>=2))return '';
+    const when=x?.lr?shift(x.lr,x.iv||1):T();
+    return line(names[z],repeat.length||when<=T()?'Сегодня':fmtD(parse(when)),'sura:'+id,repeat.length?'Повторяю · '+repeat.slice(0,12).join(', ')+(repeat.length>12?'…':''):'Целиком');
+   }).join('');
+   h=box('Коран · 114 сур',gxSelect('nxSura','Сура и число аятов',options,String(j))+line('Помню аятов',r+' из '+counts[j])+gxBar(r,counts[j])+
+    hint('○ Не начат　↻ Повторяю　✓ Помню')+
+    '<div class="nxAyat">'+a.map((v,i)=>btn('ayat:'+j+':'+i,(i+1)+' '+['○','↻','✓'][v],v===2)).join('')+'</div>'+
+    line('Статус всей суры',SURA_ST[s?.s||0],'level:'+j)+hint('Статус суры меняется отдельно. Отмечено по памяти во всём Коране · '+n(all)+' из 6 236 аятов.'))+
+    box('Моё повторение',(review||hint('Отметь аят для повторения или укажи выученную суру.'))+btn('tool:suras','Расписание и проверка'));
+  }
+  show('Моя практика','Вера',tabs+h+hint('Только для тебя · без рейтинга и игровых наград'),keep);
+ }
+
+ // PIN защищает интерфейс. Зашифрованные копии используют отдельный пароль.
+ const pinKey=LS+'-local-pin',lock=document.createElement('dialog');
+ lock.id='nxLock';document.body.append(lock);
+ const secret=(id,t,pin=false)=>gxField(id,t,'','password','autocomplete="off" required '+(pin?'inputmode="numeric" pattern="[0-9]{6}" maxlength="6"':'minlength="10" maxlength="256"'));
+ const salt=()=>b64(crypto.getRandomValues(new Uint8Array(16)));
+ const sealed=async(pass,data)=>{
+  const s=salt(),k=await derive(pass,s,600000);
+  return {format:'ihsan-sealed-1',salt:s,...await encObj(k,data)};
+ };
+ async function unseal(pass,packet){
+  try{return await decObj(await derive(pass,packet.salt,600000),packet)}catch{throw Error('Неверный код или повреждённый файл.')}
+ }
+ const pinOn=()=>!storageBlocked&&!!localStorage.getItem(pinKey);
+ let fails=0,wait=0;
+ async function verify(pin){
+  if(wait>Date.now())throw Error('Повтори через '+Math.ceil((wait-Date.now())/1000)+' с.');
+  try{
+   if((await unseal(pin,JSON.parse(localStorage.getItem(pinKey))))?.pin!==true)throw Error();
+   fails=0;wait=0;
+  }catch{if(++fails>=5)wait=Date.now()+30000;throw Error('PIN не подошёл.')}
+ }
+ function block(){
+  if(!pinOn()||lock.open)return;
+  document.body.classList.add('nxLocked');
+  lock.innerHTML=banner('Ихсан','Личные записи')+form('unlock',secret('pin','PIN · 6 цифр',true),'Открыть');
+  lock.showModal();
+ }
+ lock.oncancel=e=>e.preventDefault();
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)block()});
+ window.addEventListener('pagehide',block);
+ window.addEventListener('storage',e=>{if(e.key===pinKey){if(pinOn())block();else unlock()}});
+ function unlock(){lock.close();lock.innerHTML='';document.body.classList.remove('nxLocked')}
+ const lost='Утерянные коды восстановить нельзя. Сначала сохрани копию и запиши пароль к ней отдельно.';
+ function protect(){
+  const enabled=pinOn(),old=enabled?secret('old','Текущий PIN',true):'';
+  show('Защита записей','Настройки',box('На этом устройстве',
+   hint('PIN закрывает экран при запуске и сворачивании приложения. Данные в памяти устройства он не шифрует. У дневника свой пароль.')+
+   (enabled?btn('lock','Заблокировать сейчас'):'')+
+   gxFold(enabled?'Изменить PIN':'Установить PIN',hint(lost)+form('pin',old+secret('pin','Новый PIN · 6 цифр',true)+secret('again','Повтори PIN',true)))+
+   (enabled?gxFold('Отключить PIN',form('off',old,'Отключить')):'')+
+   line('Напоминание о копии',prefs().noReminder?'Выкл.':'Раз в неделю','reminder'))+
+   box('Резервная копия',line('Дней с записями',Object.keys(S.days).length)+line('Фотографии',[PH.before,PH.after].filter(Boolean).length)+
+    hint(S.lastExport?'Последняя выгрузка · '+new Date(S.lastExport).toLocaleDateString('ru-RU'):'Выгрузок пока нет.')+
+    hint('Обычная копия в настройках без пароля. Здесь можно зашифровать весь файл, включая фотографии. Сохрани также отдельный пароль от дневника.')+
+    form('seal',secret('pass','Пароль копии · от 10 символов')+secret('again','Повтори пароль'),'Подготовить зашифрованный файл')+
+    btn('restore','Открыть копию'))+btn('phone','Данные iPhone'));
+ }
+ function decrypt(packet){
+  return new Promise(resolve=>{
+   const d=document.createElement('dialog');
+   d.className='nxSecret';document.body.append(d);
+   d.innerHTML='<h3>Открыть защищённую копию</h3><form>'+secret('pass','Пароль копии')+'<p role="alert"></p><button class="btn pri">Открыть</button> <button type="button" class="btn">Отмена</button></form>';
+   d.querySelector('[type=button]').onclick=()=>d.close();
+   d.onclose=()=>{d.remove();resolve(null)};
+   d.onsubmit=async e=>{
+    e.preventDefault();
+    try{const data=await unseal(d.querySelector('input').value,packet);if(d.open){resolve(data);d.close()}}
+    catch{d.querySelector('[role=alert]').textContent='Неверный пароль или файл повреждён.'}
+   };d.showModal();
+  });
+ }
+ let backup='';
+ async function security(cmd,v){
+  if(!cryptoOK())throw Error('Открой приложение по HTTPS для защиты записей.');
+  if(cmd==='unlock'){await verify(v.pin);unlock();return}
+  if(cmd==='seal'){
+   if(v.pass!==v.again)throw Error('Пароли не совпадают.');
+   await Promise.all(['before','after'].map(async name=>{if(!PH[name])PH[name]=await idbGet('photo_'+name)}));
+   const packet=await sealed(v.pass,JSON.parse(await exportText()));
+   if(!gx.open||!gx.querySelector('[data-nxf=seal]'))return;
+   backup=JSON.stringify(packet);
+   show('Копия готова','Настройки',box('Файл защищён',hint('На iPhone выбери «Сохранить в Файлы». Проверь, что файл появился в выбранной папке.')+btn('download','Сохранить файл',true)));
+   return;
+  }
+  if(pinOn())await verify(v.old);
+  if(cmd==='off')localStorage.removeItem(pinKey);
+  else{
+   if(v.pin!==v.again)throw Error('Коды не совпадают.');
+   const box=await sealed(v.pin,{pin:true});
+   localStorage.setItem(pinKey,JSON.stringify(box));
+  }
+  protect();
+ }
+
+ // Только локальное чтение. В ZIP открываем один XML, без вложений, маршрутов и медкарт.
+ const fields={
+  steps:['Шаги','',200000],sleep:['Сон',' ч',24],active:['Активная энергия',' ккал',20000],rest:['Энергия покоя',' ккал',15000],
+  weight:['Вес',' кг',700],pulse:['Пульс в покое',' уд/мин',350],hrv:['Вариабельность пульса',' мс',2000],
+  workout:['Тренировки',' мин',1440],screen:['Экран',' мин',1440]
+ };
+ const healthLines=h=>Object.entries(fields).filter(([id])=>h[id]!=null).map(([id,[label,u]])=>line(label,val(h[id],u))).join('');
+ const types={StepCount:'steps',ActiveEnergyBurned:'active',BasalEnergyBurned:'rest',SleepAnalysis:'sleep',BodyMass:'weight',RestingHeartRate:'pulse',HeartRateVariabilitySDNN:'hrv'};
+ const tooBig='Слишком большой файл. Выбери дневные итоги CSV или JSON.';
+ async function exportStream(file){
+  if(!/\.zip$/i.test(file.name))return file.stream();
+  const part=async(i,len)=>new DataView(await file.slice(i,i+len).arrayBuffer());
+  const tail=await part(Math.max(0,file.size-65557),65557);
+  let p=tail.byteLength-22;
+  while(p>=0&&tail.getUint32(p,true)!==0x06054b50)p--;
+  if(p<0)throw Error('Архив повреждён.');
+  const size=tail.getUint32(p+12,true);
+  if(size>24000000)throw Error(tooBig);
+  const dir=await part(tail.getUint32(p+16,true),size);
+  for(let i=0;i+46<=size;){
+   const u=j=>dir.getUint16(i+j,true),v=j=>dir.getUint32(i+j,true);
+   if(v(0)!==0x02014b50)break;
+   const name=new TextDecoder().decode(new Uint8Array(dir.buffer,i+46,u(28)));
+   if(/(^|\/)(export|экспорт)\.xml$/i.test(name)){
+    if(v(24)>1500000000)throw Error(tooBig);
+    const head=await part(v(42),30),offset=v(42)+30+head.getUint16(26,true)+head.getUint16(28,true);
+    const stream=file.slice(offset,offset+v(20)).stream();
+    if(!u(10))return stream;
+    try{if(u(10)===8)return stream.pipeThrough(new DecompressionStream('deflate-raw'))}catch{}
+    throw Error('Распакуй ZIP в «Файлах» и выбери export.xml.');
+   }
+   i+=46+u(28)+u(30)+u(32);
+  }
+  throw Error('Не найден export.xml. Распакуй архив и выбери XML из «Здоровья».');
+ }
+ function cleaned(rows){
+  const out={};
+  for(const [k,r] of Object.entries(rows)){
+   if(!valid(k)||!r)continue;
+   for(const [id,[,,max]] of Object.entries(fields)){
+    const x=num(r[id]);
+    if(x==null||x<0||x>max||!x&&['weight','rest','pulse'].includes(id))continue;
+    (out[k]||={})[id]=['steps','screen','workout'].includes(id)?Math.round(x):Math.round(x*100)/100;
+   }
+  }
+  if(!Object.keys(out).length)throw Error('В файле нет подходящих записей. Проверь даты и поля.');
+  return out;
+ }
+ async function readHealth(file,progress){
+  if(/\.(json|csv)$/i.test(file.name)){
+   if(file.size>5000000)throw Error(tooBig);
+   const raw=(await file.text()).trim();
+   let data;
+   if(/\.json$/i.test(file.name))data=JSON.parse(raw);
+   else{
+    const [header,...lines]=raw.split(/\r?\n/),cols=header.split(/[,;]/).map(v=>v.trim());
+    data=lines.map(l=>Object.fromEntries(l.split(/[,;]/).map((v,i)=>[cols[i],v.trim()])));
+   }
+   return cleaned(Object.fromEntries([data].flat().filter(r=>valid(r?.date)).map(r=>[r.date,r])));
+  }
+  const reader=(await exportStream(file)).getReader(),decoder=new TextDecoder();
+  const rows={},sources=new Map(),sleep=[],totals=new Map();
+  const stamp=t=>Date.parse(t.replace(' ','T').replace(/ ([-+]\d\d)(\d\d)$/,'$1:$2'));
+  let length=0,chunk='',seenEnd=false,at=performance.now();
+  function record(tag){
+   const attrs=Object.fromEntries([...tag.matchAll(/\b(type|value|unit|startDate|endDate|sourceName)="([^"]*)"/g)].map(m=>[m[1],m[2]]));
+   const id=tag.startsWith('<Workout')?'workout':types[attrs.type?.replace(/^HK(Quantity|Category)TypeIdentifier/,'')];
+   if(!Object.hasOwn(fields,id)||!attrs.startDate)return;
+   const {startDate:start,endDate:end,value,unit,sourceName:source}=attrs,k=start.slice(0,10);
+   if(!/^\d{4}-\d\d-\d\d$/.test(k)||k>T())return;
+   if(id==='sleep'){
+    if(end&&/Asleep/i.test(value))sleep.push([stamp(start),stamp(end),end.slice(0,10)]);
+    return;
+   }
+   let x=id==='workout'&&end?(stamp(end)-stamp(start))/60000:+value;
+   if(!Number.isFinite(x)||x<0)return;
+   const r=rows[k]||={};
+   if(id==='weight'){
+    if(!['kg','lb','g'].includes(unit))return;
+    if(start>(r.last||'')){r.last=start;r.weight=x*(unit==='lb'?.45359237:unit==='g'?.001:1)}
+   }else if(['pulse','hrv'].includes(id)){
+    const t=totals.get(k+id)||[0,0];t[0]+=x;t[1]++;totals.set(k+id,t);r[id]=t[0]/t[1];
+   }else{
+    if(id==='active'||id==='rest'){
+     if(unit==='kJ')x/=4.184;else if(unit==='cal')x/=1000;else if(unit!=='kcal')return;
+    }
+    const token=k+id+'|'+source,total=(sources.get(token)||0)+x;
+    sources.set(token,total);r[id]=Math.max(r[id]||0,total);
+   }
+  }
+  try{
+   for(;;){
+    const {value,done}=await reader.read();if(done)break;
+    length+=value.byteLength;
+    if(length>1500000000)throw Error(tooBig);
+    chunk+=decoder.decode(value,{stream:true});
+    const cut=chunk.lastIndexOf('>');
+    if(cut<0){if(chunk.length>2000000)throw Error('Проверь формат XML.');continue}
+    const complete=chunk.slice(0,cut+1);chunk=chunk.slice(cut+1);
+    if(complete.includes('</HealthData>'))seenEnd=true;
+    for(const m of complete.matchAll(/<(?:Record|Workout)\s[^<>]*>/g))record(m[0]);
+    if(performance.now()-at>100){
+     if(!progress(length))throw Error('Чтение отменено.');
+     await new Promise(resolve=>setTimeout(resolve,0));at=performance.now();
+    }
+   }
+  }finally{reader.cancel().catch(()=>{})}
+  if(!seenEnd)throw Error('Нужен полный XML из приложения «Здоровье».');
+  let span;
+  for(const [a,b,k] of sleep.sort((x,y)=>x[0]-y[0])){
+   if(!(a<b&&b-a<86400000))continue;
+   if(span&&a<=span[1]+1800000){span[3]+=Math.max(0,b-Math.max(a,span[1]));if(b>span[1]){span[1]=b;span[2]=k}}
+   else{if(span)finishSleep();span=[a,b,k,b-a]}
+  }
+  function finishSleep(){const r=rows[span[2]]||={};r.sleep=(r.sleep||0)+span[3]/36e5}
+  if(span)finishSleep();
+  return cleaned(rows);
+ }
+ let pending;
+ function phone(tab=0,k=T()){
+  pending=null;
+  show('Данные iPhone','Настройки',chips([['phone','Здоровье',!tab],['phone:1','Экранное время',tab]])+
+   (tab?box('Экранное время',hint('Перенеси итог из «Настройки → Экранное время → Вся активность».')+
+    form('screen',dateField('screenDate',k)+gxField('minutes','Всего, мин',gxDaily(k).screen,'number','max="1440" required'))+btn('insight:2','Сопоставить с чтением')):
+   box('Импорт из «Здоровья»',hint('На iPhone открой «Здоровье» → профиль → «Экспортировать все данные здоровья». Сохрани ZIP в «Файлы». Выбери его здесь или распакуй и выбери export.xml.')+
+    '<label class="f">Файл на устройстве<input type="file" id="nxFile" accept=".zip,.xml,.csv,.json"></label><p role="status" id="nxRead"></p>'+
+    hint('Данные обрабатываются на устройстве. После сверки сохраняются только выбранные дневные итоги. Автоматической синхронизации нет.')+
+    gxFold('Сводка из «Команд»',hint('CSV с заголовком или JSON с полем date и дневными итогами. Одна строка на дату. Дробные числа с точкой. Ненужные поля можно пропустить.')+'<code>date,steps,sleep,active,rest,weight,pulse,hrv,workout,screen<br>2026-01-01,8000,7.5,450,1700,75,60,48,35,120</code>'))+
+   box('Расход энергии',btn('source:'+k,'Сверить за день')+hint('Можно выбрать активную энергию iPhone вместо расчёта по тренировкам и шагам.'))));
+ }
+ function source(k){
+  if(!valid(k))return;
+  const h=S.health?.[k]||{},a=activitySummary(k,true);
+  show('Сверка расхода','iPhone',box('Источник данных',dateField('nxSource',k)+
+   line('Активность «Ихсана»',val(a.estimate,' ккал'))+line('Активность iPhone',val(h.active,' ккал'))+
+   line('Покой',val(a.base,' ккал'))+line('Общий расход',val(fdEnergy(k).burn,' ккал'))+
+   (h.active!=null?btn('switch:'+k,a.apple?'Вернуть расчёт «Ихсана»':'Взять активность iPhone',true):hint('За этот день нет выгрузки активной энергии.'))+
+   hint('Активность iPhone заменяет оценку по шагам и занятиям. В этом режиме используем и импорт покоя, если он есть. Сегодня итог предварительный.'))+btn('phone','К импорту'));
+ }
+ function existing(k,id){
+  if(id==='screen')return num(gxDaily(k).screen);
+  if(id==='weight'){const m=S.measures.find(r=>r.d===k&&r.w>0);if(m)return +m.w}
+  if(!['steps','weight','sleep'].includes(id))return num(S.health?.[k]?.[id]);
+  const x=num(getDay(k)?.n?.[id]);
+  return x==null?null:id==='steps'?x*1000:x;
+ }
+ function preview(rows){
+  pending=rows;
+  const keys=Object.keys(rows).sort(),last=keys.at(-1),first=keys[0];
+  const options=Object.entries(fields).map(([id,[label]])=>{
+   const dates=keys.filter(k=>rows[k][id]!=null);
+   return dates.length?check(id,label+' · '+dates.length+' дн.',['steps','sleep','active'].includes(id)):'';
+  }).join('');
+  show('Сверка записей','iPhone',hint('Суммы шагов, энергии и минут тренировок берём по одному источнику с наибольшим итогом за день для каждого показателя. Цифры могут отличаться от «Здоровья». Сон — по дате пробуждения. Тренировки сохраняем для справки.')+
+   form('health',box('Выбери показатели',options)+dateField('from',[first,shift(last,-27)].sort().at(-1),'С какой даты')+dateField('to',last,'По какую дату')+
+    check('replace','Заменить отличающиеся записи за выбранные даты')+check('use','Использовать активность iPhone в расчёте расхода')+
+    '<div id="nxDiff"></div>','Подтвердить импорт')+btn('phone','Отменить'));
+  compare(gx.querySelector('form'));
+ }
+ function compare(f){
+  const v=Object.fromEntries(new FormData(f)),edits=[],list=[];
+  let skip=0;
+  for(const k of Object.keys(pending).sort().reverse()){
+   if(k<v.from||k>v.to)continue;
+   let h='';
+   for(const [id,x] of Object.entries(pending[k])){
+    if(!v[id])continue;
+    const old=existing(k,id),fixed=id==='weight'&&S.measures.some(m=>m.d===k&&m.w>0);
+    const same=old!=null&&Math.abs(old-x)<.00001;
+    const ignore=same||fixed||old!=null&&!v.replace;
+    if(ignore)skip++;else edits.push([k,id,x]);
+    h+=line(fields[id][0],val(x,fields[id][1]),'',same?'Уже есть':fixed?'Сохраним замер':old!=null?(ignore?'Оставим ':'Заменим ')+n(old):'Добавим');
+   }
+   if(h)list.push([k,h]);
+  }
+  f.querySelector('#nxDiff').innerHTML=hint('Будет записано · '+edits.length+'   Пропущено · '+skip)+'<div class="nxReview"></div>';
+  const review=f.querySelector('.nxReview');
+  let i=0;
+  function more(){
+   const page=list.slice(i,i+14);
+   review.insertAdjacentHTML('beforeend',page.map(([date,h])=>gxFold(date,h)).join(''));
+   i+=page.length;
+   if(i<list.length){
+    const button=document.createElement('button');button.type='button';button.className='btn';button.textContent='Ещё даты · '+(list.length-i);
+    button.onclick=()=>{button.remove();more()};review.append(button);
+   }
+  }
+  more();
+  f.querySelector('details')?.setAttribute('open','');
+  return edits;
+ }
+ function applyHealth(f,v){
+  if(!pending||v.from>v.to)throw Error('Проверь диапазон дат.');
+  const edits=compare(f);
+  if(!edits.length)throw Error('Новых значений нет. Проверь показатели и даты.');
+  const original=JSON.stringify(S);
+  if(edits.length>100000)throw Error('Выбери более короткий период.');
+  for(const [k,id,x] of edits){
+   if(['sleep','weight','steps'].includes(id))ensureDay(k).n[id]=id==='steps'?x/1000:x;
+   else if(id==='screen')(growth().daily[k]||={}).screen=x;
+   else{
+    const h=(S.health||={})[k]||={};h[id]=x;
+    if(id==='active')h.use=!!v.use;
+   }
+  }
+  if(!save(true)){S=JSON.parse(original);throw Error('Не хватило места. Выбери меньше дней.')}
+  pending=null;render();
+  const k=edits[0][0];
+  show('Импорт завершён','iPhone',box('Сохранено значений · '+edits.length,btn('cal:'+k,'В календарь')+btn('source:'+k,'Сверить расход')));
+ }
+
+ function action(code){
+  const [cmd,a,b]=code.split(':'),k=T(),p=prefs();
+  switch(cmd){
+   case 'gx':return gxAction(code.slice(3));
+   case 'tool':gx.close();pathTab=a;if(view==='path'){render();window.scrollTo(0,0)}else location.hash='#path';return;
+   case 'journal':gx.close();diaryDate=a||k;diaryCache=null;location.hash='#diary';return;
+   case 'cal':return calendar(a);
+   case 'insight':return insight(+a||0);
+   case 'week':return week(a);
+   case 'body':return body(!!a);
+   case 'custom':return custom();
+   case 'shortcut':{const s=new Set(p.quick||[]);if(s.has(+a))s.delete(+a);else s.add(+a);p.quick=[...s];saveRender();return custom()}
+   case 'tick':{
+    const x=a==='focus'?p.focusWeeks?.[key(monday(today()))]:p[a];
+    if(!x)return;
+    if(a==='nextStep'&&Object.keys(x.log).length)x.log={};else if(x.log[k])delete x.log[k];else x.log[k]=1;
+    saveRender();if(gx.open)gxAction('vision');return;
+   }
+   case 'experiment':
+    if(p.experiment?.id===+a&&p.experiment.end>=k)delete p.experiment;
+    else p.experiment={id:+a,title:focusNames[a],start:k,end:shift(k,6),log:{}};
+    saveRender();return insight(+a);
+   case 'focus':{
+    const start=key(addD(monday(today()),7)),target=week()[a];
+    const weeks=p.focusWeeks||={};
+    if(weeks[start]?.id===+a)delete weeks[start];
+    else weeks[start]={...target,id:+a,start,end:shift(start,6),log:{}};
+    saveRender();return week();
+   }
+   case 'sets':return lift(a,b);
+   case 'template':return lift(k,undefined,true);
+   case 'history':return openWorkoutHistory(a);
+   case 'addSet':{
+    const rows=gx.querySelectorAll('.nxSet');
+    if(rows.length>=50)return;
+    const row=rows[rows.length-1],copy=row.cloneNode(true);
+    copy.querySelector('select').value=row.querySelector('select').value;
+    copy.querySelector('[name=sets]').value=1;
+    row.after(copy);volume();copy.scrollIntoView({block:'center'});return;
+   }
+   case 'practice':return practice(+a||0,b);
+   case 'pray':{
+    if(!valid(a)||!prayerSlots(a).includes(+b))return;
+    const d=ensureDay(a);d.p[b]=(prayerMark(d,b)+1)%3;saveRender();return practice(1,a,undefined,true);
+   }
+   case 'sura':p.sura=+a;save();return practice();
+   case 'ayat':{
+    const arr=ayats(+a);arr[b]=(arr[b]+1)%3;
+    (S.ayat||={})[a]=arr.join('');p.sura=+a;save(true);return practice(0,k,+a,true);
+   }
+   case 'level':{
+    let s=sura(+a);
+    if(!s){s={no:+a,n:names[a],s:0};S.suras.push(s)}
+    s.s=(s.s+1)%4;if(s.s>=2&&!s.lr){s.lr=k;s.iv=1}
+    saveRender();return practice(0,k,+a,true);
+   }
+   case 'undoDeposit':{
+    const list=S.savings.entries,x=list.at(-1);
+    if(x?.transfer&&x.date===a){list.pop();saveRender();gxAction('money:'+a)}return;
+   }
+   case 'protect':return protect();
+   case 'reminder':p.noReminder=!p.noReminder;p.remindWeekly=!p.noReminder;saveRender();return protect();
+   case 'lock':return block();
+   case 'restore':gx.close();$('#importFile').click();return;
+   case 'download':if(backup){doExport(backup,'ihsan-private-'+T()+'.json');gx.close()}return;
+   case 'phone':return phone(+a||0,b);
+   case 'source':return source(a);
+   case 'switch':{const h=S.health[a];h.use=!h.use;saveRender();return source(a)}
+  }
+ }
+ gx.addEventListener('close',()=>{if(!gx.open){pending=null;backup='';if(gx.querySelector('[data-nxf],.nxBanner'))gx.innerHTML=''}});
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-nx]');if(!b||lock.open)return;
+  if(b.dataset.nx.startsWith('adjust:')){
+   const [,id,delta]=b.dataset.nx.split(':'),input=b.closest('.nxSet').querySelector('[name="'+id+'"]');
+   input.value=Math.min(+input.max,Math.max(id==='kg'?0:1,Math.round((+input.value+(id==='kg'?2.5:1)*delta)*100)/100));
+   volume();return;
+  }
+  if(b.dataset.nx==='removeSet'){
+   if(gx.querySelectorAll('.nxSet').length>1)b.closest('.nxSet').remove();
+   volume();return;
+  }
+  action(b.dataset.nx);
+ });
+ gx.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.closest('.nxSet'))volume();
+  if(t.name==='nxSlider')gx.querySelector('.nxPhotos').style.setProperty('--cut',t.value+'%');
+ });
+ gx.addEventListener('change',async e=>{
+  const t=e.target;
+  if(t.name==='nxCalendar')return calendar(t.value);
+  if(t.name==='nxSource')return source(t.value);
+  if(t.name==='nxSura')return action('sura:'+t.value);
+  if(t.name==='screenDate'&&valid(t.value))return phone(1,t.value);
+  if(t.closest('[data-nxf=health]'))compare(t.form);
+  if(t.id==='nxFile'&&t.files.length){
+   const el=$('#nxRead');t.disabled=true;el.textContent='Читаем файл на устройстве…';
+   try{
+    const rows=await readHealth(t.files[0],x=>{el.textContent='Прочитано · '+Math.ceil(x/1048576)+' МБ';return gx.open&&el.isConnected});
+    if(gx.open&&el.isConnected)preview(rows);
+   }catch(error){el.textContent=error instanceof SyntaxError?'Проверь формат JSON.':error.message;t.value='';t.disabled=false}
+  }
+ });
+ document.addEventListener('submit',async e=>{
+  const f=e.target;if(!f.dataset.nxf)return;
+  e.preventDefault();if(f.dataset.busy)return;
+  const [cmd,a,b]=f.dataset.nxf.split(':'),v=Object.fromEntries(new FormData(f));
+  f.dataset.busy='1';
+  try{
+   if(cmd==='sets')return saveSets(f,a,b,v);
+   if(cmd==='health')return applyHealth(f,v);
+   if(cmd==='screen'){
+    if(!valid(v.screenDate)||!Number.isInteger(+v.minutes))throw Error('Проверь дату и минуты.');
+    (growth().daily[v.screenDate]||={}).screen=+v.minutes;saveRender();return calendar(v.screenDate);
+   }
+   if(cmd==='nextStep'){
+    const title=v.title.trim();
+    if(title)prefs().nextStep={title,start:T(),log:{}};else delete prefs().nextStep;
+    saveRender();return gxAction('vision');
+   }
+   if(cmd==='deposit'){
+    const amount=moneyAmount(v.amount);
+    if(!amount||!valid(a)||S.savings.currency!=='RUB')throw Error('Проверь сумму и дату.');
+    S.savings.entries.push({date:a,amount,transfer:true});saveRender();return gxAction('money:'+a);
+   }
+   await security(cmd,v);
+  }catch(err){f.querySelector('[role=alert]').textContent=err.message}
+  finally{delete f.dataset.busy}
+ });
+ return {btn,chips,block,daily,steps,funds,banner,decrypt};
+})();
+
 /* ================== СТАРТ ================== */
 (async function init(){ if(storageBlocked)return;
   applyTheme(); try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { applyTheme(); render(); }); } catch(e){}
   // приложение на экране «Домой» было установлено с адресом #today — теперь первым открывается город (один раз за запуск)
   if ((matchMedia('(display-mode: standalone)').matches || navigator.standalone) && location.hash === '#today' && !sessionStorage.getItem('opened')) history.replaceState(null, '', '#town');
   try { sessionStorage.setItem('opened', '1'); } catch(e){}
-  route();
+  NX.block();route();
   // Офлайн-режим (PWA): только по https или на localhost. При открытии файла двойным щелчком (file://) ничего не делаем.
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost','127.0.0.1'].includes(location.hostname)))
   {
