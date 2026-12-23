@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="ihsan-version" content="v84">
+<meta name="ihsan-version" content="v85">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#15140f">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -844,13 +844,25 @@ body.nxLocked>:not(#nxLock){visibility:hidden!important}
 #gx .costDay .chip{margin:0}
 .gymNav+button.gymEnergy .ic{flex-shrink:0}
 #costView .fdDayBar{touch-action:manipulation}
+.costFacts{font-size:13px;line-height:1.55;border-radius:12px;padding:9px 11px;background:var(--soft);margin:8px 0}
+.costHistoryRow{display:grid;grid-template-columns:58px repeat(3,minmax(0,1fr));align-items:center;text-align:right;font-size:13px;gap:4px;padding:11px 2px;border:0;border-bottom:1px solid var(--line);background:transparent;color:inherit;width:100%;font-variant-numeric:tabular-nums}
+.costHistoryRow>:first-child{text-align:left}
+.costHistoryRow small{grid-column:1/-1;text-align:left;color:var(--muted);font-size:12px;line-height:1.5}
+.costHistoryRow span{font-size:11px;color:var(--muted)}
+#gx .costHistoryRow:active{background:var(--soft)}
+#costHistory .fdDate{font-size:14px}
+#costHistory .fdDate label{text-align:center}
+#gx #costHistory .fdDate input{height:100%;margin:0}
+#costHistory .costModes button{white-space:nowrap;font-size:12px}
+.costMissed{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}
+.costMissed .btn{width:100%;margin-top:5px;font-size:13px}
 </style>
-<link rel="stylesheet" href="./valley.css?v=84"><link rel="stylesheet" href="./horizon.css?v=84">
+<link rel="stylesheet" href="./valley.css?v=85"><link rel="stylesheet" href="./horizon.css?v=85">
 </head>
 <body>
-<script src="./horizon.js?v=84"></script>
-<script src="./valley.js?v=84"></script>
-<script src="./valley-city.js?v=84"></script>
+<script src="./horizon.js?v=85"></script>
+<script src="./valley.js?v=85"></script>
+<script src="./valley-city.js?v=85"></script>
 <div class="app">
   <aside id="side"></aside>
   <main id="main"></main>
@@ -6390,12 +6402,16 @@ function activitySummary(k,includeRest=false){
   const estimate=hasLocal&&weight?gymKcal+cardio+fromSteps:null;
   const P=fdG().prof,h=Number(P.h),age=Number(P.a);
   const hdata=S.health?.[k],apple=hdata?.use===true&&num(hdata.active)!=null;
-  const source=apple?+hdata.active:estimate;
+  const liftMinutes=autoMinutes+rows.reduce((s,e)=>s+(e.type.startsWith('strength')?+e.minutes:0),0);
+  const cardioMinutes=rows.reduce((s,e)=>s+(e.type.startsWith('strength')?0:+e.minutes),0);
+  const addLift=!!(apple&&hdata.addLift&&liftMinutes),addCardio=!!(apple&&hdata.addCardio&&cardioMinutes);
+  const source=apple?+hdata.active+(addLift?gymKcal:0)+(addCardio?cardio:0):estimate;
   const active=source!==null||extra?(source||0)+extra:null;
   const restFromPhone=hdata?.rest>0&&(apple||!(h>0&&age>=18&&weight>0));
   const base=restFromPhone?+hdata.rest:h>0&&age>=18&&weight>0?10*weight+6.25*h-5*age+(P.sex==='f'?-161:5):null;
-  const incomplete=!apple&&!weight&&hasLocal;
+  const incomplete=!weight&&(apple?addLift||addCardio:hasLocal);
   return {steps,hasSteps,uncovered,loggedSteps,apple,estimate,restFromPhone,autoMinutes,extra,incomplete,
+    liftMinutes,cardioMinutes,addLift,addCardio,sleep:num(day?.n?.sleep),phoneMinutes:num(hdata?.workout),
     base:base>0?base:null,active,total:base>0&&active!==null&&!incomplete?base+active:null,weight,gymKcal,cardio,fromSteps};
 }
 function activityForm(k,cardio=false){
@@ -6836,11 +6852,12 @@ function fdStats(entries){
 }
 // Баланс сравнивает еду с оценкой за сутки, независимо от плана питания.
 function fdEnergy(k, intake=fdStats(fdG().log[k]||[])[0]){
-  const a=activitySummary(k,true),lacksTime=!a.apple&&a.autoMinutes>0;
+  const a=activitySummary(k,true),lacksTime=(!a.apple||a.addLift)&&a.autoMinutes>0;
   const eaten=intake.value==null?null:Math.round(intake.value);
   const burn=a.total==null?null:Math.round(a.total);
   const diff=eaten==null||burn==null||intake.partial?null:eaten-burn;
   const notes=[];
+  if(!a.apple&&S.health?.[k]?.active>0)notes.push('Активность iPhone ('+gxNum(S.health[k].active)+' ккал) сохранена, но не выбрана. Открой «Источник расхода».');
   if(a.incomplete)notes.push('Укажи вес для расчёта движения.');
   else if(a.base==null)notes.push('Для расхода за сутки заполни профиль взрослого — вес, рост, возраст и пол.');
   if(a.active==null&&!a.incomplete)notes.push('Внеси шаги или тренировку.');
@@ -6857,11 +6874,51 @@ function costParts(r){
    ${part(a.restFromPhone?'Покой · iPhone':'Покой за 24 часа',a.base)}
    ${a.apple?part('Активность · iPhone',+S.health[r.k].active):part(a.autoMinutes?'Силовая · ≈ '+a.autoMinutes+' мин':'Силовые',lift)+
     part('Кардио',a.weight?a.cardio:null)+part('Шаги вне кардио'+(a.hasSteps?' · '+gxNum(a.uncovered):''),a.weight&&a.hasSteps?a.fromSteps:null)}
+   ${a.addLift?part('Силовая без iPhone',lift):''}
+   ${a.addCardio?part('Кардио без iPhone',a.weight?a.cardio:null):''}
    ${a.extra?part('Другие нагрузки',a.extra):''}
    ${part('Активность всего',a.active)}
   </div>${!a.apple&&a.hasSteps&&a.loggedSteps?hintG('Из '+gxNum(a.steps)+' шагов '+gxNum(Math.min(a.steps,a.loggedSteps))+' уже учтено в ходьбе или беге.'):''}
-  ${a.apple?hintG('Выбран расход iPhone. Силовые, кардио и шаги отдельно не прибавляем. Если телефон не учитывал тренировки, выбери расчёт «Ихсана».'):''}
+  ${a.apple?hintG('Активная энергия iPhone уже включает замеченное телефоном движение. Шаги второй раз не прибавляем.'):''}
+  ${hintG('Расход во сне входит в покой за сутки. Часы сна показываем отдельно по дате пробуждения.')}
   ${r.lacksTime?hintG('Оценка для умеренной нагрузки · 40 с на подход, 90 с между подходами.'):''}`;
+}
+function costFacts(a){
+ const hours=a.sleep==null?'—':Math.floor(Math.round(a.sleep*60)/60)+' ч '+String(Math.round(a.sleep*60)%60).padStart(2,'0')+' мин';
+ const sports=[a.liftMinutes?'Силовая '+a.liftMinutes+' мин':'',a.cardioMinutes?'Кардио '+a.cardioMinutes+' мин':''].filter(Boolean);
+ return 'Шаги '+(a.hasSteps?gxNum(a.steps):'—')+' · Сон '+hours+'<br>'+(sports.join(' · ')||(a.phoneMinutes?'Тренировки iPhone · '+a.phoneMinutes+' мин':'Нет записанных тренировок'));
+}
+function costMissed(r){
+ const a=r.a;
+ if(!a.apple||!(a.liftMinutes||a.cardioMinutes))return '';
+ const item=(id,title,added,amount)=>gxButton('miss'+id+':'+r.k,(added?'Убрать':'Добавить')+' · '+title+' '+gxNum(Math.round(amount))+' ккал',added?'pri':'');
+ return '<div class="costMissed"><b>Тренировка без телефона?</b>'+
+  hintG('Добавляй только нагрузку, которая не попала в активность iPhone и «Другие нагрузки». За день учитываются все занятия выбранного вида.')+
+  (!a.weight?hintG('Сначала укажи вес в профиле.'):
+    (a.liftMinutes?item('Lift','Силовая',a.addLift,a.gymKcal):'')+(a.cardioMinutes?item('Cardio','Кардио',a.addCardio,a.cardio):''))+'</div>';
+}
+function openCostHistory(end=gxToday(),days=28){
+ if(!planDate(end)||end>gxToday()||![7,28,90].includes(days))return;
+ const shift=i=>key(addD(parse(end),i)),date=k=>k.slice(8)+'.'+k.slice(5,7);
+ const series=Array.from({length:days},(_,i)=>fdEnergy(shift(-i)));
+ const complete=series.filter(r=>r.diff!=null&&r.k!==gxToday());
+ const totals=field=>complete.reduce((s,r)=>s+r[field],0);
+ const display=x=>x==null?'—':gxNum(x);
+ const start=series.at(-1).k,next=[shift(days),gxToday()].sort()[0];
+ const html=`<section id="costHistory" class="fdDetail">
+  <div class="fdDate"><button class="navbtn" data-gx="ledger:${shift(-days)}:${days}" aria-label="Раньше">‹</button>
+  <label>${date(start)} – ${date(end)}.${end.slice(0,4)}<input type="date" max="${gxToday()}" value="${end}" aria-label="Конец периода"></label>
+  <button class="navbtn" data-gx="ledger:${next}:${days}" aria-label="Позже" ${end===gxToday()?'disabled':''}>›</button></div>
+  <div class="costModes">${[7,28,90].map(d=>`<button data-gx="ledger:${end}:${d}" aria-pressed="${d===days}">${d} дней</button>`).join('')}</div>
+  <b>Итог за полные дни · ${complete.length} из ${days}</b>
+  ${complete.length?fdEnergyStrip({eaten:totals('eaten'),burn:totals('burn'),diff:totals('diff')}):''}
+  ${hintG('Суммы в ккал за завершённые дни с питанием и расходом. Сегодня и неполные дни в сумму не входят. Нажми на дату для подробностей.')}
+  <div class="costHistoryRow"><span>Дата</span><span>Съедено</span><span>Расход</span><span>Баланс</span></div>
+  ${series.map(r=>`<button class="costHistoryRow" data-gx="calories:${r.k}"><b>${date(r.k)}</b><b>${display(r.eaten)}${r.partial?'*':''}</b><b>${display(r.burn)}</b><b>${r.diff>0?'+':''}${display(r.diff)}</b>
+    <small>${costFacts(r.a)}${r.burn==null&&r.a.active!=null?' · Активность '+display(Math.round(r.a.active))+' ккал':''}${r.partial?' · * Не все блюда с калориями':''}</small></button>`).join('')}
+  ${gxButton('calories:'+end,'К графику')}</section>`;
+ panelG('Баланс по дням',html);
+ gx.querySelector('#costHistory input').onchange=e=>openCostHistory(e.target.value,days);
 }
 function openCalories(selected=gxToday(),end=selected,balance=false){
  if(!planDate(selected)||!planDate(end)||selected>gxToday()||end>gxToday())return;
@@ -6894,8 +6951,11 @@ function openCalories(selected=gxToday(),end=selected,balance=false){
   ${!balance&&series.some(x=>x.partial)?hintG('* Питание заполнено частично.'):''}
   <div class="costDay"><b>${date(r.k)} · ${parse(r.k).getFullYear()}</b>${end!==todayKey||r.k!==todayKey?gxButton('calories','Сегодня','chip'):'<small>Предварительно</small>'}</div>
   ${fdEnergyStrip(r)}
+  <div class="costFacts">${costFacts(r.a)}</div>
+  ${gxButton('ledger:'+end+':28','История · 7, 28 и 90 дней')}
   ${r.issue?hintG(r.issue):''}
-  <div class="costActions">${gxButton('energy:'+r.k,'Шаги и расход','pri')}${gxButton('eatday:'+r.k,'Питание')}</div>
+  <div class="costActions">${gxButton('energy:'+r.k,'Шаги, сон и расход','pri')}${gxButton('eatday:'+r.k,'Питание')}</div>
+  ${costMissed(r)}
   ${costParts(r)}
   ${r.lacksTime?gxButton('strength:'+r.k,'Уточнить время силовой'):''}
   ${S.health?.[r.k]?.active!=null?NX.btn('source:'+r.k,'Источник расхода'):''}
@@ -6931,6 +6991,7 @@ function fdEnergyPanel(k){
   const r=fdEnergy(k), a=r.a, p=fdG().prof;
   const stepCount=a.hasSteps?String(a.steps):'';
   const fields=gxField('steps','Шаги за день, шт.',stepCount,'number','max="200000"')+
+    gxField('sleep','Сон, ч · по дате пробуждения',a.sleep??'','number','max="24"')+
     gxField('extra','Другие нагрузки за сутки, ккал',a.extra||'','number','max="20000"')+
     hintG('Только дополнительные активные калории, которые ещё не учтены в шагах, тренировках или iPhone. Это сумма за день, новое число заменяет старое.');
   const profile=`<div class="gxGrid">${gxField('h','Рост, см',p.h,'number','max="300"')}${gxField('a','Возраст, лет',p.a,'number','max="125"')}
@@ -7176,6 +7237,14 @@ function gxAction(action){
  }
  case 'esttime':strengthInput(gx.querySelector('#strengthForm'),true);return;
  case 'calories':openCalories(a);return;
+ case 'ledger':openCostHistory(a,+i);return;
+ case 'missLift':case 'missCardio':{
+  const h=S.health?.[a],field=cmd==='missLift'?'addLift':'addCardio';
+  if(!h?.use||!planDate(a)||a>k)return;
+  const previous=h[field];h[field]=!previous;
+  if(!save(true)){h[field]=previous;return toast('Не удалось сохранить выбор')}
+  render();openCalories(a);return;
+ }
  case 'eatday':
   if(!planDate(a)||a>k)return;
   if(fdDay()!==a){fdDate=a===k?'':a;fdReset()}
@@ -7254,11 +7323,14 @@ document.addEventListener('submit',async e=>{
    if(!planDate(a)||a>gxToday()||v.steps!==''&&!Number.isInteger(+v.steps))return error('Проверь дату и число шагов.');
    const p=fdG().prof;
    if(v.extra!==''&&!(+v.extra>=0&&+v.extra<=20000))return error('Проверь расход за день.');
+   if(v.sleep!==''&&!(+v.sleep>=0&&+v.sleep<=24))return error('Проверь длительность сна.');
    for(const id of ['a','w','h'])if(v[id]!==''&&!(+v[id]>0))return error('Проверь рост, возраст и вес.');
    if(+v.extra>0)(gymG().extraKcal||={})[a]=+v.extra;
    else if(gymG().extraKcal)delete gymG().extraKcal[a];
    if(v.steps===''){if(getDay(a)?.n)delete getDay(a).n.steps}
    else ensureDay(a).n.steps=+v.steps/1000;
+   if(v.sleep===''){if(getDay(a)?.n)delete getDay(a).n.sleep}
+   else ensureDay(a).n.sleep=+v.sleep;
    for(const id of ['a','w','h'])if(v[id]==='')delete p[id];else p[id]=+v[id];
    p.sex=v.sex;
    reopen='energy:'+a;
@@ -7768,7 +7840,7 @@ const NX=(()=>{
  };
  function shortcutRows(text){
   if(text.length>1000000)throw Error('Для сводки выбери текстовый файл до 1 МБ.');
-  const rows={};let repeated=0;
+  const rows={};let repeated=0,empty=0;
   const lines=text.replace(/^\uFEFF/,'').split(/\r\n?|\n/);
   for(const [index,line] of lines.entries()){
    if(!line.trim())continue;
@@ -7789,16 +7861,17 @@ const NX=(()=>{
      fail(name+' · проверь значение и единицу измерения.');
     r[id]=x;
    }
-   if(!Object.keys(r).length)fail('Нет чисел. Разблокируй iPhone и проверь доступ «Команд» к данным здоровья.');
+   if(!Object.keys(r).length){empty++;continue}
    if(rows[date])repeated++;
    rows[date]=Object.assign(rows[date]||{},r);
   }
-  if(!Object.keys(rows).length)throw Error('Сводка пуста. Выбери файл или вставь текст из «Команд».');
-  return {rows:cleaned(rows),repeated};
+  if(!Object.keys(rows).length)throw Error('Сводка пуста. Разблокируй iPhone и проверь доступ «Команд» к данным здоровья.');
+  return {rows:cleaned(rows),repeated,empty};
  }
  function shortcutGuide(){
-  return gxFold('Настроить на iPhone',`<p><a class="btn pri" style="display:block;text-align:center" href="./Ihsan.shortcut" download="Ihsan.shortcut">Скачать команду для iPhone</a></p>
-   <p>Открой файл в «Загрузках» и добавь команду. При первом запуске разреши чтение шагов и активной энергии в ккал. Команда скопирует сводку за вчера в буфер этого iPhone. Здесь нажми «Вставить», проверь числа и подтверди импорт.</p>
+  return gxFold('Настроить на iPhone',`<p><a class="btn pri" style="display:block;text-align:center" href="./Ihsan-7.shortcut" download="Ihsan-7.shortcut">Скачать за 7 дней</a></p>
+   <p><a class="btn" style="display:block;text-align:center" href="./Ihsan.shortcut" download="Ihsan.shortcut">Скачать только за вчера</a></p>
+   <p>Открой скачанный файл на iPhone и добавь команду. Разреши чтение шагов и активной энергии в ккал. Запусти команду на разблокированном телефоне. Она скопирует сводку. Вернись сюда, нажми «Вставить» и проверь числа.</p>
    <p>Если данные поступают с нескольких устройств, сравни суммы с «Здоровьем», чтобы исключить повторы.</p>
    <b>Собрать вручную для файла ihsan.txt</b><ol class="nxHow">
    <li>В «Файлах» создай папку «Ихсан» в разделе «На iPhone». В «Командах» нажми «+» и назови команду «Ихсан за вчера».</li>
@@ -7820,15 +7893,15 @@ const NX=(()=>{
  function shortcutPanel(){
   pending=null;
   const info=prefs().shortImport,quickOn=prefs().quick?.includes(4);
-  show('Из «Команд»','iPhone',box('Сводка за день',
-   hint('«Команды» собирают данные по расписанию. Выбери файл или вставь сводку, чтобы передать её в «Ихсан». Можно сразу за несколько дней.')+
+  show('Из «Команд»','iPhone',box('Шаги и активная энергия',
+   hint('Ihsan — только за вчера. Ihsan-7 — за 7 дней по вчера включительно. Обе команды доступны ниже в «Настроить на iPhone».')+
    '<input id="nxLocalFile" type="file" accept=".txt,text/plain" hidden><div class="nxTabs">'+btn('pickLocal','Выбрать ihsan.txt',true)+btn('pasteLocal','Вставить')+'</div>'+
    '<p role="status" id="nxLocalMsg" class="gxHint"></p>'+
    '<details id="nxManual" class="gxFold"><summary>Вставить вручную</summary>'+
    '<textarea class="in" rows="3" id="nxLocalText" maxlength="1000000" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Сводка из Команд" placeholder="Дата|Шаги|Активность"></textarea>'+btn('checkLocal','Проверить сводку')+'</details>'+
-   (info&&valid(info.date)?line('Последний импорт',fmtD(parse(info.date)),'cal:'+info.date,'Данные по '+fmtD(parse(info.through))):'')+
+   (info&&valid(info.through)?line('Последняя сводка',fmtD(parse(info.through)),'source:'+info.through,'Сверить расход за эту дату'):'')+
    hint('Файл остаётся на телефоне. «Ихсан» читает буфер только по нажатию.'))+
-   box('Быстрый доступ',line('На экране «Сегодня»',quickOn?'✓ Убрать':'Добавить','shortQuick')+shortcutGuide())+btn('phone','Все данные iPhone'));
+   box('Быстрый доступ',shortcutGuide()+line('На экране «Сегодня»',quickOn?'✓ Убрать':'Добавить','shortQuick'))+btn('phone','Загрузить историю из «Здоровья»'));
  }
  function loadShortcutText(text){
   const payload=shortcutRows(text);
@@ -7862,20 +7935,24 @@ const NX=(()=>{
    (tab?box('Экранное время',hint('Перенеси итог из «Настройки → Экранное время → Вся активность».')+
     form('screen',dateField('screenDate',k)+gxField('minutes','Всего, мин',gxDaily(k).screen,'number','max="1440" required'))+btn('insight:2','Сопоставить с чтением')):
     box('Без облака',line('Из «Команд»','Открыть','local','Локальный файл или вставка · настройка по шагам'))+
-   box('Импорт из «Здоровья»',hint('На iPhone открой «Здоровье» → профиль → «Экспортировать все данные здоровья». Сохрани ZIP в «Файлы». Выбери его здесь или распакуй и выбери export.xml.')+
+   box('Импорт из «Здоровья»',hint('Для сна, энергии покоя и прошлых недель открой «Здоровье» → профиль → «Экспортировать все данные здоровья». Сохрани ZIP в «Файлы» → «На iPhone». Выбери его здесь или распакуй и выбери export.xml.')+
     '<label class="f">Файл на устройстве<input type="file" id="nxFile" accept=".zip,.xml,.csv,.json,.txt"></label><p role="status" id="nxRead"></p>'+
     hint('Данные обрабатываются на устройстве. После сверки сохраняются только выбранные дневные итоги. Автоматической синхронизации нет.')+
     gxFold('Сводка из «Команд»',hint('CSV с заголовком или JSON с полем date и дневными итогами. Одна строка на дату. Дробные числа с точкой. Ненужные поля можно пропустить.')+'<code>date,steps,sleep,active,rest,weight,pulse,hrv,workout,screen<br>2026-01-01,8000,7.5,450,1700,75,60,48,35,120</code>'))+
-   box('Расход энергии',btn('source:'+k,'Сверить за день')+hint('Можно выбрать активную энергию iPhone вместо расчёта по тренировкам и шагам.'))));
+   box('Расход энергии',btn('source:'+(Object.keys(S.health||{}).filter(d=>valid(d)&&S.health[d]?.active!=null).sort().at(-1)||k),'Сверить за день')+hint('Откроется последняя дата с активной энергией iPhone. Дату можно изменить.'))));
  }
  function source(k){
   if(!valid(k))return;
   const h=S.health?.[k]||{},a=activitySummary(k,true);
   show('Сверка расхода','iPhone',box('Источник данных',dateField('nxSource',k)+
+   line('В расчёте',a.apple?'iPhone':'Ихсан')+
    line('Активность «Ихсана»',val(a.estimate,' ккал'))+line('Активность iPhone',val(h.active,' ккал'))+
+   (a.addLift?line('Силовая без iPhone',val(a.gymKcal,' ккал')):'')+(a.addCardio?line('Кардио без iPhone',val(a.cardio,' ккал')):'')+
    line('Покой',val(a.base,' ккал'))+(a.extra?line('Другие нагрузки',val(a.extra,' ккал')):'')+line('Общий расход',val(fdEnergy(k).burn,' ккал'))+
    (h.active!=null?btn('switch:'+k,a.apple?'Вернуть расчёт «Ихсана»':'Взять активность iPhone',true):hint('За этот день нет выгрузки активной энергии.'))+
-   hint('Активность iPhone заменяет оценку по шагам и занятиям. В этом режиме используем и импорт покоя, если он есть. Сегодня итог предварительный.'))+btn('phone','К импорту'));
+   hint('Активность iPhone заменяет оценку по шагам и занятиям. Сегодня итог предварительный.')+
+   (a.base==null?hint('Для полного расхода нужен профиль или энергия покоя из «Здоровья».')+btn('gx:energy:'+k,'Заполнить профиль'):'')+
+   btn('gx:calories:'+k,'Баланс калорий за неделю'))+btn('phone','К импорту'));
  }
  function existing(k,id){
   if(id==='screen')return num(gxDaily(k).screen);
@@ -7889,29 +7966,41 @@ const NX=(()=>{
   const keys=Object.keys(rows).sort(),last=keys.at(-1),first=keys[0];
   const options=Object.entries(fields).map(([id,[label]])=>{
    const dates=keys.filter(k=>rows[k][id]!=null);
-   return dates.length?check(id,label+' · '+dates.length+' дн.',!!local||['steps','sleep','active'].includes(id)):'';
+   return dates.length?check(id,label+' · '+dates.length+' дн.',!!local||['steps','sleep','active','rest'].includes(id)):'';
   }).join('');
   const period=first!==last;
-  const note=local?hint((period?'В файле '+keys.length+' дн.':'За '+fmtD(parse(first))+' '+first.slice(0,4)+' г.')+(local.repeated?' Повторных строк · '+local.repeated+'. Для каждого показателя взято последнее непустое значение.':'')+' Сверь значения перед сохранением.'):'';
+  const note=local?hint((period?keys.length+' дн. · '+fmtD(parse(first))+' — '+fmtD(parse(last)):'За '+fmtD(parse(first))+' '+first.slice(0,4)+' г.')+(local.empty?' Пустых строк с датой пропущено · '+local.empty+'.':'')+(local.repeated?' Повторных строк · '+local.repeated+'. Для каждого показателя взято последнее непустое значение.':'')+' Сверь значения перед сохранением.'):'';
+  const usePhone=keys.some(k=>rows[k].active!=null)?
+   check('use','Учитывать активные калории iPhone в расходе',prefs().phoneEnergy!==false)+
+   hint('Вместо оценки шагов и тренировок, чтобы не считать их дважды. Нулевые значения и ручной выбор источника проверяй в «Сверке расхода».'):
+   hint('В сводке нет активных калорий. Если есть шаги и вес, расход оценит «Ихсан».');
   show('Сверка записей','iPhone',local?note+shortReview():fullReview());
   function fullReview(){return hint('Суммы шагов, энергии и минут тренировок берём по одному источнику с наибольшим итогом за день для каждого показателя. Цифры могут отличаться от «Здоровья». Сон — по дате пробуждения. Тренировки сохраняем для справки.')+
-   form('health',box('Выбери показатели',options)+dateField('from',[first,shift(last,-27)].sort().at(-1),'С какой даты')+dateField('to',last,'По какую дату')+
-    check('replace','Заменить отличающиеся записи за выбранные даты')+check('use','Использовать активность iPhone в расчёте расхода')+
+   form('health',box('Выбери показатели',options)+
+    (period?'<div class="nxTabs"><button type="button" class="btn" data-span="week">Прошлая неделя</button><button type="button" class="btn" data-span="28">28 дней</button><button type="button" class="btn" data-span="90">90 дней</button></div>':'')+
+    dateField('from',[first,shift(last,-27)].sort().at(-1),'С какой даты')+dateField('to',last,'По какую дату')+
+    check('replace','Заменить отличающиеся записи за выбранные даты')+usePhone+
     '<div id="nxDiff"></div>','Подтвердить импорт')+btn('phone','Отменить')}
   function shortReview(){
    const picker=period?dateField('from',first,'С какой даты')+dateField('to',last,'По какую дату'):
     `<input type="hidden" name="from" value="${first}"><input type="hidden" name="to" value="${last}">`;
    return form('health','<input type="hidden" name="shortcut" value="1">'+
     gxFold('Выбрать показатели'+(period?' и даты':''),options+picker)+
-    '<div id="nxDiff"></div>'+check('replace','Заменить отличающиеся записи за выбранные даты')+
-    (keys.some(k=>rows[k].active!=null)?check('use','Для новых значений брать активность iPhone вместо расчёта по шагам и тренировкам',!!prefs().shortUse)+hint('Если на тренировке телефон лежал в стороне, оценка iPhone может быть неполной.'):''),
+    usePhone+'<div id="nxDiff"></div>'+check('replace','Заменить отличающиеся записи за выбранные даты'),
     'Подтвердить импорт')+btn('local','Отменить');
   }
-  compare(gx.querySelector('form'));
+  const f=gx.querySelector('[data-nxf=health]');
+  for(const button of f.querySelectorAll('[data-span]'))button.onclick=()=>{
+   const span=button.dataset.span,week=span==='week',to=week?shift(key(monday(today())),-1):last;
+   f.elements.from.value=week?shift(to,-6):[first,shift(to,1-Number(span))].sort().at(-1);
+   f.elements.to.value=to;
+   compare(f);
+  };
+  compare(f);
  }
  function compare(f){
   const v=Object.fromEntries(new FormData(f)),edits=[],list=[];
-  let skip=0;
+  let skip=0,enabled=0;
   for(const k of Object.keys(pending).sort().reverse()){
    if(k<v.from||k>v.to)continue;
    let h='';
@@ -7920,12 +8009,22 @@ const NX=(()=>{
     const old=existing(k,id),fixed=id==='weight'&&S.measures.some(m=>m.d===k&&m.w>0);
     const same=old!=null&&Math.abs(old-x)<.00001;
     const ignore=same||fixed||old!=null&&!v.replace;
-    if(ignore)skip++;else edits.push([k,id,x]);
-    h+=line(fields[id][0],val(x,fields[id][1]),'',same?'Уже есть':fixed?'Сохраним замер':old!=null?(ignore?'Оставим ':'Заменим ')+n(old):'Добавим');
+    let status=same?'Уже есть':fixed?'Сохраним замер':old!=null?(ignore?'Оставим ':'Заменим ')+n(old):'Добавим';
+    const saved=S.health?.[k];
+    if(id==='active'&&(!ignore||same)){
+     // Старые импорты сохраняли число без включения источника. Ручной выбор на дату сохраняем.
+     const use=saved?.manualSource?!!saved.use:x>0&&!!v.use;
+     if(!ignore)edits.push([k,id,x,use]);
+     else if(use&&!saved?.use){edits.push([k,'use',true]);enabled++;status='Включим в расход'}
+     else skip++;
+     status+=' · '+((ignore?saved?.use||use:use)?'в расчёте iPhone':'в расчёте «Ихсан»');
+    }else if(ignore)skip++;else edits.push([k,id,x]);
+    h+=line(fields[id][0],val(x,fields[id][1]),'',status);
    }
    if(h)list.push([k,h]);
   }
-  f.querySelector('#nxDiff').innerHTML=hint('Будет записано · '+edits.length+'   Пропущено · '+skip)+'<div class="nxReview"></div>';
+  f.querySelector('#nxDiff').innerHTML=hint('Дней в выборке · '+list.length+' · Изменений · '+edits.length+' · Без изменений · '+skip)+
+   (enabled?hint('Включим уже сохранённые калории iPhone в расход за '+enabled+' дн.'): '')+'<div class="nxReview"></div>';
   const review=f.querySelector('.nxReview');
   let i=0;
   function more(){
@@ -7944,25 +8043,32 @@ const NX=(()=>{
  function applyHealth(f,v){
   if(!pending||v.from>v.to)throw Error('Проверь диапазон дат.');
   const edits=compare(f);
-  if(!edits.length)throw Error('Новых значений нет. Проверь показатели и даты.');
+  if(!edits.length)throw Error('Новых значений нет. Проверь показатели и даты. Если числа изменились, проверь их и выбери замену записей.');
   const original=JSON.stringify(S);
   if(edits.length>100000)throw Error('Выбери более короткий период.');
-  for(const [k,id,x] of edits){
+  for(const [k,id,x,use] of edits){
    if(['sleep','weight','steps'].includes(id))ensureDay(k).n[id]=id==='steps'?x/1000:x;
    else if(id==='screen')(growth().daily[k]||={}).screen=x;
    else{
     const h=(S.health||={})[k]||={};h[id]=x;
-    if(id==='active')h.use=!!v.use;
+    if(id==='active')h.use=use;
    }
   }
-  if(v.shortcut){
-   prefs().shortImport={date:T(),through:edits[0][0]};
-   if(edits.some(row=>row[1]==='active'))prefs().shortUse=!!v.use;
-  }
+  const selected=Object.keys(pending).filter(d=>d>=v.from&&d<=v.to&&Object.keys(pending[d]).some(id=>v[id])).sort();
+  const k=selected.at(-1);
+  if(v.shortcut)prefs().shortImport={date:T(),through:k};
+  if(edits.some(row=>row[1]==='active'||row[1]==='use'))prefs().phoneEnergy=!!v.use;
   if(!save(true)){S=JSON.parse(original);throw Error('Не хватило места. Выбери меньше дней.')}
   pending=null;render();
-  const k=edits[0][0];
-  show('Импорт завершён','iPhone',box('Сохранено значений · '+edits.length,btn('cal:'+k,'В календарь')+btn('source:'+k,'Сверить расход')));
+  const count=new Set(edits.map(row=>row[0])).size,r=fdEnergy(k);
+  const used=selected.filter(d=>S.health?.[d]?.use&&S.health[d].active!=null).length;
+  show('Импорт завершён','iPhone',box('Обновлено дней · '+count,
+   hint('В расходе учтена активность iPhone за '+used+' дн. из '+selected.length+'.')+
+   line('Активность · '+fmtD(parse(k)),val(r.a.active,' ккал'),'',r.a.apple?'По данным iPhone'+(r.a.extra||r.a.addLift||r.a.addCardio?' и другим нагрузкам':''):'По расчёту «Ихсана»')+
+   (r.burn==null?hint(r.a.base==null?'Для полного расхода добавь профиль или энергию покоя.':'Недостаточно данных об активности.'):line('Расход с покоем',val(r.burn,' ккал')))+
+   btn('gx:calories:'+k,'Открыть график расхода',true)+
+   (selected.length>7?btn('gx:ledger:'+k+':'+(selected.length>28?90:28),'Баланс по дням'):'')+
+   chips([['source:'+k,'Сверить расход'],['cal:'+k,'В календарь']])));
  }
 
  function action(code){
@@ -8040,7 +8146,7 @@ const NX=(()=>{
    }
    case 'phone':return phone(+a||0,b);
    case 'source':return source(a);
-   case 'switch':{const h=S.health[a];h.use=!h.use;saveRender();return source(a)}
+   case 'switch':{const h=S.health?.[a];if(h?.active==null)return;h.use=!h.use;h.manualSource=true;saveRender();return source(a)}
   }
  }
  gx.addEventListener('close',()=>{if(!gx.open){pending=null;backup='';if(gx.querySelector('[data-nxf],.nxBanner'))gx.innerHTML=''}});

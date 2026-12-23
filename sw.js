@@ -1,8 +1,8 @@
 // Офлайн-режим «Ихсана». Кэширует только файлы приложения; данные (localStorage, IndexedDB) не трогает.
 // Устанавливаем только проверенную страницу этой версии. Прежняя версия работает до готовности новой.
-const VERSION = 'v84';
+const VERSION = 'v85';
 const CACHE = 'chetyre-sily-' + VERSION;
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './icons/ic1.png', './icons/ic2.png', './icons/ic3.png', './icons/ic4.png', './icons/ic5.png', './themes/warm.webp', './themes/journal.webp', './themes/twilight.webp','./valley.css','./valley.js','./valley-city.js','./day.jpg','./night.jpg','./sun.jpg','./paper.jpg','./horizon.js','./horizon.css','./Ihsan.shortcut'];
+const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './icons/ic1.png', './icons/ic2.png', './icons/ic3.png', './icons/ic4.png', './icons/ic5.png', './themes/warm.webp', './themes/journal.webp', './themes/twilight.webp','./valley.css','./valley.js','./valley-city.js','./day.jpg','./night.jpg','./sun.jpg','./paper.jpg','./horizon.js','./horizon.css','./Ihsan.shortcut','./Ihsan-7.shortcut'];
 
 async function installBuild(){
   const url=new URL('./index.html',self.registration.scope);
