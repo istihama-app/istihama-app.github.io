@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="ihsan-version" content="v83">
+<meta name="ihsan-version" content="v84">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#15140f">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -845,12 +845,12 @@ body.nxLocked>:not(#nxLock){visibility:hidden!important}
 .gymNav+button.gymEnergy .ic{flex-shrink:0}
 #costView .fdDayBar{touch-action:manipulation}
 </style>
-<link rel="stylesheet" href="./valley.css?v=83"><link rel="stylesheet" href="./horizon.css?v=83">
+<link rel="stylesheet" href="./valley.css?v=84"><link rel="stylesheet" href="./horizon.css?v=84">
 </head>
 <body>
-<script src="./horizon.js?v=83"></script>
-<script src="./valley.js?v=83"></script>
-<script src="./valley-city.js?v=83"></script>
+<script src="./horizon.js?v=84"></script>
+<script src="./valley.js?v=84"></script>
+<script src="./valley-city.js?v=84"></script>
 <div class="app">
   <aside id="side"></aside>
   <main id="main"></main>
@@ -7797,7 +7797,10 @@ const NX=(()=>{
   return {rows:cleaned(rows),repeated};
  }
  function shortcutGuide(){
-  return gxFold('Настроить на iPhone',`<ol class="nxHow">
+  return gxFold('Настроить на iPhone',`<p><a class="btn pri" style="display:block;text-align:center" href="./Ihsan.shortcut" download="Ihsan.shortcut">Скачать команду для iPhone</a></p>
+   <p>Открой файл в «Загрузках» и добавь команду. При первом запуске разреши чтение шагов и активной энергии в ккал. Команда скопирует сводку за вчера в буфер этого iPhone. Здесь нажми «Вставить», проверь числа и подтверди импорт.</p>
+   <p>Если данные поступают с нескольких устройств, сравни суммы с «Здоровьем», чтобы исключить повторы.</p>
+   <b>Собрать вручную для файла ihsan.txt</b><ol class="nxHow">
    <li>В «Файлах» создай папку «Ихсан» в разделе «На iPhone». В «Командах» нажми «+» и назови команду «Ихсан за вчера».</li>
    <li>Из текущей даты вычти 1 день. Действием «Форматировать дату» задай свой формат <code>yyyy-MM-dd</code>. Назови результат «Дата».</li>
    <li>Найди действие поиска образцов здоровья. Выбери «Шаги», дату начала за вчера, все записи без ограничения. В «Вычислить статистику» выбери сумму значений. Назови её «Шаги».</li>
