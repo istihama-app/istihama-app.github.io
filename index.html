@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="ihsan-version" content="v85">
+<meta name="ihsan-version" content="v86">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#15140f">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -857,12 +857,12 @@ body.nxLocked>:not(#nxLock){visibility:hidden!important}
 .costMissed{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}
 .costMissed .btn{width:100%;margin-top:5px;font-size:13px}
 </style>
-<link rel="stylesheet" href="./valley.css?v=85"><link rel="stylesheet" href="./horizon.css?v=85">
+<link rel="stylesheet" href="./valley.css?v=86"><link rel="stylesheet" href="./horizon.css?v=86">
 </head>
 <body>
-<script src="./horizon.js?v=85"></script>
-<script src="./valley.js?v=85"></script>
-<script src="./valley-city.js?v=85"></script>
+<script src="./horizon.js?v=86"></script>
+<script src="./valley.js?v=86"></script>
+<script src="./valley-city.js?v=86"></script>
 <div class="app">
   <aside id="side"></aside>
   <main id="main"></main>
@@ -7819,15 +7819,35 @@ const NX=(()=>{
    }
   }finally{reader.cancel().catch(()=>{})}
   if(!seenEnd)throw Error('Нужен полный XML из приложения «Здоровье».');
+  addSleep(rows,sleep);
+  return cleaned(rows);
+ }
+ // Один и тот же интервал может быть и общей записью, и отдельными фазами.
+ // Объединяем пересечения, короткие перерывы не включаем в длительность.
+ function addSleep(rows,sleep,dates=null){
   let span;
   for(const [a,b,k] of sleep.sort((x,y)=>x[0]-y[0])){
    if(!(a<b&&b-a<86400000))continue;
    if(span&&a<=span[1]+1800000){span[3]+=Math.max(0,b-Math.max(a,span[1]));if(b>span[1]){span[1]=b;span[2]=k}}
    else{if(span)finishSleep();span=[a,b,k,b-a]}
   }
-  function finishSleep(){const r=rows[span[2]]||={};r.sleep=(r.sleep||0)+span[3]/36e5}
+  function finishSleep(){
+   if(dates&&!dates.has(span[2]))return;
+   const r=rows[span[2]]||={};r.sleep=(r.sleep||0)+span[3]/36e5;
+  }
   if(span)finishSleep();
-  return cleaned(rows);
+ }
+ function sleepSegment(cols){
+  if(cols.length!==3)return null;
+  const [start,end,raw]=cols;
+  const stamp=/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:Z|[+-]\d\d:\d\d)$/;
+  if(!stamp.test(start)||!stamp.test(end)||!planDate(start.slice(0,10))||!planDate(end.slice(0,10)))return null;
+  const a=Date.parse(start),b=Date.parse(end);
+  if(!(b>a&&b-a<86400000))return null;
+  const stage=raw.toLowerCase().replace(/^hkcategoryvaluesleepanalysis/,'').replace(/[\s_()·:.,-]/g,'');
+  if(/^(?:0|2|awake|inbed|бодрствование|пробуждение|впостели|вкровати|безсна|неспит)$/.test(stage))return false;
+  if(!/^(?:1|3|4|5|(?:asleep)?(?:core|deep|rem|unspecified)|asleep|sleep|сон|восне|спит|(?:сон)?(?:базовый|основной|глубокий|быстрый|медленный|лёгкий|легкий|бдг|rem|неуточненный|неуточнённый)(?:сон)?|сонбезуточнения)$/.test(stage))return null;
+  return [a,b,end.slice(0,10)];
  }
 
  // «Команды» сохраняют строки локально. Читаем только выбранный файл или явно вставленный текст.
@@ -7842,12 +7862,23 @@ const NX=(()=>{
   if(text.length>1000000)throw Error('Для сводки выбери текстовый файл до 1 МБ.');
   const rows={};let repeated=0,empty=0;
   const lines=text.replace(/^\uFEFF/,'').split(/\r\n?|\n/);
+  const full=lines[0].trim()==='IHSAN7V2',sleep=[],dates=new Set();
+  let unknown=0;
   for(const [index,line] of lines.entries()){
    if(!line.trim())continue;
+   if(full&&line.trim()==='IHSAN7V2')continue;
    const cols=line.split('|').map(x=>x.trim());
    const date=cols.shift().replace(/^(\d\d)\.(\d\d)\.(\d{4})$/,'$3-$2-$1');
+   if(full&&date==='S'){
+    const segment=sleepSegment(cols);
+    if(segment)sleep.push(segment);
+    else if(segment===null)unknown++;
+    continue;
+   }
    const fail=t=>{throw Error('Строка '+(index+1)+' · '+t)};
    if(!valid(date))fail('Нужна дата в формате yyyy-MM-dd, не позднее сегодняшней.');
+   if(full)dates.add(date);
+   if(full&&cols.length!==3)fail('Ожидаются дата, шаги, активная энергия и энергия покоя.');
    if(!cols.length||cols.length>shortcutCols.length)fail('Разделяй дату и числа знаком |. Проверь порядок полей в инструкции.');
    const r={};
    for(const [i,raw] of cols.entries()){
@@ -7857,6 +7888,7 @@ const NX=(()=>{
     if(/^\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:[,.]\d+)?$/.test(value))value=value.replace(/[ \u00a0\u202f]/g,'');
     if(!/^\d+(?:[,.]\d+)?$/.test(value))fail(name+' · укажи число'+(unit?' в единицах «'+unit.trim()+'»':'')+'.');
     const x=Number(value.replace(',','.'));
+    if(full&&x===0)continue;
     if(x>max||(['weight','rest'].includes(id)&&!x)||(['steps','floors'].includes(id)&&!Number.isInteger(x)))
      fail(name+' · проверь значение и единицу измерения.');
     r[id]=x;
@@ -7865,13 +7897,21 @@ const NX=(()=>{
    if(rows[date])repeated++;
    rows[date]=Object.assign(rows[date]||{},r);
   }
+  if(full){
+   addSleep(rows,sleep,dates);
+   empty=[...dates].filter(d=>!rows[d]).length;
+  }
   if(!Object.keys(rows).length)throw Error('Сводка пуста. Разблокируй iPhone и проверь доступ «Команд» к данным здоровья.');
-  return {rows:cleaned(rows),repeated,empty};
+  return {rows:cleaned(rows),repeated,empty,full,unknown,days:dates.size};
  }
  function shortcutGuide(){
-  return gxFold('Настроить на iPhone',`<p><a class="btn pri" style="display:block;text-align:center" href="./Ihsan-7.shortcut" download="Ihsan-7.shortcut">Скачать за 7 дней</a></p>
+  return gxFold('Настроить на iPhone',`<p><a class="btn pri" style="display:block;text-align:center" href="./Ihsan-Health-7.shortcut" download="Ihsan-Health-7.shortcut">7 дней · с покоем и сном</a></p>
+   <p>Открой файл и добавь команду. Разреши чтение шагов, активной энергии, энергии покоя и сна. Для энергии выбери ккал.</p>
+   <p>Запусти команду на разблокированном телефоне. Вернись сюда, нажми «Вставить» и проверь числа. В буфере iPhone будут и отрезки сна. После импорта скопируй что-нибудь другое.</p>
+   <p>Сохраняются только итоги за дни до вчерашнего включительно. Сон относится к дате пробуждения. Время в постели без подтверждённого сна пропускаем.</p>
+   <b>Только шаги и активная энергия</b>
+   <p><a class="btn" style="display:block;text-align:center" href="./Ihsan-7.shortcut" download="Ihsan-7.shortcut">Скачать за 7 дней</a></p>
    <p><a class="btn" style="display:block;text-align:center" href="./Ihsan.shortcut" download="Ihsan.shortcut">Скачать только за вчера</a></p>
-   <p>Открой скачанный файл на iPhone и добавь команду. Разреши чтение шагов и активной энергии в ккал. Запусти команду на разблокированном телефоне. Она скопирует сводку. Вернись сюда, нажми «Вставить» и проверь числа.</p>
    <p>Если данные поступают с нескольких устройств, сравни суммы с «Здоровьем», чтобы исключить повторы.</p>
    <b>Собрать вручную для файла ihsan.txt</b><ol class="nxHow">
    <li>В «Файлах» создай папку «Ихсан» в разделе «На iPhone». В «Командах» нажми «+» и назови команду «Ихсан за вчера».</li>
@@ -7893,8 +7933,8 @@ const NX=(()=>{
  function shortcutPanel(){
   pending=null;
   const info=prefs().shortImport,quickOn=prefs().quick?.includes(4);
-  show('Из «Команд»','iPhone',box('Шаги и активная энергия',
-   hint('Ihsan — только за вчера. Ihsan-7 — за 7 дней по вчера включительно. Обе команды доступны ниже в «Настроить на iPhone».')+
+  show('Из «Команд»','iPhone',box('Активность, покой и сон',
+   hint('Ihsan-Health-7 собирает шаги, активную энергию, покой и сон за 7 полных дней. Запусти её на iPhone и нажми здесь «Вставить».')+
    '<input id="nxLocalFile" type="file" accept=".txt,text/plain" hidden><div class="nxTabs">'+btn('pickLocal','Выбрать ihsan.txt',true)+btn('pasteLocal','Вставить')+'</div>'+
    '<p role="status" id="nxLocalMsg" class="gxHint"></p>'+
    '<details id="nxManual" class="gxFold"><summary>Вставить вручную</summary>'+
@@ -7935,7 +7975,7 @@ const NX=(()=>{
    (tab?box('Экранное время',hint('Перенеси итог из «Настройки → Экранное время → Вся активность».')+
     form('screen',dateField('screenDate',k)+gxField('minutes','Всего, мин',gxDaily(k).screen,'number','max="1440" required'))+btn('insight:2','Сопоставить с чтением')):
     box('Без облака',line('Из «Команд»','Открыть','local','Локальный файл или вставка · настройка по шагам'))+
-   box('Импорт из «Здоровья»',hint('Для сна, энергии покоя и прошлых недель открой «Здоровье» → профиль → «Экспортировать все данные здоровья». Сохрани ZIP в «Файлы» → «На iPhone». Выбери его здесь или распакуй и выбери export.xml.')+
+   box('Импорт из «Здоровья»',hint('Для истории старше недели открой «Здоровье» → профиль → «Экспортировать все данные здоровья». Сохрани ZIP в «Файлы» → «На iPhone». Выбери его здесь или распакуй и выбери export.xml.')+
     '<label class="f">Файл на устройстве<input type="file" id="nxFile" accept=".zip,.xml,.csv,.json,.txt"></label><p role="status" id="nxRead"></p>'+
     hint('Данные обрабатываются на устройстве. После сверки сохраняются только выбранные дневные итоги. Автоматической синхронизации нет.')+
     gxFold('Сводка из «Команд»',hint('CSV с заголовком или JSON с полем date и дневными итогами. Одна строка на дату. Дробные числа с точкой. Ненужные поля можно пропустить.')+'<code>date,steps,sleep,active,rest,weight,pulse,hrv,workout,screen<br>2026-01-01,8000,7.5,450,1700,75,60,48,35,120</code>'))+
@@ -7969,12 +8009,20 @@ const NX=(()=>{
    return dates.length?check(id,label+' · '+dates.length+' дн.',!!local||['steps','sleep','active','rest'].includes(id)):'';
   }).join('');
   const period=first!==last;
-  const note=local?hint((period?keys.length+' дн. · '+fmtD(parse(first))+' — '+fmtD(parse(last)):'За '+fmtD(parse(first))+' '+first.slice(0,4)+' г.')+(local.empty?' Пустых строк с датой пропущено · '+local.empty+'.':'')+(local.repeated?' Повторных строк · '+local.repeated+'. Для каждого показателя взято последнее непустое значение.':'')+' Сверь значения перед сохранением.'):'';
+  const note=local?hint((period?keys.length+' дн. · '+fmtD(parse(first))+' — '+fmtD(parse(last))+'.':'За '+fmtD(parse(first))+' '+first.slice(0,4)+' г.')+(local.empty?' Пустых строк с датой пропущено · '+local.empty+'.':'')+(local.repeated?' Повторных строк · '+local.repeated+'. Для каждого показателя взято последнее непустое значение.':'')+' Сверь значения перед сохранением.'):'';
   const usePhone=keys.some(k=>rows[k].active!=null)?
    check('use','Учитывать активные калории iPhone в расходе',prefs().phoneEnergy!==false)+
    hint('Вместо оценки шагов и тренировок, чтобы не считать их дважды. Нулевые значения и ручной выбор источника проверяй в «Сверке расхода».'):
    hint('В сводке нет активных калорий. Если есть шаги и вес, расход оценит «Ихсан».');
-  show('Сверка записей','iPhone',local?note+shortReview():fullReview());
+  function coverage(){
+   if(!local.full)return '';
+   const days=id=>keys.filter(d=>rows[d][id]!=null).length;
+   const missing=days('sleep')<local.days||days('rest')<local.days;
+   return '<div class="costFacts" id="nxCoverage">Сон · '+days('sleep')+' из '+local.days+' дн.<br>Энергия покоя · '+days('rest')+' из '+local.days+' дн.</div>'+
+    (missing?hint('Пропуски не заменят записи. Проверь доступ к «Здоровью» и наличие данных. Время в постели за сон не считаем.'):'')+
+    (local.unknown?hint('Не удалось распознать часть записей сна. Сверь длительность перед импортом.'):'');
+  }
+  show('Сверка записей','iPhone',local?note+coverage()+shortReview():fullReview());
   function fullReview(){return hint('Суммы шагов, энергии и минут тренировок берём по одному источнику с наибольшим итогом за день для каждого показателя. Цифры могут отличаться от «Здоровья». Сон — по дате пробуждения. Тренировки сохраняем для справки.')+
    form('health',box('Выбери показатели',options)+
     (period?'<div class="nxTabs"><button type="button" class="btn" data-span="week">Прошлая неделя</button><button type="button" class="btn" data-span="28">28 дней</button><button type="button" class="btn" data-span="90">90 дней</button></div>':'')+
@@ -8000,7 +8048,7 @@ const NX=(()=>{
  }
  function compare(f){
   const v=Object.fromEntries(new FormData(f)),edits=[],list=[];
-  let skip=0,enabled=0;
+  let skip=0,enabled=0,trainedDays=0;
   for(const k of Object.keys(pending).sort().reverse()){
    if(k<v.from||k>v.to)continue;
    let h='';
@@ -8014,6 +8062,7 @@ const NX=(()=>{
     if(id==='active'&&(!ignore||same)){
      // Старые импорты сохраняли число без включения источника. Ручной выбор на дату сохраняем.
      const use=saved?.manualSource?!!saved.use:x>0&&!!v.use;
+     if(use&&!saved?.use&&(S.gym?.activity?.[k]?.length||S.gym?.log?.[k]?.length))trainedDays++;
      if(!ignore)edits.push([k,id,x,use]);
      else if(use&&!saved?.use){edits.push([k,'use',true]);enabled++;status='Включим в расход'}
      else skip++;
@@ -8024,7 +8073,8 @@ const NX=(()=>{
    if(h)list.push([k,h]);
   }
   f.querySelector('#nxDiff').innerHTML=hint('Дней в выборке · '+list.length+' · Изменений · '+edits.length+' · Без изменений · '+skip)+
-   (enabled?hint('Включим уже сохранённые калории iPhone в расход за '+enabled+' дн.'): '')+'<div class="nxReview"></div>';
+   (enabled?hint('Включим уже сохранённые калории iPhone в расход за '+enabled+' дн.'): '')+
+   (trainedDays?'<div class="costFacts" id="nxTrainingNote">Дней с тренировками · '+trainedDays+'. Журнал сохранится. Расход за эти дни будет по iPhone. Если телефон пропустил занятие, открой дату на графике и добавь его в разделе «Тренировка без телефона?».</div>':'')+'<div class="nxReview"></div>';
   const review=f.querySelector('.nxReview');
   let i=0;
   function more(){
